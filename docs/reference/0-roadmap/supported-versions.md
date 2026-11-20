@@ -46,8 +46,8 @@ Each table below has a _Status_ column. It uses the support levels defined in
   with related software, in addition to bug and security fixes and framework /
   dependency updates.
 - _Maintenance mode_: receives framework / dependency updates and critical bug /
-  security fixes only. No new features, and may be incompatible with newer
-  versions of other software.
+  security fixes only. It receives no new features and may be incompatible with
+  newer versions of other software.
 - _Out of support_: no further updates or enhancements. See [What changes when a
   product or version of a product is
   out-of-support?](./notifications/readme.mdx#what-changes-when-a-product-or-version-of-a-product-is-out-of-support)
