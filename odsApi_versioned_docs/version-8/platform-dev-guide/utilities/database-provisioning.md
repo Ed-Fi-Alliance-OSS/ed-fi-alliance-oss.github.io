@@ -452,7 +452,7 @@ for all commands and options.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success |
-| `1` | Operation failed. For CDC status, see the [status results](#check-cdc-status). |
+| `1` | Failure: invalid arguments, missing files, schema validation errors, or a failed database operation. For CDC status, see the [status results](#check-cdc-status). |
 | `2` | Invalid arguments (`cdc` commands only) |
 | `130` | Cancelled (`cdc` commands and managed CDC provisioning only) |
 

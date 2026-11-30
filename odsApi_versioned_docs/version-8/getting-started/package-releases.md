@@ -24,7 +24,6 @@ plugin contract packages, published to the **Ed-Fi AzureFeed**.
 The [Kafka walkthrough](../how-to-guides/how-to-set-up-kafka-cdc-streaming.mdx)
 uses the worker image tested with this release. Its full reference is
 `edfialliance/ed-fi-kafka-connect@sha256:bfabcabfd28868d32ab0271b42b7d147b9566c89bfe1747716368208e8291921`.
-See the [release's worker image record](https://github.com/Ed-Fi-Alliance-OSS/Data-Management-Service/blob/v8.1.0/src/dms/backend/EdFi.DataManagementService.Backend.Cdc/CdcQualifiedWorkerImage.json).
 
 ## Ed-Fi API v8 Packages {#ed-fi-api-v810-packages}
 

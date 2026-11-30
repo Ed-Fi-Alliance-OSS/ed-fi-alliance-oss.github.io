@@ -10,7 +10,8 @@ import TabItem from '@theme/TabItem';
 Use change data capture (CDC) to stream changes from the Ed-Fi API to Kafka.
 Create, update, and delete an academic subject descriptor. After each request,
 inspect the message in Kafka UI. The example uses Data Standard 5.2 and the
-built-in identity provider.
+built-in identity provider. The setup tools require a Linux host; they don't run
+on Windows or macOS.
 
 :::important Use a fresh, isolated environment
 
@@ -320,9 +321,9 @@ pwsh ./eng/docker-compose/bootstrap-local-dms.ps1 -DatabaseEngine $databaseEngin
 if ($LASTEXITCODE -ne 0) { throw 'Bootstrap failed; retain state and keep other writers stopped.' }
 ```
 
-Save the printed test credentials privately. Also save both paths from
-`Inspect CDC`. The script generates a settings file specifically for this
-deployment's status checks.
+Save the printed test credentials privately. Also save both paths from the
+`Inspect CDC` line at the end of the output. The script generates a settings
+file specifically for this deployment's status checks.
 
 Keep the checkout and Docker volumes for the life of the evaluation. The scripts
 need the original settings and state directory, `.env`, any `.derived` files,
