@@ -250,7 +250,7 @@ preferred by numerous implementers. ASP.NET Identity offers secure web-form
 authentication as an alternative to the Active Directory support built-in today.
 Currently, this feature is offered as a preview, and will become part of future
 releases based on field usage. See the [ASP.NET Identity (Preview in
-v1.8)](technical-articles/aspnet-identity-preview-in-v18) section for
+v1.8)](./technical-articles/aspnet-identity-preview-in-v18.md) section for
 information and instructions on how to enable this feature.
 
 #### Learning Standards 1.1 Update
@@ -279,7 +279,7 @@ process based on Ed-Fi community feedback.
 
 Starting with Admin App v3.3, a new graphical editor for Claim Sets is available
 as a preview feature. Please see [this Technical
-Article](technical-articles/claim-set-editor-tab-preview-in-v17) for
+Article](./technical-articles/claim-set-editor-tab-preview-in-v17.md) for
 instructions on how to enable and preview the Claim Set Editor features.
 
 ## Updates in Admin App v1.6 for Ed-Fi ODS / API v3.2

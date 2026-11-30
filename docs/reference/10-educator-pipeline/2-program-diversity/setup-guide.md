@@ -88,7 +88,7 @@ Install Analytics Middle Tier by following the instructions in the [AMT Deployme
 
 ### Install Admin App
 
-Install Instructions for Admin App can be found in the [Admin App](/getting-started/community-tools/technology/ods-admin-app) guide.
+Install Instructions for Admin App can be found in the [Admin App](/getting-started/community-tools/technology/ods-admin-app/) guide.
 
 ### Install Data Import
 

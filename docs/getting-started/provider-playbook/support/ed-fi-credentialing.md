@@ -13,7 +13,7 @@ The program's goal is to ensure that systems can interoperate and exchange data 
 
 Note: Certification is a test of the formal standard, but it also integrates and tests against best practice.
 
-[Learn more about Ed-Fi Certification](/partners/certification/) and the [Best Practices](/partners/certification/certification-for-data-providers/api-integration-best-practices)
+[Learn more about Ed-Fi Certification](/partners/certification/) and the [Best Practices](/partners/certification/certification-for-data-providers/api-integration-best-practices/)
 
 ## Badges
 

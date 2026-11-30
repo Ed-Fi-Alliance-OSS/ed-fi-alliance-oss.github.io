@@ -4,7 +4,7 @@
   This feature is available in Data Import as of version 1.0.1.
 :::
 
-As described in [Preprocessing CSV Files](../preprocessing-csv-files), Data
+As described in [Preprocessing CSV Files](./readme.md), Data
 Import is not a general purpose programming language. Some complex file
 preparation may simply require the power of a general purpose programming
 language prior to bringing data into Data Import, leaving Data Import to focus

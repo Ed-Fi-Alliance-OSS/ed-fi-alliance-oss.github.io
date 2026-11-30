@@ -41,7 +41,7 @@ Configure the following fields:
   provided needs to enable authorized access read the Ed-Fi ODS / API /schools
   resource. If you use an "out of box" claimset, then you will need to use
   either the "Ed-Fi Sandbox" or "SIS Vendor" claim sets. The "Assessment Vendor"
-  claim set does not enabled with this access. Alternatively, you can use [Admin App](/getting-started/community-tools/technology/ods-admin-app)
+  claim set does not enabled with this access. Alternatively, you can use [Admin App](/getting-started/community-tools/technology/ods-admin-app/)
   to create a custom claim set.
 :::
 
@@ -83,7 +83,7 @@ unless and until needed.
 With all prior steps completed, click on the "Update Configuration" button. Once
 configuration is verified, "Configuration was modified" will appear in the
 top-right of the screen. From here, it is recommended to view [Quick
-Start](../getting-started/quick-start) for additional information on how to use
+Start](./quick-start.md) for additional information on how to use
 Data Import.
 
 ![Update Configuration](https://edfidocs.blob.core.windows.net/$web/img/reference/data-import/getting-started/Snag_24286a65.png)
@@ -91,4 +91,4 @@ Data Import.
 ### Step 5. (Optional) Use Quick Start for an Introduction to Data Import
 
 For a walk-through of your first import with Data Import, please follow the
-[Quick Start](../getting-started/quick-start) instructions on the next page.
+[Quick Start](./quick-start.md) instructions on the next page.

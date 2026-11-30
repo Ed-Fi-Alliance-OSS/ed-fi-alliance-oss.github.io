@@ -7,7 +7,7 @@ sidebar_position: 3
 The Ed-Fi Alliance publishes a set of Docker images with each ODS/API release.
 These images can be used to deploy a non-extended version of the Ed-Fi ODS/API
 that includes the default database model. Custom extensions can be added using
-the `plugin` folder. See [Docker Deployment](/reference/docker) for details on
+the `plugin` folder. See [Docker Deployment](/reference/docker/) for details on
 deploying Ed-Fi ODS/API in Docker containers.
 
 The following table lists the images published to [Docker

@@ -97,7 +97,7 @@ The desired model for the latest ODS / API is "ed-fi-model-4.0".
 
 Create a new extension by following the steps in [MetaEd IDE - Creating and
 Maintaining Your
-Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension).
+Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension/).
 In this example our extension is in a folder called "StudentTranscript"
 
 <details>

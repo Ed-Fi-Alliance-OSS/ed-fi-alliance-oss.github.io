@@ -105,4 +105,4 @@ has been removed in the 6.0 release to streamline the model.
 ## Reference
 
 For full details on what's new in v6, see
-[What's New in Data Standard v6.0](/reference/data-exchange/data-standard/whats-new/whats-new-v60).
+[What's New in Data Standard v6.0](/reference/data-exchange/data-standard/whats-new/whats-new-v60/).

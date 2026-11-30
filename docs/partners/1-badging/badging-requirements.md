@@ -2,7 +2,7 @@
 
 To be eligible for any Ed-Fi badge, the following requirements must be met. Note
 that requirements for specific badges are described in [Available Ed-Fi
-Badges](./available-badges/).
+Badges](./available-badges/readme.md).
 
 ## Partner Program
 

@@ -40,7 +40,7 @@ Key settings you may want to review:
 | `POSTGRES_PASSWORD` | _(set in .env.example)_ | PostgreSQL admin password |
 | `LOG_LEVEL` | `Information` | Ed-Fi API log verbosity |
 
-See [Getting Started — Appendix](getting-started-appendix) for a full
+See [Getting Started — Appendix](./getting-started-appendix.md) for a full
 environment variable reference.
 
 ## Step 3 — Start the Services
@@ -78,7 +78,7 @@ SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 | `-SchoolYearRange "2024-2025"` | Create year-specific data stores (see [Context-Based Routing](../platform-dev-guide/configuration/context-based-routing-for-year-specific-datastore.md)) |
 | `-DatabaseEngine mssql` | Use SQL Server instead of PostgreSQL |
 | `-DataStandardVersion 6.1` | Use Data Standard 6.1 instead of the default, 5.2 |
-| `-AddSmokeTestCredentials` | Create API client credentials for local testing and print the key and secret at the end of startup (see [Configure a Data Store](configure-data-store)) |
+| `-AddSmokeTestCredentials` | Create API client credentials for local testing and print the key and secret at the end of startup (see [Configure a Data Store](./configure-data-store.md)) |
 | `-SeparateConfigDatabase` | Store the Configuration Service data in its own database instead of sharing the Ed-Fi API database |
 | `-Rebuild` | Rebuild the local Docker images before starting, for example after updating the repository |
 
@@ -145,7 +145,7 @@ describing the available data models and API endpoints.
 
 The Discovery endpoint returns HTTP 200 even before the database is fully
 provisioned. Use the health endpoints and an authenticated data request (see
-[Configure a Data Store](configure-data-store)) to confirm end-to-end
+[Configure a Data Store](./configure-data-store.md)) to confirm end-to-end
 operation.
 
 :::
@@ -164,5 +164,5 @@ endpoints directly from the browser.
 ## Next Step
 
 With the services running and the data store provisioned, proceed to [Configure a
-Data Store](configure-data-store) to get API credentials and make your first
+Data Store](./configure-data-store.md) to get API credentials and make your first
 authenticated request.

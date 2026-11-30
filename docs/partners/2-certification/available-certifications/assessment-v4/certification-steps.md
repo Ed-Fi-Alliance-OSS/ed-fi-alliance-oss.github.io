@@ -308,7 +308,7 @@ Detailed Steps
 
 The provider will show evidence, via a live, synchronous meeting and screen
 sharing, how the product integration follows these [API Integration Best
-Practices](/partners/certification/certification-for-data-providers/api-integration-best-practices).
+Practices](/partners/certification/certification-for-data-providers/api-integration-best-practices/).
 
 </details>
 

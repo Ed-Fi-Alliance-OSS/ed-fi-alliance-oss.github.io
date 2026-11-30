@@ -86,7 +86,7 @@ a production deployment of the Ed-Fi Resources API. The Platform includes:
 - [Ed-Fi Admin App](../5-admin-app/readme.md), a web application for education
   organizations that manage multiple instances of the Ed-Fi ODS/API or Ed-Fi API
   across tenants and environments. The legacy [Ed-Fi ODS Admin
-  App](/getting-started/community-tools/technology/ods-admin-app) 3.x has moved to
+  App](/getting-started/community-tools/technology/ods-admin-app/) 3.x has moved to
   Ed-Fi Community Tools.
 
 ### Ed-Fi ODS/API

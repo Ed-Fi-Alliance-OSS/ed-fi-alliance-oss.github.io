@@ -3,9 +3,9 @@
 :::info
   The features in this article were added in Data Import 1.2. They
   enhance and extend prior versions' [Integrated Custom Record
-  Processing](../preprocessing-csv-files/integrated-custom-record-processing)
+  Processing](./integrated-custom-record-processing.md)
   and [Integrated Custom File
-  Generation](../preprocessing-csv-files/integrated-custom-file-generation) features.
+  Generation](./integrated-custom-file-generation.md) features.
 :::
 
 ## Overview
@@ -93,7 +93,7 @@ Data Import adds a third type of preprocessor script:
 This sandboxing safety can naturally pose a problem when your
 script needs to do something like access the filesystem or query
 databases. [File
-Generators](../preprocessing-csv-files/integrated-custom-file-generation), for
+Generators](./integrated-custom-file-generation.md), for
 instance, perform exactly that kind of work by their very nature. **This is a
 good reason to question whether such an operation belongs inside a data
 mapping step within a data mapping tool, rather than inside an ETL process
@@ -117,8 +117,8 @@ full PowerShell access:
 **The rest of this page focuses on modern Custom File Processors.** For more on
 Row Processors and File Generators, see:
 
-* [Integrated Custom Record Processing](integrated-custom-record-processing)
-* [Integrated Custom File Generation](integrated-custom-file-generation)
+* [Integrated Custom Record Processing](./integrated-custom-record-processing.md)
+* [Integrated Custom File Generation](./integrated-custom-file-generation.md)
 
 All of the examples in this page are based on the Student Assessments example
 described in the [Quick Start].

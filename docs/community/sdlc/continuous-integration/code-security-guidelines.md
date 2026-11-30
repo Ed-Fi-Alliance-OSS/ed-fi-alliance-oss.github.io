@@ -152,7 +152,7 @@ enforced across the Alliance's repositories.
       source applications.
       [Example of accidentally dangerous code](./codeql-example.md)
    4. Use an appropriate
-      [dependency review tool](./dependency-security-automation) to ensure that
+      [dependency review tool](./dependency-security-automation.md) to ensure that
       libraries/packages used by an application do not have known
       vulnerabilities.
 

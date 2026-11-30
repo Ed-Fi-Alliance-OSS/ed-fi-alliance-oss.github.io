@@ -15,6 +15,9 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // Canonical URLs: GitHub Pages serves every route as a folder (`/x/`), so emit
+  // trailing-slash URLs in canonical tags, og:url, the sitemap, and links.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.

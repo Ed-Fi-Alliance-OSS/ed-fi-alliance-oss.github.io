@@ -351,7 +351,7 @@ repository secret.
 ### 5. Perform Code Analysis
 
 Linters are great for enforcing many style and coding standards (see
-[Code Quality Automation](./code-quality-automation)). They may even be able to
+[Code Quality Automation](./code-quality-automation.md)). They may even be able to
 detect some security vulnerabilities. However, their algorithms for detecting
 vulnerabilities are generally quite limited. An advanced static code scanner can
 detect deeper issues.

@@ -33,4 +33,4 @@ For Admin API versions 1.4 and earlier users are required to match the proper Ad
 
 ### Securing the Ed-Fi ODS Admin API - Best Practices
 
-[Securing the Admin API](/reference/admin-api/securing-admin-api)
+[Securing the Admin API](/reference/admin-api/securing-admin-api/)

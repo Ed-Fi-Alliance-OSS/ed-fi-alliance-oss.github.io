@@ -68,7 +68,7 @@ Our output should bring the information from the Restful API.
 
 In a new installation, it is necessary to previously register the client to
 connect, for which we will follow the instructions within the document in
-[Securing Admin API](/reference/admin-api/securing-admin-api).
+[Securing Admin API](/reference/admin-api/securing-admin-api/).
 
 ### Register a new client
 
@@ -144,7 +144,7 @@ The successful output will be JSON formatted.
 ### Token
 
 Once we register our client according to the parameters specified in the
-document [Securing Admin API](/reference/admin-api/securing-admin-api).
+document [Securing Admin API](/reference/admin-api/securing-admin-api/).
 
 We can obtain the token we will use for each API query. Just pass the same
 ClientID and ClientSecret we use to register it, with two new variables.
@@ -231,7 +231,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 #### GET /v2/tenants
 
@@ -388,7 +388,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 #### GET /v2/vendors
 
@@ -1317,7 +1317,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 #### GET /v2/odsInstances
 
@@ -1673,7 +1673,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 #### GET /v2/odsInstanceDerivatives
 
@@ -1962,7 +1962,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 #### GET /v2/odsInstanceContexts
 
@@ -2646,7 +2646,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 ### GET /v2/apiclients
 
@@ -3026,7 +3026,7 @@ Admin API endpoints documentation is found on GitHub and available in links belo
 
 For the most accurate and detailed documentation of active endpoints in a version, configure and launch your application with `SwaggerEnabled : true` *(this is not recommended in production)*. The documentation can be found at `/swagger/v2/swagger.json` and the UI found at `/adminapi/swagger/index.html`.
 
-All functional endpoints require authentication to access. See [Securing Admin API](https://docs.ed-fi.org/reference/admin-api/securing-admin-api) for details.
+All functional endpoints require authentication to access. See [Securing Admin API](/reference/admin-api/securing-admin-api/) for details.
 
 ## Common Responses
 

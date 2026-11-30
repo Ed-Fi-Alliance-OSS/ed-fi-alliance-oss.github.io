@@ -43,14 +43,14 @@ An extension schema can:
 1. **Author the extension in MetaEd**, targeting the data model version used
    by the Ed-Fi API (e.g. `ed-fi-model-5.2`). See [MetaEd IDE - Creating and
    Maintaining Your
-   Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension)
+   Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension/)
    for how to set up the extension project and author entities.
 2. **Build the project** to generate `ApiSchema-EXTENSION.json`.
 3. **Stage the schema workspace.** Put the core and extension schemas in one
    directory, together with a `bootstrap-api-schema-manifest.json` file that
    lists them. Then set `AppSettings:ApiSchema:UseCustomPath` to `true` and
    `AppSettings:ApiSchema:Path` to that directory (see [Configuration
-   Details](../configuration/configuration-details)). Choose one way to build
+   Details](../configuration/configuration-details.mdx)). Choose one way to build
    the directory:
    - In a local environment, put the core `ApiSchema.json` and your
      `ApiSchema-EXTENSION.json` in one folder and run
