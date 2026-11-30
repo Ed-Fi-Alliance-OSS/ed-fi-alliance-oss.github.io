@@ -234,9 +234,7 @@ Resource members can be explicitly excluded based on the member selection:
    <Property name="charterApprovalSchoolYearTypeReference" />          <!-- Reference -->
    <Property name="schoolTypeDescriptor" />                            <!-- Descriptor -->
    <Property name="administrativeFundingControlDescriptor" />          <!-- Descriptor -->
-   <Collection name="addresses" memberSelection="ExcludeOnly">         <!-- Collection -->
-    <Property name="nameOfCounty" />
-   </Collection>
+   <Collection name="addresses" memberSelection="IncludeAll" />        <!-- Collection -->
   </ReadContentType>
   <WriteContentType memberSelection="ExcludeOnly">
    <Property name="shortNameOfInstitution" />                          <!-- Property -->
@@ -249,10 +247,9 @@ Resource members can be explicitly excluded based on the member selection:
 </Profile>
 ```
 
-A `Collection` element doesn't exclude the collection, even under
-`ExcludeOnly`. It keeps the collection and applies its own rules to each item.
-In the example above, read responses include `addresses` without
-`nameOfCounty`.
+Under `ExcludeOnly`, a `Collection`, `Object`, or `Extension` element excludes
+that member in full. In the example above, read responses leave out
+`addresses`.
 
 The same inclusion/exclusion rules apply to child collections (e.g., the
 School's addresses):
