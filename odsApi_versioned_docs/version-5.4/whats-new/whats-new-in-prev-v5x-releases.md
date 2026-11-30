@@ -1,5 +1,5 @@
 ---
-description: Summary of what changed in prior releases of 5.x
+description: "Ed-Fi ODS/API 5.4 (no longer maintained): Summary of what changed in prior releases of 5.x."
 sidebar_position: 2
 ---
 
