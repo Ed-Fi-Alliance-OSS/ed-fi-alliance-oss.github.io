@@ -120,7 +120,8 @@ function Main() {
 export default function Partners() {
   const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout title="Partner Programs">
+    <Layout title="Partner Programs"
+      description="Find a certified partner or learn how to earn Ed-Fi badges and certification.">
       <Header></Header>
       <Main></Main>
     </Layout>

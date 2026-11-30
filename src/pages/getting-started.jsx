@@ -159,7 +159,10 @@ function Main() {
 
 export default function GetStarted() {
   return (
-    <Layout title="Getting Started">
+    <Layout
+      title="Getting Started"
+      description="Patterns and practices for starting or expanding on your Ed-Fi journey."
+    >
       <Header></Header>
       <Main></Main>
     </Layout>
