@@ -279,8 +279,10 @@ In a `WriteContentType`, collection rules must keep the members that identify
 each item. For School `addresses`, those are `addressTypeDescriptor`, `city`,
 `postalCode`, `stateAbbreviationDescriptor`, and `streetNumberName`. If a
 writable Profile hides any of them, every `POST` and `PUT` that uses the Profile
-fails with `500 Internal Server Error`. A collection with
-`memberSelection="IncludeAll"` is always safe.
+fails with `500 Internal Server Error`. This includes key members under an
+`Object` rule inside the collection: a collection with
+`memberSelection="IncludeAll"` keeps its keys only when none of its nested
+`Object` rules hides one.
 
 The data policy can contain filters on child collection items (e.g., only
 include Physical and Shipping addresses). Filter values are full descriptor
