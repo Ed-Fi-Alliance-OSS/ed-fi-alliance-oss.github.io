@@ -360,10 +360,10 @@ descriptor. Expect HTTP `201` and a resource ID.
 ```powershell
 $clientId = Read-Host 'Bootstrap test client key'
 $clientSecret = Read-Host 'Bootstrap test client secret' -MaskInput
+$auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$($clientId):$clientSecret"))
 $token = Invoke-RestMethod -Method Post -Uri 'http://localhost:8080/api/oauth/token' `
-    -ContentType 'application/x-www-form-urlencoded' -Body @{
-        grant_type = 'client_credentials'; client_id = $clientId; client_secret = $clientSecret
-    }
+    -Headers @{ Authorization = "Basic $auth" } `
+    -ContentType 'application/x-www-form-urlencoded' -Body @{ grant_type = 'client_credentials' }
 $headers = @{ Authorization = "Bearer $($token.access_token)" }
 $resourceUrl = 'http://localhost:8080/api/data/ed-fi/academicSubjectDescriptors'
 $body = @{
