@@ -12,7 +12,7 @@ Standards Referenced: \
    Ed-Fi API Design & Implementation Guidelines v3.1\
 Technical Suite: Suite 3\
 Obsoletes: –\
-Obsoleted By: August 2026\
+Obsoleted By: [Ed-Fi Assessment Outcomes API V5](../domain-api-v5/readme.md)\
 Status: Not active
 
 Certifying Organization: Ed-Fi Alliance\
