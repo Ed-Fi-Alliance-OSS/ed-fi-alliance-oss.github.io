@@ -21,11 +21,11 @@ Standards Referenced: \
 > Obsoleted By: – \
 > Status: Community Review
 
-Certifying Organization: Ed-Fi Alliance \
-Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
-Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
-Certification Version: 1.0 \
-Last Revision Date: 11/16/2026
+> Certifying Organization: Ed-Fi Alliance \
+> Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
+> Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
+> Certification Version: 1.0 \
+> Last Revision Date: 11/16/2026
 
 ## Overview and Purpose
 
