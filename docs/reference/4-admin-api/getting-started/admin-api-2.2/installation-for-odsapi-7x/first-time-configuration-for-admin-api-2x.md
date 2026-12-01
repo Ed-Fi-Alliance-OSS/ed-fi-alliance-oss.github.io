@@ -63,7 +63,7 @@ curl -X POST https://your-admin-api/connect/token -u YourClientId:YourClientSecr
 This should return a JSON result including a bearer token. Note that the above
 request does _not_ include a request scope, so the token will be invalid for
 accessing most endpoints. See [Securing Admin
-API](/reference/admin-api/securing-admin-api/) for more info.
+API](/reference/admin-api/securing-admin-api) for more info.
 
 ```json
 {

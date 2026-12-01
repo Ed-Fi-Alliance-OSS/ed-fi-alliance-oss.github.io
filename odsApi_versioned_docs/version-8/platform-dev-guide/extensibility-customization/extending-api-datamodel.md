@@ -43,7 +43,7 @@ An extension schema can:
 1. **Author the extension in MetaEd**, targeting the data model version used
    by the Ed-Fi API (e.g. `ed-fi-model-5.2`). See [MetaEd IDE - Creating and
    Maintaining Your
-   Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension/)
+   Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension)
    for how to set up the extension project and author entities.
 2. **Build the project** to generate `ApiSchema-EXTENSION.json`.
 3. **Stage the schema workspace.** Put the core and extension schemas in one
