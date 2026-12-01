@@ -8,18 +8,18 @@ community review. It is aligned to the
 
 :::
 
-Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v6 \
+> Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v6 \
 Standards Referenced: \
-   [Ed-Fi Assessment Outcomes API (RFC 22)](https://edfi.atlassian.net/wiki/display/EFDSRFC/ED-FI+RFC+22+-+ASSESSMENT+OUTCOMES+API)
+>    [Ed-Fi Assessment Outcomes API (RFC 22)](https://edfi.atlassian.net/wiki/display/EFDSRFC/ED-FI+RFC+22+-+ASSESSMENT+OUTCOMES+API)
 \
-   [Ed-Fi API Design & Implementation Guidelines v3.1](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Standards/tree/main/api-guidelines/v3.1)
+>    [Ed-Fi API Design & Implementation Guidelines v3.1](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Standards/tree/main/api-guidelines/v3.1)
 \
-   [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/)
+>    [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/)
 \
-Data Standard: v6 \
-Obsoletes: – \
-Obsoleted By: – \
-Status: Community Review
+> Data Standard: v6 \
+> Obsoletes: – \
+> Obsoleted By: – \
+> Status: Community Review
 
 Certifying Organization: Ed-Fi Alliance \
 Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
