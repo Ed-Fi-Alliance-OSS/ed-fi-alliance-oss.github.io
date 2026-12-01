@@ -11,7 +11,7 @@ whole v8 line; there is no separate folder for each minor release.
 
 - **v8.0:** Published.
 - **v8.1:** Written and checked against the `v8.1.0` tag (DMS-1674). The bulk
-  load walkthrough remains a placeholder, due December 15, 2026.
+  load walkthrough (DMS-1680) is written.
 
 ---
 
@@ -125,13 +125,11 @@ These rules apply to every page in `version-8/`.
 | Correlation ID normalization | DMS-1540 | Done |
 | DocumentCache and its admin CLI | DMS-1635 | Done |
 | Kafka event streaming (host page and [walkthrough](../odsApi_versioned_docs/version-8/how-to-guides/how-to-set-up-kafka-cdc-streaming.mdx)) | DMS-1636 | Done |
-| Bulk load walkthrough | To be filed | Placeholder, due 2026-12-15 |
+| Bulk load walkthrough | DMS-1680 | Done |
 
 ## Remaining Work
 
-Finish the bulk load walkthrough in
-`how-to-guides/how-to-load-the-ods-with-sample-xml-data-using-bulk-load-client-utility.md`
-and remove its expected-date note.
+None for 8.1. See the backlog.
 
 ### Backlog
 
