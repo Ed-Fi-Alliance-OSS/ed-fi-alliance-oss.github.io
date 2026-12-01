@@ -249,7 +249,10 @@ Resource members can be explicitly excluded based on the member selection:
 
 Under `ExcludeOnly`, a `Collection`, `Object`, or `Extension` element excludes
 that member in full. In the example above, read responses leave out
-`addresses`.
+`addresses`. The exception is an `Object` that carries the resource's
+identity, such as `schoolReference` on a StudentSchoolAssociation. It is not
+excluded: read responses still include it, and writes keep its identity
+members.
 
 The same inclusion/exclusion rules apply to child collections (e.g., the
 School's addresses):
@@ -278,11 +281,12 @@ School's addresses):
 In a `WriteContentType`, collection rules must keep the members that identify
 each item. For School `addresses`, those are `addressTypeDescriptor`, `city`,
 `postalCode`, `stateAbbreviationDescriptor`, and `streetNumberName`. If a
-writable Profile hides any of them, every `POST` and `PUT` that uses the Profile
-fails with `500 Internal Server Error`. This includes key members under an
-`Object` rule inside the collection: a collection with
-`memberSelection="IncludeAll"` keeps its keys only when none of its nested
-`Object` rules hides one.
+writable Profile keeps the collection but hides any of them, every `POST` and
+`PUT` that uses the Profile fails with `500 Internal Server Error`. This
+includes key members under an `Object` rule inside the collection: a collection
+with `memberSelection="IncludeAll"` keeps its keys only when none of its nested
+`Object` rules hides one. A collection that the Profile excludes in full is not
+affected, because writes keep its items as stored.
 
 The data policy can contain filters on child collection items (e.g., only
 include Physical and Shipping addresses). Filter values are full descriptor
