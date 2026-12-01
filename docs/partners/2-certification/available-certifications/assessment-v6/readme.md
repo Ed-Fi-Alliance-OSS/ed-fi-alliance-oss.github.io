@@ -10,7 +10,7 @@ community review. It is aligned to the
 
 > Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v6 \
 Standards Referenced: \
->    [Ed-Fi API Design & Implementation Guidelines v3.1](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Standards/tree/main/api-guidelines/v3.1)
+>    [Ed-Fi API Design & Implementation Guidelines v4](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/)
 \
 >    [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/)
 \
