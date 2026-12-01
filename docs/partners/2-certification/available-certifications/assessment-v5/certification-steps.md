@@ -70,7 +70,7 @@ depend on Step 13's data.
 ## I. Pre-Certification Documentation
 
 The following documentation must be received by the Ed-Fi Alliance prior to
-certification. Ed-Fi may ask for clarifications or changes in order to ensure
+certification. The Ed-Fi Alliance may ask for clarifications or changes in order to ensure
 clarity and uniformity.
 
 ### 1. Product Availability & Pricing Information
