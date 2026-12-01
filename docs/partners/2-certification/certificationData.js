@@ -726,7 +726,7 @@ export default {
       productName: 'Cambium Assessment',
       logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/certification/2024-09-03_12-46-45.png',
       website: 'https://www.cambiumassessment.com/index.html',
-      validThrough: 'December 5, 2026',
+      validThrough: 'May 5, 2027',
       verifyingAgencies: [
         'Appoquinimink School District',
         'Seaford School District',
