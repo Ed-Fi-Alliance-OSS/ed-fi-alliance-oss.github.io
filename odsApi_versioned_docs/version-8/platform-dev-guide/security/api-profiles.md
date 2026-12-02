@@ -64,8 +64,10 @@ The API returns these errors when Profile usage is invalid:
   resource. The error message lists the content types the client can use.
 - `406 Not Acceptable` (`GET`) or `415 Unsupported Media Type` (`POST`/`PUT`),
   with `urn:ed-fi:api:profile:invalid-profile-usage`: the header names a
-  Profile that doesn't exist, or one that failed to load (see [Profile
-  Definition](#profile-definition)).
+  Profile that doesn't exist.
+- `406 Not Acceptable` (`urn:ed-fi:api:profile:invalid-profile-usage`): the
+  header names a Profile that failed to load, or the API client has such a
+  Profile assigned (see [Profile Definition](#profile-definition)).
 - `503 Service Unavailable`: the Ed-Fi API couldn't reach the Configuration
   Service to load Profiles. Retry later.
 
@@ -139,19 +141,19 @@ This file serves as a useful reference when authoring profile definitions.
 The Ed-Fi API checks each Profile against the API schema when it loads it:
 
 - A Profile that names a resource that doesn't exist, or that names an unknown
-  member in an `IncludeOnly` selection, isn't loaded. The Ed-Fi API logs a
-  message and skips it. Requests that name it in a header get `406` or `415`.
-- An unknown member in an `ExcludeOnly` selection only logs a warning, so a
-  misspelled name silently excludes nothing.
-- Listing an identity member (such as `schoolId`) in an `ExcludeOnly` selection
-  logs a warning. Identity members are always included.
+  member in an `IncludeOnly` or `ExcludeOnly` selection, isn't loaded. The
+  Ed-Fi API logs an error and skips it. Requests that name it in a header get
+  `406`.
+- Listing an identity member (such as `schoolId`) in an `ExcludeOnly` selection,
+  or a reference or object that contains one, also makes the Profile fail to
+  load. Identity members can't be excluded.
 
 :::warning
 
 If a Profile that's assigned to an API client fails to load, the Ed-Fi API
-ignores the assignment and serves that client's requests without the Profile.
-Check the Ed-Fi API log for Profile validation errors after you create or update
-a Profile.
+refuses every resource request from that client with `406`. Check the Ed-Fi API
+log for Profile validation errors after you create or update a Profile, and fix
+the Profile or remove the assignment.
 
 :::
 
@@ -249,10 +251,7 @@ Resource members can be explicitly excluded based on the member selection:
 
 Under `ExcludeOnly`, a `Collection`, `Object`, or `Extension` element excludes
 that member in full. In the example above, read responses leave out
-`addresses`. The exception is an `Object` that carries the resource's
-identity, such as `schoolReference` on a StudentSchoolAssociation. It is not
-excluded: read responses still include it, and writes keep its identity
-members.
+`addresses`.
 
 The same inclusion/exclusion rules apply to child collections (e.g., the
 School's addresses):
@@ -278,15 +277,14 @@ School's addresses):
 </Profile>
 ```
 
-In a `WriteContentType`, collection rules must keep the members that identify
-each item. For School `addresses`, those are `addressTypeDescriptor`, `city`,
-`postalCode`, `stateAbbreviationDescriptor`, and `streetNumberName`. If a
-writable Profile keeps the collection but hides any of them, every `POST` and
-`PUT` that uses the Profile fails with `500 Internal Server Error`. This
-includes key members under an `Object` rule inside the collection: a collection
-with `memberSelection="IncludeAll"` keeps its keys only when none of its nested
-`Object` rules hides one. A collection that the Profile excludes in full is not
-affected, because writes keep its items as stored.
+Collection rules must keep the members that identify each item. For School
+`addresses`, those are `addressTypeDescriptor`, `city`, `postalCode`,
+`stateAbbreviationDescriptor`, and `streetNumberName`. An `ExcludeOnly` rule
+inside the collection that lists any of them, or a reference or object that
+contains one, makes the Profile fail to load. If a writable `IncludeOnly` rule
+leaves any of them out, every `POST` and `PUT` that uses the Profile fails with
+`500 Internal Server Error`. A collection that the Profile excludes in full is
+not affected, because writes keep its items as stored.
 
 The data policy can contain filters on child collection items (e.g., only
 include Physical and Shipping addresses). Filter values are full descriptor
