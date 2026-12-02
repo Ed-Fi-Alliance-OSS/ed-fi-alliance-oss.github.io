@@ -30,7 +30,7 @@ Standards Referenced: \
 The Ed-Fi Assessment Outcomes API for Data Standard v6 Certification verifies
 that a source system (the provider) can manage a core set of assessment data on
 a target system (the consumer) using the RESTful APIs defined by
-[ED-FI RFC 22 - ASSESSMENT OUTCOMES API](https://edfi.atlassian.net/wiki/spaces/EFDSRFC/pages/25363177/ED-FI+RFC+22+-+ASSESSMENT+OUTCOMES+API).
+[Ed-Fi API Specifications](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Specifications/tree/main/api-specifications/resources). 
 
 In this data exchange architecture, the provider implements an API client which
 uses HTTP/S requests and RESTful patterns to manage API resources on the
