@@ -37,6 +37,7 @@ reference those projects directly as shown in this config file under
   "metaEdConfiguration": {
     "projects": [
       {
+        "namespaceName": "EdFi",
         "projectName": "Ed-Fi",
         "projectVersion": "3.3.1-b",
         "projectExtension": "",
