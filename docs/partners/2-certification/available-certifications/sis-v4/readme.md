@@ -13,7 +13,7 @@ Standards Referenced:\
    [Ed-Fi API Design & Implementation Guidelines    v7.1](https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/Public-REST-API-Design-and-Implementation-Guidelines-Rev2.pdf)\
 Technical Suite: Suite 3\
 Obsoletes: –\
-Obsoleted By: August 2026\
+Obsoleted By: [Ed-Fi SIS API for Data Standard v5 Certification](https://docs.ed-fi.org/partners/certification/available-certifications/sis-v5/)
 Status: Not active
 
 Certifying Organization: Ed-Fi Alliance\

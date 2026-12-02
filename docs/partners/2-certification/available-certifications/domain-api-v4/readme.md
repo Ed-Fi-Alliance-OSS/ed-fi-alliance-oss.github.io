@@ -23,7 +23,7 @@ Last Revision Date: –
 
 ## Overview and Purpose
 
-The Ed-Fi Domain API for Suite 3 Certification verifies that a source system
+The Ed-Fi Domain API for Data Standard v4 Certification verifies that a source system
 (the provider) can manage a core set of domain data on a target system (the
 consumer) using the RESTful APIs.
 

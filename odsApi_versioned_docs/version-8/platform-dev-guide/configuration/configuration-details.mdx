@@ -195,10 +195,10 @@ token authority — see also [Identity Provider](./identity-provider.md).
 
 - **`DataManagement:DocumentCache`**
 
-  |             |                                                                                                                                                                                                              |
-  | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-  | Default     | No targets; read acceleration off                                                                                                                                                                            |
-  | Description | Configures the optional document cache. Nothing is projected while `Targets` is empty, and cached reads require `ReadAcceleration:Enabled` to be `true`. See [Document Cache](../features/document-cache.md) |
+  |             |                                                                                                                                                                                                                   |
+  | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | Default     | No targets; read acceleration off                                                                                                                                                                                 |
+  | Description | The worker updates caches for databases in `Targets`. Enable cached reads with `ReadAcceleration:Enabled`. See [DocumentCache settings](#documentcache) and the [activation guide](../features/document-cache.md) |
 
 - **`AppSettings:ReverseProxy:UseForwardedHeaders`**,
   **`AppSettings:ReverseProxy:KnownProxies`**,
@@ -340,6 +340,77 @@ token authority — see also [Identity Provider](./identity-provider.md).
   | Default     | Disabled                                                                                                                                |
   | Description | Exports logs over OpenTelemetry (OTLP). See [OpenTelemetry (OTLP) Log Export](./logging-configuration.md#opentelemetry-otlp-log-export) |
 
+### DocumentCache
+
+Select databases and enable cached reads under `DataManagement:DocumentCache`.
+Follow the [DocumentCache guide](../features/document-cache.md) to activate each
+database with the
+[administration CLI](../utilities/document-cache-admin-cli.md).
+
+Restart API instances after changing settings. The CLI reloads them on each run.
+Use positive .NET `TimeSpan` values for durations, such as `00:00:00.250` for
+250 milliseconds or `1.00:00:00` for one day.
+
+| Setting below `DataManagement:DocumentCache` | Default          | Description and constraints                                                                                                                                             |
+| -------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Targets`                                    | `[]`             | An empty list gives the worker no databases to update. List each tenant/data store pair once. Null entries are invalid.                                                 |
+| `Targets:<n>:TenantKey`                      | `""`             | Empty or null means the default tenant. Comparison is case-insensitive. No leading/trailing whitespace or control characters; must be safe as the `Tenant` HTTP header. |
+| `Targets:<n>:DataStoreId`                    | No valid default | Required positive Configuration Service data store ID.                                                                                                                  |
+| `ReadAcceleration:Enabled`                   | `false`          | Use current cached copies for eligible resource and descriptor GETs on listed databases.                                                                                |
+| `ReadAcceleration:DirectFillTimeout`         | `00:00:00.250`   | Time allowed to refresh a cached copy after a read from the relational tables.                                                                                          |
+| `Projector:PollInterval`                     | `00:00:05`       | Time between worker polls.                                                                                                                                              |
+| `Projector:PageSize`                         | `100`            | Number of items the worker reads per page. Must be positive.                                                                                                            |
+| `Projector:MaxConcurrentTargets`             | `2`              | Maximum number of databases one API instance updates at once. Must be positive.                                                                                         |
+| `Projector:FailureBackoff`                   | `00:00:30`       | Wait before retrying after a database failure.                                                                                                                          |
+| `Projector:BaselineHighWaterMark`            | `1000`           | An activation or rebuild command pauses adding existing documents at this queue size and resumes when the queue falls below it. Integer from `1` through `2147483646`.  |
+| `Administration:WorkflowTimeout`             | `1.00:00:00`     | Time allowed for an administration command.                                                                                                                             |
+| `Status:StatusObservationTimeout`            | `00:00:05`       | Time allowed to read each target's status from the database.                                                                                                            |
+| `Status:EndpointTimeout`                     | `00:00:30`       | Time allowed for the entire HTTP status request.                                                                                                                        |
+| `Status:RequiredRole`                        | Unset            | Role required to call `GET /health/document-cache`. Choose a role reserved for administrators or operators, such as `cms-client`.                                       |
+
+Do not set `Targets`, `ReadAcceleration`, `Projector`, `Administration`, or
+`Status` to null. `Status` may be omitted or an object (including `{}`), but
+cannot be a scalar. Invalid configuration fails validation. For
+`Status:RequiredRole`, use a single role name with no spaces, commas, or quotes.
+An invalid role leaves the status endpoint unmapped instead of failing
+validation at startup. The caller's role is read under
+`JwtAuthentication:RoleClaimType`.
+
+Avoid `dms-client`, the default role assigned to ordinary API clients by
+`IdentitySettings:ClientRole`; it would give vendors access to the status
+endpoint. With the self-contained identity provider, use
+`IdentitySettings:ConfigServiceRole` (`cms-client` by default). Configure the
+identity provider to issue the selected role only to authorized administrators
+or operators. See [Check Status](../features/document-cache.md#check-status) for
+token setup.
+
+Use these exact .NET environment variable names to override settings. Index `0`
+is the first target; use `1`, `2`, and so on for additional entries.
+
+```ini
+DataManagement__DocumentCache__Targets__0__TenantKey=
+DataManagement__DocumentCache__Targets__0__DataStoreId=1
+DataManagement__DocumentCache__ReadAcceleration__Enabled=false
+DataManagement__DocumentCache__ReadAcceleration__DirectFillTimeout=00:00:00.250
+DataManagement__DocumentCache__Projector__PollInterval=00:00:05
+DataManagement__DocumentCache__Projector__PageSize=100
+DataManagement__DocumentCache__Projector__MaxConcurrentTargets=2
+DataManagement__DocumentCache__Projector__FailureBackoff=00:00:30
+DataManagement__DocumentCache__Projector__BaselineHighWaterMark=1000
+DataManagement__DocumentCache__Administration__WorkflowTimeout=1.00:00:00
+DataManagement__DocumentCache__Status__StatusObservationTimeout=00:00:05
+DataManagement__DocumentCache__Status__EndpointTimeout=00:00:30
+DataManagement__DocumentCache__Status__RequiredRole=cms-client
+```
+
+This example selects data store `1` and enables the protected status endpoint.
+Activation and accelerated reads each require a separate step. In local Docker
+deployments, the optional overlay maps the target settings and the base Compose
+file maps the remaining settings. See the
+[Docker appendix](../../getting-started/getting-started-appendix.md#optional-documentcache)
+for the corresponding `.env` variables. In other deployments, set the .NET
+variables in the API's environment.
+
 ### JwtAuthentication
 
 These settings tell the Ed-Fi API how to validate the bearer tokens issued by
@@ -417,6 +488,51 @@ values for each provider.
   | Description | How long, in seconds, a validated token is reused before it is validated again. `0` turns reuse off. Not mapped in Docker Compose |
 
 ---
+
+## Event Streaming with Kafka
+
+The
+[Kafka walkthrough](../../how-to-guides/how-to-set-up-kafka-cdc-streaming.mdx#prepare-the-api-and-cdc-settings)
+adds these settings under `Cdc` and activates DocumentCache for the same data
+store. API read acceleration is optional.
+
+| Setting in `Cdc`                                                                | Value in the walkthrough                                       | Purpose                                                                                                                        |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `Provider`                                                                      | `postgresql` or `sqlserver`                                    | Match the API's database engine (`postgresql` or `mssql`, respectively).                                                       |
+| `DeploymentKey`, `TenantKey`, `DataStoreId`                                     | `local`, empty string, `1`                                     | Select the deployment and data store. The tenant and data store ID must match the DocumentCache settings.                      |
+| `TopicPrefix`, `InstanceKey`, `Generation`, `PartitionCount`                    | `edfi`, `datastore-1`, `1`, `1`                                | Create the topic `edfi.instance.datastore-1-g1.documents.v1` with one partition. Keep these values across restarts.            |
+| `SetupConnectionString`                                                         | `127.0.0.1:5435` (PostgreSQL) or `127.0.0.1,1435` (SQL Server) | Connect to `edfi_cdc` from the host as the setup administrator. Keep the connection string private.                            |
+| `ProviderConnectionProperties`                                                  | `dms-postgresql:5432` or `dms-mssql:1433`                      | Connect to the database from Docker as `cdc_reader`, using `CDC_DATABASE_PASSWORD`.                                            |
+| `KafkaAdminBootstrapServers`, `KafkaBootstrapServers`                           | `127.0.0.1:9092`, `dms-kafka1:9092`                            | Reach the broker from the host and from Docker, respectively.                                                                  |
+| `ConnectEndpoint`, `WorkerMetricsEndpoint`                                      | `http://127.0.0.1:8083`, `http://127.0.0.1:9404/metrics`       | Reach Kafka Connect and read worker metrics from the host.                                                                     |
+| `Worker.HeapBytes`                                                              | `1073741824`                                                   | Match the worker memory in the [Compose settings](../../getting-started/getting-started-appendix.md#optional-kafka-streaming). |
+| `LagThresholdMilliseconds`, `Timing.MaximumObservationAgeMilliseconds`          | `5000`, `60000`                                                | Set how far the connector can fall behind and how old a measurement can be for the status check to pass.                       |
+| `Timing.CallMilliseconds`, `Timing.WaitMilliseconds`, `Timing.PollMilliseconds` | `180000`, `600000`, `1000`                                     | Set the timeout for one call, the total wait, and the interval between checks.                                                 |
+
+### CDC Record Size
+
+`Cdc.MaxRecordBytes` limits the size of a Kafka message, including the key, full
+resource, and metadata. The walkthrough sets it to 10,000,000 bytes. An API
+request within the API's size limit can still produce a larger Kafka message
+once resource links and metadata are added.
+
+An oversized message stops the connector task. Before raising the limit, check
+that each consumer can read a message of the new size. Then follow the
+[record-size increase procedure](https://github.com/Ed-Fi-Alliance-OSS/Data-Management-Service/blob/v8.1.0/reference/cdc-documentation/operations-runbook.md#record-size-increase)
+to pause streaming and update the connector, topic, and broker limits together.
+Save the new setting after the change succeeds.
+
+<details>
+<summary>Kafka settings that must accept the new record size</summary>
+
+| Component | Settings                                                                                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connector | Set `producer.override.max.request.size` to the limit and allow at least that much `producer.override.buffer.memory`, plus memory for the worker.                                                     |
+| Topic     | Set `max.message.bytes` to the limit.                                                                                                                                                                 |
+| Broker    | Allow the record in `message.max.bytes` or the topic override, `replica.fetch.max.bytes`, and `replica.fetch.response.max.bytes`. Allow at least 1 MiB above the limit in `socket.request.max.bytes`. |
+| Consumer  | Set `max.partition.fetch.bytes` and `fetch.max.bytes` to at least the limit. Allow enough memory to read a record of that size.                                                                       |
+
+</details>
 
 ## Configuration Service Settings
 
