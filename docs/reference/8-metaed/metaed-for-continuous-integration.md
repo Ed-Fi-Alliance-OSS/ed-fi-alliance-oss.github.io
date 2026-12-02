@@ -37,14 +37,12 @@ reference those projects directly as shown in this config file under
   "metaEdConfiguration": {
     "projects": [
       {
-        "namespaceName": "EdFi",
         "projectName": "Ed-Fi",
         "projectVersion": "3.3.1-b",
         "projectExtension": "",
         "description": "The Ed-Fi Data Model 3.3b"
       },
       {
-        "namespaceName": "Homograph",
         "projectName": "Homograph",
         "projectVersion": "1.0.0",
         "projectExtension": "homograph",
@@ -129,14 +127,12 @@ file, we can reuse the file above with a few additions.
     "deployDirectory": "c:\source\ed-fi",
     "projects": [
       {
-        "namespaceName": "EdFi",
         "projectName": "Ed-Fi",
         "projectVersion": "3.3.1-b",
         "projectExtension": "",
         "description": "The Ed-Fi Data Model 3.3b"
       },
       {
-        "namespaceName": "Homograph",
         "projectName": "Homograph",
         "projectVersion": "1.0.0",
         "projectExtension": "homograph",
