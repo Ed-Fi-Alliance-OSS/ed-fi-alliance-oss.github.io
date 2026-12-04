@@ -2,15 +2,15 @@
 
 Oct 11, 2023
 
+Updated: Dec 4, 2026 formal support ended in June 2025.
+
 ## What is Happening
 
-The next planned release of Analytics Middle Tier (AMT), version 4.1, will be
-the last fully supported release. From that point, it will be in [maintenance
-mode](./readme.mdx) until June, 2025. While in maintenance mode, new patch
-releases will occur for critical bugs and security updates. In 2025, AMT will
-move to the [Ed-Fi Community Tools](/getting-started/community-tools) and the source
-repository will be set into archive, signaling that the application support has
-formally ended.
+Analytics Middle Tier (AMT) version 4.1, released in December 2023, was the last
+fully supported release. It was in [maintenance mode](./readme.mdx) until June
+2025, when formal support ended. The AMT documentation has moved to [Ed-Fi
+Community
+Tools](/getting-started/community-tools/technology/analytics-middle-tier).
 
 ## Why?
 
@@ -31,9 +31,6 @@ pattern that the Ed-Fi Alliance no longer encourages, for several reasons:
 
 ## Next Steps for Users
 
-* No action required at this time.
-* Watch for a release announcement about Analytics Middle Tier 4.1, which will
-  work with .NET 8.
-* Anyone wishing to continue using Analytics Middle Tier from 2025 and beyond is
-  welcome to create a fork of the [source code
+* Anyone wishing to continue using Analytics Middle Tier is welcome to create a
+  fork of the [source code
   repository](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Analytics-Middle-Tier).
