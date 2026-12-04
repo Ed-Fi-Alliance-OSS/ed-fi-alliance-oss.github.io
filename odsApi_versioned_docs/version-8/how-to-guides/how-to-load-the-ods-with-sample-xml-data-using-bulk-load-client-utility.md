@@ -43,10 +43,11 @@ deployment's Data Standard. This command clones `v5.2.0`, for Data Standard
 5.2. For Data Standard 6.1, change `--branch v5.2.0` to `--branch v6.1.0`.
 
 ```powershell
-git clone --depth 1 --branch v5.2.0 https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard.git C:\Ed-Fi-Data-Standard
-$dataStandard = "C:\Ed-Fi-Data-Standard"
-$working = "C:\bulkload"
+$dataStandard = Join-Path $HOME "Ed-Fi-Data-Standard"
+$working = Join-Path $HOME "bulkload"
 $api = "http://localhost:8080/api"
+git clone --depth 1 --branch v5.2.0 https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard.git $dataStandard
+New-Item -ItemType Directory -Force -Path "$working/descriptors", "$working/sample" | Out-Null
 ```
 
 The load uses three folders from the repository:
@@ -145,26 +146,29 @@ Load the descriptors first. The sample data references them.
 
 ```powershell
 dotnet $bulkLoad -b $api -k $loader.Key -s $loader.Secret `
-  -d "$dataStandard\Descriptors" -w "$working\descriptors" -x "$dataStandard\Schemas\Bulk" `
+  -d "$dataStandard/Descriptors" -w "$working/descriptors" -x "$dataStandard/Schemas/Bulk" `
   -c 10 -l 10 -t 5 -r 2
+if ($LASTEXITCODE -ne 0) { throw "Descriptor load failed with exit code $LASTEXITCODE" }
 ```
 
 | Option | Why |
 | --- | --- |
 | `-b` | The API base URL. The tool reads the token, metadata and dependency URLs from it. |
-| `-w` | A working folder for the hash and metadata files. Use a separate folder for each data folder, so a rerun compares against the right hash file. |
+| `-w` | A working folder for the hash and metadata files. It must already exist. Use a separate folder for each data folder, so a rerun compares against the right hash file. |
 | `-x` | The XSD folder from the same Data Standard tag as the data |
 | `-c`, `-l`, `-t`, `-r` | Lower concurrency and a few retries. The tool's defaults send enough requests at once to hit the API's [rate limit](#429-too-many-requests) and circuit breaker. |
 
-The tool exits with `0` when every resource loads. It logs each failed resource
-with its HTTP status and the API's response.
+The tool exits with `0` only when every resource loads, and the last line stops
+with an error if it doesn't. The tool logs each failed resource with its HTTP
+status and the API's response.
 
 ## Step 6. Load the Sample Data
 
 ```powershell
 dotnet $bulkLoad -b $api -k $loader.Key -s $loader.Secret `
-  -d "$dataStandard\Samples\Sample XML" -w "$working\sample" -x "$dataStandard\Schemas\Bulk" `
+  -d "$dataStandard/Samples/Sample XML" -w "$working/sample" -x "$dataStandard/Schemas/Bulk" `
   -c 10 -l 10 -t 5 -r 2
+if ($LASTEXITCODE -ne 0) { throw "Sample data load failed with exit code $LASTEXITCODE" }
 ```
 
 The tool loads the resources in dependency order, starting with the
@@ -175,10 +179,12 @@ sample-only descriptors and education organizations.
 The `SeedLoader` credentials can't read data, so use the credentials from
 [Getting Started - Configure a Data
 Store](../getting-started/configure-data-store.md#step-1-create-api-credentials).
-Replace `<key>` and `<secret>`, then ask for record counts:
+The commands prompt for the key and secret, then request record counts:
 
 ```powershell
-$readAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("<key>:<secret>"))
+$readKey = Read-Host "Read client key"
+$readSecret = Read-Host "Read client secret" -MaskInput
+$readAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$($readKey):$readSecret"))
 $readToken = Invoke-RestMethod -Method Post -Uri "$api/oauth/token" `
   -Headers @{ Authorization = "Basic $readAuth" } `
   -ContentType "application/x-www-form-urlencoded" -Body @{ grant_type = "client_credentials" }
@@ -189,7 +195,9 @@ foreach ($resource in "schools", "students", "studentSchoolAssociations") {
 }
 ```
 
-Each resource should report a count above zero.
+Each resource should report a count above zero. The counts are only a spot
+check. A clean exit from Steps 5 and 6 is what shows that every resource
+loaded.
 
 ## Step 8. Run the Load Again
 
@@ -217,7 +225,7 @@ Pass the URL that a client uses for the data store, up to but not including
 
 Use the same URL in place of `$api` in Step 4. Each data store is a separate
 database, so run Steps 4 to 6 once for each data store, with its own working
-folders.
+folders. Create them before the load, as in Step 2.
 
 As written, Step 3 associates the application with the first data store only.
 Add `-DataStoreIds` with the ID of every data store you load, and in a
@@ -284,5 +292,11 @@ A record refers to something that isn't loaded yet:
 
 If XSD validation fails across many files, or the API rejects many records with
 `400`, the sample data doesn't match the deployment's
-Data Standard. Clone the tag that matches the deployment (Step 2), delete the
-working folders, and rerun from Step 5.
+Data Standard. To fix it:
+
+1. Delete the cloned folder and the working folders, then run Step 2 again
+   with the tag that matches the deployment.
+2. Run Step 3 again with the matching education organization list and a
+   different `-ApplicationName`, so the application has every education
+   organization in the sample data for the chosen Data Standard.
+3. Run Steps 5 and 6.
