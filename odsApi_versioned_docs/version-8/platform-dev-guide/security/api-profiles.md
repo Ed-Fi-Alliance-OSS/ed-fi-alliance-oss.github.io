@@ -65,11 +65,21 @@ The API returns these errors when Profile usage is invalid:
 - `406 Not Acceptable` (`GET`) or `415 Unsupported Media Type` (`POST`/`PUT`),
   with `urn:ed-fi:api:profile:invalid-profile-usage`: the header names a
   Profile that doesn't exist.
-- `406 Not Acceptable` (`urn:ed-fi:api:profile:invalid-profile-usage`): the
-  header names a Profile that failed to load, or the API client has such a
-  Profile assigned (see [Profile Definition](#profile-definition)).
-- `503 Service Unavailable`: the Ed-Fi API couldn't reach the Configuration
-  Service to load Profiles. Retry later.
+- `406 Not Acceptable` (`urn:ed-fi:api:profile:invalid-profile-usage`): a
+  `GET` whose `Accept` header selects a Profile that failed to load, or a `POST`
+  or `PUT` whose `Content-Type` header names one (see [Profile
+  Definition](#profile-definition)). A `GET` selects the first Profile media
+  type in its `Accept` header, skipping any with `q=0`; other quality values
+  don't change the order. A Profile that failed to load doesn't cause this
+  error when it's listed after the selected one or only with `q=0`.
+- `406 Not Acceptable` (`urn:ed-fi:api:profile:invalid-profile-usage`): the API
+  client has a Profile assigned that failed to load. The client's resource
+  requests get this error whatever the resource, method, or Profile the header
+  selects, though a malformed Profile media type still gets `400` first.
+- `503 Service Unavailable`: the Ed-Fi API couldn't load Profiles. Either it
+  couldn't reach the Configuration Service, or, when any Profiles are defined,
+  it couldn't resolve the relational mapping set it validates them against. The
+  Ed-Fi API log names the cause. Retry later.
 
 ![Depiction of the inclusion of all properties](/img/reference/ods-api/incl-all-properties.png)
 
@@ -142,18 +152,29 @@ The Ed-Fi API checks each Profile against the API schema when it loads it:
 
 - A Profile that names a resource that doesn't exist, or that names an unknown
   member in an `IncludeOnly` or `ExcludeOnly` selection, isn't loaded. The
-  Ed-Fi API logs an error and skips it. Requests that name it in a header get
+  Ed-Fi API logs an error and skips it. Requests that select it in a header get
   `406`.
 - Listing an identity member (such as `schoolId`) in an `ExcludeOnly` selection,
   or a reference or object that contains one, also makes the Profile fail to
   load. Identity members can't be excluded.
+- An `Object` or `Collection` rule in a `WriteContentType` that names a member
+  the resource doesn't have makes the Profile fail to load, even directly under
+  an `IncludeAll` selection. Under a `ReadContentType`'s `IncludeAll`
+  selection, such a rule is ignored.
+- A `Property`, `Object`, or `Collection` rule that names the `_ext` wrapper, at
+  any level, makes the Profile fail to load. Select an extension with an
+  `Extension` rule that names its namespace, such as
+  `<Extension name="sample" memberSelection="IncludeAll" />`.
 
 :::warning
 
 If a Profile that's assigned to an API client fails to load, the Ed-Fi API
-refuses every resource request from that client with `406`. Check the Ed-Fi API
-log for Profile validation errors after you create or update a Profile, and fix
-the Profile or remove the assignment.
+refuses that client's resource requests with `406`, including requests for
+resources the Profile doesn't cover (see the error list above). Earlier
+releases loaded some of these Profiles, so an upgrade can cause this. Check the
+Ed-Fi API log for Profile validation errors after you create or update a
+Profile and after you upgrade the Ed-Fi API, and fix the Profile or remove the
+assignment.
 
 :::
 
@@ -277,14 +298,20 @@ School's addresses):
 </Profile>
 ```
 
-Collection rules must keep the members that identify each item. For School
-`addresses`, those are `addressTypeDescriptor`, `city`, `postalCode`,
-`stateAbbreviationDescriptor`, and `streetNumberName`. An `ExcludeOnly` rule
-inside the collection that lists any of them, or a reference or object that
-contains one, makes the Profile fail to load. If a writable `IncludeOnly` rule
-leaves any of them out, every `POST` and `PUT` that uses the Profile fails with
-`500 Internal Server Error`. A collection that the Profile excludes in full is
-not affected, because writes keep its items as stored.
+Each collection has members that identify its items. For School `addresses`,
+those are `addressTypeDescriptor`, `city`, `postalCode`,
+`stateAbbreviationDescriptor`, and `streetNumberName`.
+
+- A readable `IncludeOnly` rule can leave them out, as the example above
+  does.
+- A `WriteContentType` that keeps the collection must keep all of them. If a
+  writable `IncludeOnly` rule on or inside the collection leaves any of them
+  out, every `POST` and `PUT` that uses the Profile fails with
+  `500 Internal Server Error`. A collection that the Profile excludes in full
+  is not affected, because writes keep its items as stored.
+- In either content type, an `ExcludeOnly` rule inside the collection can't
+  exclude them. Listing any of them, or a reference or object that contains
+  one, makes the Profile fail to load.
 
 The data policy can contain filters on child collection items (e.g., only
 include Physical and Shipping addresses). Filter values are full descriptor
