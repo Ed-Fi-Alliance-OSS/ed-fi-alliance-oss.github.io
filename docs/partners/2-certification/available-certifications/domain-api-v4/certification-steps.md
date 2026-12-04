@@ -2,8 +2,8 @@
 
 :::warning
 
-The  Ed-Fi Domain API for Data Standard v4 Certification is no longer supported. Please refer to
-[Ed-Fi Domain API for Data Standard V5 Certification](https://docs.ed-fi.org/partners/certification/available-certifications/domain-api-v5/). 
+The Ed-Fi Domain API for Data Standard v4 Certification is no longer supported. Please refer to
+[Ed-Fi Domain API for Data Standard v5 Certification](../domain-api-v5/readme.md).
 
 :::
 
