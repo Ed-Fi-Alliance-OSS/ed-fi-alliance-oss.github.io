@@ -40,7 +40,7 @@ Key settings you may want to review:
 | `SECURITY_*` | Where the ODS/API's `EdFi_Security` database lives (engine via `SECURITY_DB_ENGINE` — it may differ from `DB_ENGINE` — plus server, database name, container) and how to sign in, used to copy the built-in claim sets — SQL Server uses the dedicated `SECURITY_DB_USERNAME` / `SECURITY_DB_PASSWORD` login (or Windows integrated auth); PostgreSQL uses `POSTGRES_SECURITY_*`, falling back to `POSTGRES_*` |
 | `ADMIN_USERNAME` | Username of the human bootstrap admin; when set, the scripts add them to the team so the **Applications** and **Profiles** pages work for that account |
 
-See the [Appendix](quick-start-appendix) for the full environment variable
+See the [Appendix](./quick-start-appendix.md) for the full environment variable
 reference.
 
 ### URLs per Deployment
@@ -116,7 +116,7 @@ application later fails with
 
 1. **`bootstrap.ps1`** — provisions the machine (service-account) client in the
    identity provider and seeds the matching machine user in the Admin App
-   database. See [Machine User Setup](machine-user-setup) for what it does and
+   database. See [Machine User Setup](./machine-user-setup.md) for what it does and
    how to do it manually instead.
 2. **`quick-start.ps1`** — provisions the team, environment, tenant, ODS
    instances, and ownerships through the Admin App API, and adds the machine

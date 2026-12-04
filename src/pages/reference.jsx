@@ -137,7 +137,8 @@ function Header() {
 export default function Partners() {
   const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout title="Reference">
+    <Layout title="Reference"
+      description="Reference documentation for the Ed-Fi Data Standard and Ed-Fi technology suite.">
       <Header></Header>
       <Main></Main>
     </Layout>

@@ -278,7 +278,7 @@ resources instead of duplicating them.
   `EdFi_Admin.dbo.OdsInstances` on the target ODS/API; otherwise the sync finds
   nothing to attach. Query the table and use its real `OdsInstanceId` values —
   see
-  [Set Up the ODS Instances](run-the-quick-start#set-up-the-ods-instances-odss_json).
+  [Set Up the ODS Instances](./run-the-quick-start.md#set-up-the-ods-instances-odss_json).
 - **`ODS instance "<name>" does not exist in Admin API` when creating an
   application.** The Admin App matches the environment's ODS against the Admin
   API's `GET /v2/odsInstances` list **by name**, and that list comes from
@@ -286,7 +286,7 @@ resources instead of duplicating them.
   or its `Name` differs from the `name` in `ODSS_JSON`. Check with
   `SELECT OdsInstanceId, Name FROM dbo.OdsInstances` against `EdFi_Admin`; if
   the row is missing, create it (see
-  [Set Up the ODS Instances](run-the-quick-start#set-up-the-ods-instances-odss_json)),
+  [Set Up the ODS Instances](./run-the-quick-start.md#set-up-the-ods-instances-odss_json)),
   restart the ODS/API, and make sure `ODSS_JSON` uses the exact same name.
 - **`/auth/me` returns 401 with `"Token claim validation failed"`.** The token's
   `iss` does not equal the Admin App's configured `AUTH0_CONFIG_SECRET.ISSUER`,
@@ -316,4 +316,4 @@ resources instead of duplicating them.
   missing the `client_credentials` grant. On Keycloak confirm the client exists
   with **Service accounts** enabled and the audience / `login:app` / `client_id`
   mappers in place (see
-  [Setup Keycloak machine account](machine-user-setup#setup-keycloak-machine-account-manually)).
+  [Setup Keycloak machine account](./machine-user-setup.md#setup-keycloak-machine-account-manually)).

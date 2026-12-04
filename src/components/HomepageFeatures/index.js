@@ -4,6 +4,7 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 const FeatureList = [
@@ -56,9 +57,9 @@ function Feature({ title, description, href }) {
       <div className="padding-horiz--md margin-bottom--lg">
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
-        <a href={href} class="button button--primary">
+        <Link to={href} className="button button--primary">
           Read more »
-        </a>
+        </Link>
       </div>
     </div>
   );

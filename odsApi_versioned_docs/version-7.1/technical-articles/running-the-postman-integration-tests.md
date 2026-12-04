@@ -2,7 +2,7 @@
 
 The Ed-Fi ODS / API includes several collections of Postman tests that can be executed against a Test Harness included in the ODS / API source code.
 
-The following instructions assume that the Ed-Fi ODS / API has been successfully set up and is running in a local environment per the instructions in the [Getting Started](../getting-started) documentation. This documentation takes you through two options for running Postman test collections.
+The following instructions assume that the Ed-Fi ODS / API has been successfully set up and is running in a local environment per the instructions in the [Getting Started](../getting-started/readme.md) documentation. This documentation takes you through two options for running Postman test collections.
 
 ## Running Postman Test Collections via PowerShell
 

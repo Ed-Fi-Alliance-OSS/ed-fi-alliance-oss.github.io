@@ -12,7 +12,7 @@ See [What's New](../whats-new/) for detailed model changes in the Data Standard 
 
 :::note
 
-Attributes in the Model Diagram and the Entity, References, and Descriptor sections may be removed once they meet the Ed-Fi Data Standard removal policy, which states that elements are eligible for removal two years after being marked as deprecated (typically after two major release cycles with breaking changes).  The removal policy was put in use in Data Standard v5.0 and in v6.0.  For a complete list of removed elements in DS v6.0, refer to: [Removed previously marked deprecated properties](https://docs.ed-fi.org/reference/data-exchange/data-standard/whats-new/whats-new-v60#removed-previously-marked-deprecated-properties)
+Attributes in the Model Diagram and the Entity, References, and Descriptor sections may be removed once they meet the Ed-Fi Data Standard removal policy, which states that elements are eligible for removal two years after being marked as deprecated (typically after two major release cycles with breaking changes).  The removal policy was put in use in Data Standard v5.0 and in v6.0.  For a complete list of removed elements in DS v6.0, refer to: [Removed previously marked deprecated properties](/reference/data-exchange/data-standard/whats-new/whats-new-v60/#removed-previously-marked-deprecated-properties)
 
 :::
 

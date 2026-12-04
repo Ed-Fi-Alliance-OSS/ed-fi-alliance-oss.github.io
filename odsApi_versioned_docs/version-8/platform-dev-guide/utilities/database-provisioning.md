@@ -120,7 +120,7 @@ produced by MetaEd. The first `--schema` path is the core schema; the rest are
 extensions. See [Extending API
 DataModel](../extensibility-customization/extending-api-datamodel.md) and the
 `AppSettings:ApiSchema:Path` setting in [Configuration
-Details](../configuration/configuration-details) for how the runtime locates
+Details](../configuration/configuration-details.mdx) for how the runtime locates
 these files.
 
 ### Computing the schema fingerprint (`hash`)

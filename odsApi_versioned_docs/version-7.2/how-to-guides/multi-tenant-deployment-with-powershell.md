@@ -1,5 +1,5 @@
 ---
-description: Instructions for local configuration for multi-tenancy.
+description: "Ed-Fi ODS/API 7.2 (no longer maintained): Instructions for local configuration for multi-tenancy."
 ---
 
 # How-To: Perform Multi-Tenant Database Deployment from Source Code

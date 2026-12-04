@@ -4,6 +4,12 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import {
+  odsApiVersions,
+  dataStandardVersions,
+  generateDescription,
+} from './src/utils/description.mjs';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Ed-Fi Alliance',
@@ -15,6 +21,9 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // Canonical URLs: GitHub Pages serves every route as a folder (`/x/`), so emit
+  // trailing-slash URLs in canonical tags, og:url, the sitemap, and links.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -45,6 +54,8 @@ const config = {
         },
         blog: {
           showReadingTime: true,
+          blogDescription:
+            'News, release announcements, and technical articles from the Ed-Fi Alliance technology team.',
           editUrl:
             'https://github.com/ed-fi-alliance-oss/ed-fi-alliance-oss.github.io/tree/main/blog/',
         },
@@ -110,33 +121,7 @@ const config = {
         showLastUpdateTime: true,
         includeCurrentVersion: false,
         lastVersion: '7.3',
-        versions: {
-          5.4: {
-            banner: 'unmaintained',
-            badge: true,
-            path: '5.4',
-            className: 'unmaintained',
-          },
-          6.2: {
-            banner: 'unmaintained',
-            badge: true,
-            path: '6.2',
-            className: 'unmaintained',
-          },
-          7.1: {
-            banner: 'unmaintained',
-            badge: true,
-            path: '7.1',
-            className: 'unmaintained',
-          },
-          7.2: { banner: 'unmaintained', badge: true, path: '7.2' },
-          7.3: { banner: 'none', badge: true },
-          8: {
-            banner: 'none',
-            badge: true,
-            path: '8',
-          },
-        },
+        versions: odsApiVersions,
       },
     ],
     [
@@ -150,27 +135,7 @@ const config = {
         showLastUpdateTime: true,
         includeCurrentVersion: false,
         lastVersion: '6',
-        versions: {
-          6: { banner: 'none', badge: true },
-          5: {
-            banner: 'none',
-            badge: true,
-            path: '5',
-            className: 'active',
-          },
-          4: {
-            banner: 'unmaintained',
-            badge: true,
-            path: '4',
-            className: 'unmaintained',
-          },
-          3: {
-            banner: 'unmaintained',
-            badge: true,
-            path: '3',
-            className: 'unmaintained',
-          },
-        },
+        versions: dataStandardVersions,
       },
     ],
     [
@@ -930,6 +895,19 @@ const config = {
   ],
   markdown: {
     mermaid: true,
+    // Generate a meta description when a page does not set one in front matter.
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      if (!result.frontMatter.description) {
+        const description = generateDescription({
+          content: result.content,
+          frontMatter: result.frontMatter,
+          filePath: params.filePath,
+        });
+        if (description) result.frontMatter.description = description;
+      }
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: 'throw',
     },

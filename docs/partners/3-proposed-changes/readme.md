@@ -30,13 +30,13 @@ _Annual cadence for credential changes_
 
 * New Requirements
   * [Alignment with new Break-Rest Development cadence](https://docs.ed-fi.org/reference/roadmap/cadence/)
-  * [Require that each student has a calendar reference](https://docs.ed-fi.org/partners/certification/available-certifications/sis-v4/test-scenarios/student-school-association-scenarios)
+  * [Require that each student has a calendar reference](/partners/certification/available-certifications/sis-v4/test-scenarios/student-school-association-scenarios/)
   * [Add historical transcript records to SIS certification testing](https://docs.ed-fi.org/partners/certification/available-certifications/sis-v4/test-scenarios/student-academic-record-scenarios/)
-  * [Require pricing statement for registry](https://docs.ed-fi.org/partners/certification/certification-for-data-providers/pricing-statement)
-  * [Require more detailed availability statements](https://docs.ed-fi.org/partners/certification/certification-for-data-providers/product-availability-information)
-  * [Retire platform Consumer Badge](https://docs.ed-fi.org/partners/badging/available-badges/ed-fi-ods-platform-consumer-badge)
+  * [Require pricing statement for registry](/partners/certification/certification-for-data-providers/pricing-statement/)
+  * [Require more detailed availability statements](/partners/certification/certification-for-data-providers/product-availability-information/)
+  * [Retire platform Consumer Badge](/partners/badging/available-badges/ed-fi-ods-platform-consumer-badge/)
   * [Rename Managed ODS API Platform Badge to Managed Service Provider Badge](http://localhost:3000/partners/badging/available-badges/ed-fi-ods-platform-consumer-badge)
-* [API Best Practices Became Requirements](https://docs.ed-fi.org/partners/certification/certification-for-data-providers/api-integration-best-practices)
+* [API Best Practices Became Requirements](/partners/certification/certification-for-data-providers/api-integration-best-practices/)
   * Connections and security: allow for multiple Ed-Fi API connections with different key/secret combos
   * Performance and optimization to minimize API transactions and reduce network traffic
   * API consuming clients minimize transactions

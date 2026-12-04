@@ -83,7 +83,7 @@ unless and until needed.
 With all prior steps completed, click on the "Update Configuration" button. Once
 configuration is verified, "Configuration was modified" will appear in the
 top-right of the screen. From here, it is recommended to view [Quick
-Start](../getting-started/quick-start) for additional information on how to use
+Start](./quick-start.md) for additional information on how to use
 Data Import.
 
 ![Update Configuration](https://edfidocs.blob.core.windows.net/$web/img/reference/data-import/getting-started/Snag_24286a65.png)
@@ -91,4 +91,4 @@ Data Import.
 ### Step 5. (Optional) Use Quick Start for an Introduction to Data Import
 
 For a walk-through of your first import with Data Import, please follow the
-[Quick Start](../getting-started/quick-start) instructions on the next page.
+[Quick Start](./quick-start.md) instructions on the next page.

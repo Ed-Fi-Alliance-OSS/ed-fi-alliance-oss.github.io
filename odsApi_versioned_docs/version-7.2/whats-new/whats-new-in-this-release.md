@@ -1,5 +1,5 @@
 ---
-description: Detailed description of new features in ODS/API v7.2.
+description: "Ed-Fi ODS/API 7.2 (no longer maintained): Detailed description of new features in ODS/API v7.2."
 sidebar_position: 1
 ---
 

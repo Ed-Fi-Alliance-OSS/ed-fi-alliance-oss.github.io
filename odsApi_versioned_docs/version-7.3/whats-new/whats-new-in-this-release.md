@@ -57,7 +57,7 @@ and conformance, see [Ed-Fi OneRoster® Service Reference](/reference/oneroster)
 
 Implementing extensions in Ed-Fi ODS / API v7.3.2 requires implementers to
 update to [MetaEd IDE v4.7](/reference/metaed). Refer to [MetaEd 4.7 What's
-New](/reference/metaed/releases/4.7.0) for details on latest updates and
+New](/reference/metaed/releases/4.7.0/) for details on latest updates and
 improvements.
 
 ### Configuration Updates
@@ -70,5 +70,5 @@ Details](/reference/ed-fi-api/platform-dev-guide/configuration/configuration-det
 
 Refer to [What's New in Previous v7.x
 Releases](./whats-new-in-prev-v7x-releases.md) for details on the features added
-in previous v7.x releases. Refer to [Downloads](./../downloads) for the previous
+in previous v7.x releases. Refer to [Downloads](../downloads.md) for the previous
 v7.3.0 release tags and binaries.

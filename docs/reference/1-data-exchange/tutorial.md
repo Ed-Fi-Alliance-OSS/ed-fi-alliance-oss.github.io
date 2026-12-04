@@ -7,7 +7,7 @@ sidebar_position: 7
 Audience: developers who wish to learn how to use an Ed-Fi API.
 
 Background assumptions: basic knowledge of REST API semantics and basic
-familiarity with [data exchange standards](./).
+familiarity with [data exchange standards](./readme.md).
 
 This tutorial will walk through some basic interactions with an Ed-Fi API. It
 uses a live application running Ed-Fi Data Standard version 6.1 (hosted via the
@@ -436,7 +436,7 @@ A few tips to help you navigate and use the tool:
 The following resources will help you learn more about working with an Ed-Fi API
 application:
 
-* [Ed-Fi API Guidelines](./api-guidelines/): this space contains guidance on how
+* [Ed-Fi API Guidelines](./api-guidelines/readme.md): this space contains guidance on how
   to build a compliant Ed-Fi API application. Those who are writing client
   applications that interact with a compatible Ed-Fi API application can also
   benefit by learning more about what to expect from the system.

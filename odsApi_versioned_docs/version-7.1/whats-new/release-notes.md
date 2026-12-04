@@ -1,5 +1,5 @@
 ---
-description: Release notes for ODS/API v7.1
+description: "Ed-Fi ODS/API 7.1 (no longer maintained): Release notes for ODS/API v7.1."
 ---
 
 # Release Notes
