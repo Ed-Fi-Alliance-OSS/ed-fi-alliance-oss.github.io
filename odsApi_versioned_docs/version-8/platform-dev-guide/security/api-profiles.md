@@ -48,12 +48,16 @@ to the request (i.e. `Accept` for `GET` requests, and `Content-Type` for
 The API returns these errors when Profile usage is invalid:
 
 - `400 Bad Request` (`urn:ed-fi:api:profile:invalid-profile-usage`): the
-  Profile media type is malformed, names a different resource than the one
-  requested, or uses the wrong usage type for the method (a `writable` type on
-  a `GET`, or a `readable` type on a `POST` or `PUT`). It's also returned when
-  the header names a Profile that doesn't include the requested resource and
-  none of the client's assigned Profiles cover it; if assigned Profiles do
-  cover it, the response is `403` instead.
+  Profile media type doesn't match the Ed-Fi Profile format, names a different
+  resource than the one requested, or uses the wrong usage type for the method
+  (a `writable` type on a `GET`, or a `readable` type on a `POST` or `PUT`).
+  It's also returned when the header names a Profile that doesn't include the
+  requested resource and none of the client's assigned Profiles cover it; if
+  assigned Profiles do cover it, the response is `403` instead.
+- `415 Unsupported Media Type` (`urn:ed-fi:api:unsupported-media-type`): on a
+  `POST` or `PUT`, the `Content-Type` isn't a valid media type, such as one
+  with an unterminated quoted parameter. This is checked before any Profile
+  check.
 - `405 Method Not Allowed` (`urn:ed-fi:api:profile:method-usage`): the Profile
   has no read content type for the resource (on a `GET`) or no write content
   type (on a `POST` or `PUT`).
@@ -75,11 +79,13 @@ The API returns these errors when Profile usage is invalid:
 - `406 Not Acceptable` (`urn:ed-fi:api:profile:invalid-profile-usage`): the API
   client has a Profile assigned that failed to load. The client's resource
   requests get this error whatever the resource, method, or Profile the header
-  selects, though a malformed Profile media type still gets `400` first.
+  selects. Header checks come first: a `Content-Type` that isn't a valid media
+  type still gets `415`, and a Profile media type that doesn't match the Ed-Fi
+  Profile format still gets `400`.
 - `503 Service Unavailable`: the Ed-Fi API couldn't load Profiles. Either it
-  couldn't reach the Configuration Service, or, when any Profiles are defined,
-  it couldn't resolve the relational mapping set it validates them against. The
-  Ed-Fi API log names the cause. Retry later.
+  couldn't load Profile data from the Configuration Service, or, when any
+  Profiles are defined, it couldn't resolve the relational mapping set it
+  validates them against. The Ed-Fi API log names the cause. Retry later.
 
 ![Depiction of the inclusion of all properties](/img/reference/ods-api/incl-all-properties.png)
 
