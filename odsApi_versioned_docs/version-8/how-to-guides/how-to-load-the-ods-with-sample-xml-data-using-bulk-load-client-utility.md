@@ -110,8 +110,9 @@ $loader = Get-SmokeTestCredential -ConfigServiceUrl "http://localhost:8081" `
 data uses. It returns the secret only once, so keep `$loader` for the rest of
 the session. If you lose it, for example because the session closed, run Step
 3 again with a different `-ApplicationName`. Application names must be unique
-for the vendor, so a second call with the same name fails. See [Getting Started - Configure a Data
-Store](../getting-started/configure-data-store.md) for how the helper works.
+for the vendor, so a second call with the same name fails. See [Getting
+Started - Configure a Data Store](../getting-started/configure-data-store.md)
+for how the helper works.
 It's for local development only; elsewhere, create the vendor and application
 through the Configuration Service (see [API Client and Data Store
 Configuration](../platform-dev-guide/configuration/api-client-and-data-store-configuration.md)).
@@ -145,7 +146,7 @@ foreach ($year in 1991..2037) {
 Load the descriptors first. The sample data references them.
 
 ```powershell
-dotnet $bulkLoad -b $api -k $loader.Key -s $loader.Secret `
+dotnet $bulkLoad -b $api -k $loader.Key "--secret=$($loader.Secret)" `
   -d "$dataStandard/Descriptors" -w "$working/descriptors" -x "$dataStandard/Schemas/Bulk" `
   -c 10 -l 10 -t 5 -r 2
 if ($LASTEXITCODE -ne 0) { throw "Descriptor load failed with exit code $LASTEXITCODE" }
@@ -154,18 +155,19 @@ if ($LASTEXITCODE -ne 0) { throw "Descriptor load failed with exit code $LASTEXI
 | Option | Why |
 | --- | --- |
 | `-b` | The API base URL. The tool reads the token, metadata and dependency URLs from it. |
+| `--secret=` | The secret and the option in one argument. A generated secret can start with `-`, which the tool would otherwise read as another option. |
 | `-w` | A working folder for the hash and metadata files. It must already exist. Use a separate folder for each data folder, so a rerun compares against the right hash file. |
 | `-x` | The XSD folder from the same Data Standard tag as the data |
 | `-c`, `-l`, `-t`, `-r` | Lower concurrency and a few retries. The tool's defaults send enough requests at once to hit the API's [rate limit](#429-too-many-requests) and circuit breaker. |
 
-The tool exits with `0` only when every resource loads, and the last line stops
-with an error if it doesn't. The tool logs each failed resource with its HTTP
+A zero exit code means the client reported no load errors; otherwise the last
+line stops with an error. The client logs each failed resource with its HTTP
 status and the API's response.
 
 ## Step 6. Load the Sample Data
 
 ```powershell
-dotnet $bulkLoad -b $api -k $loader.Key -s $loader.Secret `
+dotnet $bulkLoad -b $api -k $loader.Key "--secret=$($loader.Secret)" `
   -d "$dataStandard/Samples/Sample XML" -w "$working/sample" -x "$dataStandard/Schemas/Bulk" `
   -c 10 -l 10 -t 5 -r 2
 if ($LASTEXITCODE -ne 0) { throw "Sample data load failed with exit code $LASTEXITCODE" }
@@ -196,8 +198,7 @@ foreach ($resource in "schools", "students", "studentSchoolAssociations") {
 ```
 
 Each resource should report a count above zero. The counts are only a spot
-check. A clean exit from Steps 5 and 6 is what shows that every resource
-loaded.
+check, not proof that every resource loaded.
 
 ## Step 8. Run the Load Again
 
@@ -223,14 +224,15 @@ Pass the URL that a client uses for the data store, up to but not including
 | Multi-tenant | `http://localhost:8080/api/{tenant}` |
 | Multi-tenant with school-year routing | `http://localhost:8080/api/{tenant}/2025` |
 
-Use the same URL in place of `$api` in Step 4. Each data store is a separate
-database, so run Steps 4 to 6 once for each data store, with its own working
-folders. Create them before the load, as in Step 2.
-
 As written, Step 3 associates the application with the first data store only.
 Add `-DataStoreIds` with the ID of every data store you load, and in a
 multi-tenant deployment add `-Tenant` with the tenant name. See [Multiple data
 stores](../getting-started/configure-data-store.md#step-1-create-api-credentials).
+
+Each data store is a separate database, so load each one separately. For each
+data store, set `$api` to its URL, set `$working` to a new folder and run the
+`New-Item` line from Step 2, then run Steps 4 to 7. In Step 7, use read
+credentials that are associated with that data store.
 
 The tool gets the token URL from the API. If that URL isn't reachable from your
 machine, add `-o` with the token URL, such as `$api/oauth/token`.
@@ -252,14 +254,16 @@ For failures that aren't listed here, see
 
 ### 401 Unauthorized or 403 Forbidden
 
-- `401`: the key or secret is wrong, or the token expired. Create new
-  credentials (Step 3).
+- `401`: the key or secret is wrong, or the token expired. Run the step again
+  to request a new token. If that fails, create new credentials (Step 3) with
+  a different `-ApplicationName`.
 - `403` on every request: the credentials aren't associated with the data
   store, or the claim set doesn't allow the resource. Use the `SeedLoader`
   claim set.
 - `403` on some resources, such as sections or student school associations:
   the application is missing an education organization that the data uses.
-  Add it to the application's `educationOrganizationIds`.
+  Run Step 3 again with the full list for your Data Standard and a different
+  `-ApplicationName`, then rerun the load.
 
 ### 429 Too Many Requests
 
@@ -290,9 +294,8 @@ A record refers to something that isn't loaded yet:
 
 ### Wrong Data Standard Version
 
-If XSD validation fails across many files, or the API rejects many records with
-`400`, the sample data doesn't match the deployment's
-Data Standard. To fix it:
+If the API rejects many records with `400`, the sample data may not match the
+deployment's Data Standard. To fix it:
 
 1. Delete the cloned folder and the working folders, then run Step 2 again
    with the tag that matches the deployment.
