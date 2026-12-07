@@ -153,7 +153,7 @@ Some Ed-Fi API resources let a PUT change a record's natural key. To find out wh
   - If the reference is part of a record's natural key, that record's natural key has changed too. Handle it with these same rules: a PUT if its resource supports natural key updates, otherwise a POST under its new natural key.
   - If the reference is not part of the record's natural key, run a PUT on that record with the new reference.
 
-  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. The API rejects a DELETE on a record that other records still reference.
+  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. The API rejects a DELETE on a record that other records still reference, with a [`409 Conflict`](/reference/ed-fi-api/8/client-developers-guide/error-response-knowledge-base#dependent-item-exists) error.
 
 When a PUT changes a natural key, the API may also update the records that reference it. ODS/API 7.3 does this for the resources listed in Cascading Key Updates. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
 
