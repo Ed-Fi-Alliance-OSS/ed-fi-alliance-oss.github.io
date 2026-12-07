@@ -82,6 +82,8 @@ The diagram above shows a SIS application using an API provided by the orchestra
 
 Calling an orchestrator’s API allows the front-end application to provide their customers with a unified front end. It is this architecture that allows them to run Ed-Fi syncs throughout the day without ever worrying about affecting application performance in the SIS itself.
 
+Because each pod is short-lived, take care with API access tokens. The ODS/API and Ed-Fi API v8 both limit how many active tokens one client can hold, and a sync that requests a new token for each pod or worker can reach that limit. Request one token per run, share it across the run's workers, and reuse it until it expires. For the limit on Ed-Fi API v8 and how to revoke tokens at the end of a run, see [Token Limits and Revocation](/reference/ed-fi-api/8/client-developers-guide/authentication#token-limits-and-revocation).
+
 Let’s step through what actually happens when Limitless SIS kicks off a sync of their supported Ed-Fi API resources and how the sync database is used. For this example, we will focus on Students, Student School Associations, and Student School Attendance Events.
 
 ### Natural Keys
@@ -147,7 +149,13 @@ POST and PUT calls should run in dependency order and DELETE calls should run in
 Some Ed-Fi API resources let a PUT change a record's natural key. To find out which ones, see [Cascading Key Updates on ODS/API Resources](/reference/ed-fi-api/technical-articles/cascading-key-updates-on-ods-api-resources) for ODS/API 7.3, and [Identifying Resources that Support Natural Key Updates](/reference/ed-fi-api/8/client-developers-guide/using-the-online-documentation#identifying-resources-that-support-natural-key-updates) for Ed-Fi API v8.
 
 - **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. On Ed-Fi API v8, the host must also allow natural key updates for the resource. If a PUT that changes a natural key returns `400 Bad Request`, use DELETE and POST instead.
-- **If it does not,** run a DELETE using the stored Ed-Fi API ID, then POST the record under its new natural key, and store the new Ed-Fi API ID and both hashes. Other records that reference the old natural key also have changed natural keys, so handle them in the same run: delete them before the record they reference, and POST them again after it.
+- **If it does not,** POST the record under its new natural key, which creates a new record, and store the new Ed-Fi API ID and both hashes. Then move the records that reference the old record to the new one, in the same run:
+  - If the reference is part of a record's natural key, that record's natural key has changed too. Handle it with these same rules: a PUT if its resource supports natural key updates, otherwise a POST under its new natural key.
+  - If the reference is not part of the record's natural key, run a PUT on that record with the new reference.
+
+  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. The API rejects a DELETE on a record that other records still reference.
+
+When a PUT changes a natural key, the API may also update the records that reference it. ODS/API 7.3 does this for the resources listed in Cascading Key Updates. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
 
 On an incremental run, records that reference the changed record may not appear in the change data, because nothing changed in their own source rows. Add those records to the run, or run a full sync for their resources.
 
