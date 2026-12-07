@@ -20,17 +20,17 @@ This article walks through the architecture of an Ed-Fi API integration in more 
 
 Architecting an Ed-Fi API integration can be complex. This document seeks to surface things one should consider when implementing an integration for their application. In this document, we try to not be overly prescriptive when it comes to programming language or software. We acknowledge that programming languages and tools can look very different from vendor to vendor and by staying tool agnostic, we hope to provide guidance that is usable by all.
 
-While this knowledgebase article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in Resource Dependency Order for [ODS/API 7.3](/reference/ed-fi-api/client-developers-guide/resource-dependency-order) and [Ed-Fi API v8](/reference/ed-fi-api/8/client-developers-guide/resource-dependency-order).
+While this knowledgebase article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in [Resource Dependency Order](/reference/ed-fi-api/8/client-developers-guide/resource-dependency-order). The same dependency order applies whether an education agency runs ODS/API 7.x or Ed-Fi API v8.
 
 Throughout this document, we will be using a fictional student information system, Limitless SIS, to better explain various aspects of architecting an Ed-Fi API integration. For the sake of brevity, let’s imagine that Limitless has decided they will sync information from their SIS to the Ed-Fi API resources below.
 
- ![SIS Resources Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23.png)
+![SIS Resources Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23.png)
 
 The arrows note the dependency order that must be adhered to. While data may be sent to Local Education Agencies and Students at the same time, data must be sent to Local Education Agencies prior to sending data to Schools.
 
 While this document is written to assist source system vendors who are developing an Ed-Fi API integration in-house, we also encourage you to seek out a managed service provider or system integrator who can lend their expertise when it comes to developing or even hosting the integration for you. You can find a list of managed providers on our [registry](/partners/badging/registry-of-ed-fi-badges) and discuss this with our Vendor Team directly.
 
- Early on in your development of an Ed-Fi API integration, you will want to understand how your data conforms to the Ed-Fi API. We refer to this as the mapping process. Understanding how the data in your application is represented in the Ed-Fi Data Standard can greatly ease the initial development of the integration as it provides something tangible to work towards.
+Early on in your development of an Ed-Fi API integration, you will want to understand how your data conforms to the Ed-Fi API. We refer to this as the mapping process. Understanding how the data in your application is represented in the Ed-Fi Data Standard can greatly ease the initial development of the integration as it provides something tangible to work towards.
 
 ## Architecture
 
@@ -78,7 +78,7 @@ Back to our fictional SIS, let’s imagine that Limitless develops their integra
 
 The diagram below shows a generalized architecture of a workflow / data orchestrator. Typically, these platforms are deployed in a container orchestration system such as Kubernetes allowing pods to be created so a specific job can be run in an environment with its own compute and memory. These pods are ephemeral and are stopped after execution completes.
 
- ![Orchestrator Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-4.png)
+![Orchestrator Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-4.png)
 
 The diagram above shows a SIS application using an API provided by the orchestrator to trigger jobs and read back metadata to report back via their UI the status and result of the job.
 
@@ -124,7 +124,7 @@ Let’s look at what a simplified sync database could look like and how it is us
 
 The example record below shows the last three columns.
 
- ![Sync Database Example Record](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-5.png)
+![Sync Database Example Record](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-5.png)
 
 ### The Reconciliation Process
 
@@ -142,7 +142,7 @@ Then send deletes. How depends on the kind of run:
 - **Full run:** a sync database row whose `source_id` was not read from the source system during the run was likely deleted there. Run a DELETE using its Ed-Fi API ID, then remove the row. Compare against all the source IDs read, before validation: a record that failed validation still exists in the source and should not be deleted from the Ed-Fi API.
 - **Incremental run:** do not treat missing records as deleted. Unchanged records are also missing from the list, so this would delete them. Instead, run a DELETE for each delete that the change data reports, using the Ed-Fi API ID stored for that `source_id`, then remove the row.
 
- ![POST PUT DELETE Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-6.png)
+![POST PUT DELETE Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-6.png)
 
 POST and PUT calls should run in dependency order and DELETE calls should run in reverse dependency order.
 
@@ -167,7 +167,6 @@ The architecture in this article applies to both platforms. Ed-Fi API v8 uses th
 
 - **Property names are case-sensitive in Ed-Fi API v8.** POST and PUT bodies must use the exact `camelCase` names from the resource's OpenAPI specification. If an optional property is cased wrongly, Ed-Fi API v8 drops it without returning an error. The ODS/API does not check casing, so an integration that works against ODS/API 7.x can lose data on v8. Check property names in your validation step.
 - **Resource URLs drop the `v3` segment.** For example, `/data/v3/ed-fi/students` on the ODS/API is `/api/data/ed-fi/students` on Ed-Fi API v8 (the host sets the prefix).
-- **The token endpoint moves.** Ed-Fi API v8 issues tokens from the Configuration Service at `/connect/token`. The Ed-Fi API keeps an `/oauth/token` endpoint that forwards requests there, so existing clients keep working.
 - **Ed-Fi API v8.1 limits request rates.** The ODS/API has no built-in rate limiting. Ed-Fi API v8.1 limits requests for each host name by default and returns `429 Too Many Requests` with a `Retry-After` header when a client goes over the limit. A sync service, especially during a first full load, should handle `429` responses by waiting for the `Retry-After` time and then retrying.
 
 Some ODS/API features are not available in every v8 release. For example, ownership-based authorization is available in Ed-Fi API v8.1 but not in v8.0. See the [feature availability table](/reference/ed-fi-api/8/whats-new/release-notes#feature-availability) for details.
