@@ -33,8 +33,8 @@ are supported through a large-scale deployment that is managing many instances.
 Admin App is not an effective tool for these scenarios.
 
 The replacement, the new [Ed-Fi Admin App](../../5-admin-app/readme.md)
-(version 4.0), was released in December 2025. It is tuned for these large-scale
-deployments and is useful for those lone LEA's who still wish to be
+(version 4.1), was released in November 2026. It is tuned for these large-scale
+deployments and is useful for those lone LEAs who still wish to be
 self-sufficient.
 
 ## Next Steps for Users
