@@ -43,7 +43,7 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | 3 | Data mapping + AssessmentIdentifier stability policy + subject-assignment confirmation + AssessmentFamily grouping criteria | Always — AssessmentFamily bullet only if you group related assessments under one product line | Extended |
 | 4 | Usage narrative (\<1000 words) + brief description of how you handle peak load and the 4 load types | Always | Extended |
 | 5 | Score report template(s), as PDFs | Always | Unchanged |
-| 6 | Sample data for 100–500 students + 1 intentionally-unmatched record + 1 multi-attempt record | Always — multi-attempt record only if your product supports retests | Extended |
+| 6 | Sample data for 100–500 students + 1 intentionally-unmatched record + 1 multi-attempt record | Always — multi-attempt record only if a student can take your assessment more than once | Extended |
 | 7 | Learning standards reference spreadsheet | Only if your data mapping references learning standards | Unchanged |
 | 8 | Vendor-specific enumeration values, in Ed-Fi JSON/XML format | Only if you use vendor-specific enumeration values | Unchanged |
 | 9 | Descriptor mapping documentation: configurability, override capability, transparency artifact, change control | Always — if your pipeline is pass-through with no transformation, state that explicitly and move on | **New** |
@@ -56,7 +56,7 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | 11 | You show how data exchanges are triggered | Always | Unchanged |
 | 12 | You demonstrate identifier configuration (or Enrollment API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you | Renamed / Extended |
 | 13 | You transmit the full sample data set; it lands completely and correctly; its structure and hierarchy hold up under analysis; and your submission respects dependency order | Always | Extended — consolidates 3 prior tests into one |
-| 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates | Always | **New** — absorbs v1.0 Steps 12 & 13 |
+| 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates, and multiple attempts by one student stay separate | Always — multiple-attempt check only if a student can take your assessment more than once | **New** — absorbs v1.0 Steps 12 & 13 |
 | 15 | You demonstrate error capture, retry, backoff, and diagnosable logging | Always — parallel-execution demo only if your integration supports parallelized submission | Extended |
 | 16 | You demonstrate namespace alignment and, where relevant, descriptor override configurability | Always — override demo only if your pipeline applies any transformation | **New** |
 
@@ -172,6 +172,13 @@ certification process. The spreadsheet:
   students
 - MUST be 100% fictitious and MUST NOT be obfuscated data or derived from actual
   school data in any way
+- MUST include one student record whose identifier intentionally does not match
+  any student in the certification sandbox. Step 12 uses this record to show
+  how unmatched records are surfaced to the district.
+- If a student can take the assessment more than once, whether as a retest or as
+  repeated progress monitoring, MUST include one student with at least two
+  attempts, each with its own StudentAssessmentIdentifier. Step 14 uses this
+  record to confirm that the attempts are stored separately.
 
 </details>
 
@@ -286,6 +293,9 @@ StudentUniqueId, the provider MUST document its identity crosswalk methodology:
 
 - The matching approach used (deterministic matching logic, source identifiers
   considered, and fallback behavior when a match is not found)
+- How match rates are measured and reported, for example the share of student
+  records that matched a StudentUniqueId, and who receives that report
+  (Playbook §8.4)
 - How unmatched records are staged, surfaced, and made available for correction
   rather than silently dropped (Playbook §8.6)
 - How a district user can view and correct an identity mismatch (Playbook §8.7)
@@ -465,6 +475,11 @@ keys — the same input consistently resolves to the same resource identity (for
 StudentAssessment: assessment reference, student reference, and
 StudentAssessmentIdentifier) — and that AdministrationDate and SchoolYear are never substituted with a processing
 timestamp.
+
+**Multiple attempts.** If the Step 6 sample data includes a student with more
+than one attempt, Ed-Fi will confirm that each attempt is stored as a separate
+StudentAssessment record with its own StudentAssessmentIdentifier, and that no
+attempt overwrote another.
 
 </details>
 

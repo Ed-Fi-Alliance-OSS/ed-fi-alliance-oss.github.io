@@ -109,7 +109,7 @@ corresponding structure (Playbook §11.2, §5.1).
 **Enumerations.** The Assessment API model contains a number of controlled
 vocabularies. For some enumerations, a vendor is allowed to supply their own
 additional values if an Ed-Fi value fails to match the semantics needed. These
-enumerations are:
+enumerations include:
 
 - AssessmentPeriodDescriptor
 - PerformanceLevelDescriptor
@@ -146,8 +146,9 @@ Beyond identifier configuration, the provider MUST document its overall
 rostering approach and — where vendor identifiers don't directly match
 StudentUniqueId — its identity crosswalk methodology (Playbook §8.2, §8.4).
 Match rates MUST be measured and reported, not merely assumed (Playbook §8.4).
-Identity resolution MUST occur before data load, not after; records with
-unresolved identity MUST NOT be submitted (Playbook §8.5).
+Unmatched records MUST be surfaced to the district and resubmitted once
+corrected (Playbook §8.5). Matching against both the district roster and the
+state roster before loading is not required.
 
 Unmatched student records MUST be surfaced and reported — never silently dropped
 (Playbook §8.6). District users MUST be able to view identity mismatches and
