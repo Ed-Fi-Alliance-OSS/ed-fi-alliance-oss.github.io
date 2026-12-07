@@ -16,8 +16,7 @@ Note that not all steps are required for all products, as some tests are
 optional or only apply to products with certain features. Please consult the
 details below each step for details.
 
-Steps marked "New in Version 2.0" or "extends" below implement requirements from
-the
+Steps below implement requirements from the
 [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/).
 Section references such as "Playbook §5.2" refer to that document; see its Part
 III–V for full context on any requirement summarized briefly here.
@@ -54,8 +53,8 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | # | What "passing" looks like | Applies to you if... | Status |
 | --- | --- | --- | --- |
 | 11 | You show how data exchanges are triggered | Always | Unchanged |
-| 12 | You demonstrate identifier configuration (or Enrollment API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you | Renamed / Extended |
-| 13 | You transmit the full sample data set; it lands completely and correctly; its structure and hierarchy hold up under analysis; and your submission respects dependency order | Always | Extended — consolidates 3 prior tests into one |
+| 12 | You demonstrate identifier configuration (or Ed-Fi API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you | Renamed / Extended |
+| 13 | You transmit the full sample data set; it lands completely and correctly; its structure and hierarchy hold up under analysis; and your submission respects dependency order | Always | Extended — adds structural and submission-sequencing checks |
 | 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates, and multiple attempts by one student stay separate | Always — multiple-attempt check only if a student can take your assessment more than once | **New** — absorbs v1.0 Steps 12 & 13 |
 | 15 | You demonstrate error capture, retry, backoff, and diagnosable logging | Always — parallel-execution demo only if your integration supports parallelized submission | Extended |
 | 16 | You demonstrate namespace alignment and, where relevant, descriptor override configurability | Always — override demo only if your pipeline applies any transformation | **New** |
@@ -69,8 +68,8 @@ depend on Step 13's data.
 
 ## I. Pre-Certification Documentation
 
-The following documentation must be received by the Ed-Fi Alliance prior to
-certification. The Ed-Fi Alliance may ask for clarifications or changes in order to ensure
+The following documentation must be received by the Ed-Fi Alliance before
+your live session is scheduled. The Ed-Fi Alliance may ask for clarifications or changes in order to ensure
 clarity and uniformity.
 
 ### 1. Product Availability & Pricing Information
@@ -110,6 +109,8 @@ In addition, the data mapping submission MUST document:
   one AcademicSubject, and, for any cross-subject instrument, that the top-level
   subject is _Composite_ with subject-specific results modeled through
   ObjectiveAssessment (Playbook §4.1, §4.2).
+- **Retests**, where the assessment has no retest concept — a statement that
+  RetestIndicator is not populated (Playbook §6.1).
 
 ### 4. Usage Narrative
 
@@ -124,8 +125,8 @@ can be provided in any common text format (MS Word, .txt file, etc.).
 The narrative SHOULD also briefly describe how the integration is designed to
 handle bursty/peak load conditions typical of assessment cycles (e.g.,
 beginning/end-of-year windows, district-wide retesting), and how it
-distinguishes initial loads, incremental loads, correction loads, and full
-reprocessing events (Playbook §13.1). This is a documentation-level attestation;
+distinguishes incremental reloads, correction reloads, full-year reloads, and
+historical backfill (Playbook §13.1). This is a documentation-level attestation;
 it does not require a dedicated peak-load test.
 
 </details>
@@ -161,12 +162,12 @@ counterparts.
 <details>
 <summary>View detail...</summary>
 
-Test data is a spreadsheet of the exact sample data that will be used in the
+Test data is a spreadsheet (.xlsx or .csv) of the exact sample data that will be used in the
 certification process. The spreadsheet:
 
 - MUST include all data fields from the score report template(s) submitted as
-  part of item 5, above
-- MUST include all data fields from the data mapping submitted as part of item
+  part of Step 5, above
+- MUST include all data fields from the data mapping submitted as part of Step
   3, above
 - MUST include records for a minimum of 100 students and a maximum of 500
   students
@@ -174,11 +175,11 @@ certification process. The spreadsheet:
   school data in any way
 - MUST include one student record whose identifier intentionally does not match
   any student in the certification sandbox. Step 12 uses this record to show
-  how unmatched records are surfaced to the district.
+  how unmatched records are surfaced to the district (Playbook §8.6).
 - If a student can take the assessment more than once, whether as a retest or as
   repeated progress monitoring, MUST include one student with at least two
   attempts, each with its own StudentAssessmentIdentifier. Step 14 uses this
-  record to confirm that the attempts are stored separately.
+  record to confirm that the attempts are stored separately (Playbook §6.1).
 
 </details>
 
@@ -244,7 +245,7 @@ Ed-Fi API:
 <details>
 <summary>View detail...</summary>
 
-(New in Version 2.0 — Playbook §10.2–§10.6)
+(Playbook §10.2–§10.6)
 
 The provider MUST submit documentation of its descriptor mapping infrastructure,
 covering the ability to override shared descriptors as well as to review those
@@ -286,7 +287,7 @@ externalize.
 <details>
 <summary>View detail...</summary>
 
-(New in Version 2.0 — Playbook §8.2, §8.4)
+(Playbook §8.2, §8.4)
 
 Where the provider's student identifiers do not directly match Ed-Fi
 StudentUniqueId, the provider MUST document its identity crosswalk methodology:
@@ -319,7 +320,7 @@ submitted documentation.
 The certifying product will show via screen sharing the methods by which
 exchanges are triggered (and those MUST follow the requirements under
 [Certification Requirements for Data Providers](../../certification-for-data-providers/readme.md)
-and be consistent with the Usage Narrative submitted in step 4, above).
+and be consistent with the Usage Narrative submitted in Step 4, above).
 
 </details>
 
@@ -328,7 +329,7 @@ and be consistent with the Usage Narrative submitted in step 4, above).
 <details>
 <summary>View detail...</summary>
 
-(Renamed and substantially extended from v1.0 Step 10 — Playbook Part IV §8)
+(Playbook Part IV §8)
 
 **Identifier configuration.** If the product's rostering approach — whether
 through a formal, shared rostering specification (e.g., Classlink, Clever,
@@ -374,11 +375,10 @@ surfaced and corrected there.
 <details>
 <summary>View detail...</summary>
 
-(Extended from v1.0 Step 11 — combines data transmission, structural and
-hierarchy validation, and submission sequencing into one test against one data
-submission.)
+(Combines data transmission, structural and hierarchy validation, and
+submission sequencing into one test against one data submission.)
 
-**Data transmission.** Using the sample data from step 6, the certifying system
+**Data transmission.** Using the sample data from Step 6, the certifying system
 will transmit an entire set of assessment metadata and student assessment
 results, along with learning standards or learning objective metadata if those
 are included.
@@ -443,7 +443,7 @@ of the affected data.
 <details>
 <summary>View detail...</summary>
 
-(New in Version 2.0, absorbing v1.0 Steps 12 and 13 — Playbook §11.3, §13.1)
+(Playbook §11.3, §13.1)
 
 Reprocessing is a routine operational scenario for an assessment integration,
 not an edge case. The certifying product must demonstrate safe, deterministic
@@ -452,7 +452,7 @@ behavior across four scenarios, using the sample data from Step 6:
 1. **Incremental reload.** The vendor will resubmit a subset of previously
    loaded records unchanged. Ed-Fi will confirm no duplicate records are
    created.
-2. **Correction reload.** _(absorbs v1.0 Step 13)_ A change will be made to a
+2. **Correction reload.** A change will be made to a
    set of records on the certifying product side, and the vendor will re-send
    the data to update the corresponding API resources. Ed-Fi will confirm the
    existing record is updated in place — not duplicated — in the sandbox.
@@ -462,24 +462,24 @@ behavior across four scenarios, using the sample data from Step 6:
    Ed-Fi will confirm the total record count in the sandbox is unchanged after
    the resubmission — i.e., no duplicates were created for records that were not
    otherwise modified.
-4. **Historical backfill.** _(absorbs v1.0 Step 12)_ The Ed-Fi Alliance will delete
+4. **Historical backfill.** The Ed-Fi Alliance will delete
    several student assessment result records at random from the previously
    transmitted results. The certifying product will re-submit the same
-   assessment metadata and student assessment results to the sandbox. Ed-Fi
-   Alliance will confirm the deleted records have reappeared, and that no
+   assessment metadata and student assessment results to the sandbox. The
+   Ed-Fi Alliance will confirm the deleted records have reappeared, and that no
    duplicate resource identities were created for records that were not
    deleted.
 
 Across all four scenarios, Ed-Fi will confirm the product uses stable natural
 keys — the same input consistently resolves to the same resource identity (for
 StudentAssessment: assessment reference, student reference, and
-StudentAssessmentIdentifier) — and that AdministrationDate and SchoolYear are never substituted with a processing
-timestamp.
+StudentAssessmentIdentifier) — and that AdministrationDate and SchoolYear reflect when the assessment took
+place, not when the data was processed.
 
 **Multiple attempts.** If the Step 6 sample data includes a student with more
 than one attempt, Ed-Fi will confirm that each attempt is stored as a separate
 StudentAssessment record with its own StudentAssessmentIdentifier, and that no
-attempt overwrote another.
+attempt overwrote another (Playbook §6.1).
 
 </details>
 
@@ -493,7 +493,7 @@ The provider / API client MUST be able to perform the following actions:
 - Capture and log transport errors, including all HTTP errors.
 - Re-attempt delivery of API resources updates following failed transmissions.
 - In the event that repeated delivery fails for the same resource update,
-  surface the error to a system user.
+  surface the error to a district user.
 - Apply a controlled backoff strategy for repeated transient failures that
   respects API rate limits and avoids overwhelming the API during an outage
   (Playbook §13.1).
@@ -505,7 +505,7 @@ will be made unavailable to the client, or in which the API reports other errors
 due to resource availability (e.g., HTTP 500 error). The client is expected to
 be able to successfully handle such situations.
 
-1. Create an error in the Assessment data.
+1. Create an error in a record from the Step 6 sample data.
 2. Attempt to POST or PUT the updated value to the sandbox.
 3. Provide evidence that the error is logged in a API-credential-scoped,
    resource-specific, time-stamped format sufficient for a district user to
@@ -530,8 +530,7 @@ race-condition duplicate writes occur.
 <details>
 <summary>View detail...</summary>
 
-(New in Version 2.0 — Playbook §7, §10; Step 9 and Step 8 documentation
-exercised here)
+(Playbook §7, §10; Step 9 and Step 8 documentation exercised here)
 
 1. Ed-Fi will review the assessment metadata submitted in Step 13 to confirm
    that vendor-owned descriptors (reporting methods, performance levels,

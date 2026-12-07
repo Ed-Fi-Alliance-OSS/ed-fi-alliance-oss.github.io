@@ -214,7 +214,7 @@ peak load conditions — assessment integrations are inherently bursty
 (beginning-of-year (BOY) and end-of-year (EOY) testing windows, district-wide
 retesting) and must handle both peak volume and full
 reprocessing, not incremental loads alone (Playbook §13.1). Retry logic itself
-MUST be deterministic and bounded, coordinated with safe reprocessing so retries
+SHOULD be deterministic and bounded, and MUST be coordinated with safe reprocessing so retries
 never create duplicate records, and MUST respect dependency order — pausing
 downstream retries if an upstream dependency fails (Playbook §13.1). The
 integration MUST implement a controlled backoff strategy that respects API rate
@@ -227,7 +227,7 @@ the same credential scope is not (Playbook §12.1, §13.1).
 
 Failures MUST be logged in a way that is scoped to the relevant API credential,
 resource-specific, time-stamped, and diagnosable without requiring vendor
-interpretation (Playbook §13.2). In addition, the integration MUST support
+interpretation (Playbook §13.2). In addition, the integration SHOULD support
 reconciliation reporting: at minimum, counts of records attempted, loaded, and
 rejected, broken down by resource type and error category (Playbook §13.2).
 
@@ -276,6 +276,6 @@ time-based information (Playbook §3.3). Where an AssessmentFamily groups relate
 assessments in the same product line, each member MUST retain its own distinct
 Namespace and AssessmentIdentifier (Playbook §3.4). The provider MUST document
 version tracking across three independent layers — Assessment Version, Ed-Fi
-Data Standard Version, and Integration (Bundle) Version — and MUST be able to
+Data Standard Version, and Integration (Bundle) Version — and SHOULD be able to
 explain identity resolution, descriptor mapping, and event modeling behavior
 without requiring inspection of transformation code (Playbook §13.3).

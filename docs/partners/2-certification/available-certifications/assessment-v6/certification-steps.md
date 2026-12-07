@@ -51,7 +51,7 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | # | What "passing" looks like | Applies to you if... |
 | --- | --- | --- |
 | 11 | You show how data exchanges are triggered | Always |
-| 12 | You demonstrate identifier configuration (or Enrollment API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you |
+| 12 | You demonstrate identifier configuration (or Ed-Fi API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you |
 | 13 | You transmit the full sample data set; it lands completely and correctly; its structure and hierarchy hold up under analysis; and your submission respects dependency order | Always |
 | 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates, and multiple attempts by one student stay separate | Always — multiple-attempt check only if a student can take your assessment more than once |
 | 15 | You demonstrate error capture, retry, backoff, and diagnosable logging | Always — parallel-execution demo only if your integration supports parallelized submission |
@@ -66,8 +66,8 @@ depend on Step 13's data.
 
 ## I. Pre-Certification Documentation
 
-The following documentation must be received by the Ed-Fi Alliance prior to
-certification. Ed-Fi may ask for clarifications or changes in order to ensure
+The following documentation must be received by the Ed-Fi Alliance before
+your live session is scheduled. Ed-Fi may ask for clarifications or changes in order to ensure
 clarity and uniformity.
 
 ### 1. Product Availability & Pricing Information
@@ -107,6 +107,8 @@ In addition, the data mapping submission MUST document:
   one AcademicSubject, and, for any cross-subject instrument, that the top-level
   subject is _Composite_ with subject-specific results modeled through
   ObjectiveAssessment (Playbook §4.1, §4.2).
+- **Retests**, where the assessment has no retest concept — a statement that
+  RetestIndicator is not populated (Playbook §6.1).
 
 ### 4. Usage Narrative
 
@@ -121,8 +123,8 @@ can be provided in any common text format (MS Word, .txt file, etc.).
 The narrative SHOULD also briefly describe how the integration is designed to
 handle bursty/peak load conditions typical of assessment cycles (e.g.,
 beginning/end-of-year windows, district-wide retesting), and how it
-distinguishes initial loads, incremental loads, correction loads, and full
-reprocessing events (Playbook §13.1). This is a documentation-level attestation;
+distinguishes incremental reloads, correction reloads, full-year reloads, and
+historical backfill (Playbook §13.1). This is a documentation-level attestation;
 it does not require a dedicated peak-load test.
 
 </details>
@@ -158,12 +160,12 @@ counterparts.
 <details>
 <summary>View detail...</summary>
 
-Test data is a spreadsheet of the exact sample data that will be used in the
+Test data is a spreadsheet (.xlsx or .csv) of the exact sample data that will be used in the
 certification process. The spreadsheet:
 
 - MUST include all data fields from the score report template(s) submitted as
-  part of item 5, above
-- MUST include all data fields from the data mapping submitted as part of item
+  part of Step 5, above
+- MUST include all data fields from the data mapping submitted as part of Step
   3, above
 - MUST include records for a minimum of 100 students and a maximum of 500
   students
@@ -171,11 +173,11 @@ certification process. The spreadsheet:
   school data in any way
 - MUST include one student record whose identifier intentionally does not match
   any student in the certification sandbox. Step 12 uses this record to show
-  how unmatched records are surfaced to the district.
+  how unmatched records are surfaced to the district (Playbook §8.6).
 - If a student can take the assessment more than once, whether as a retest or as
   repeated progress monitoring, MUST include one student with at least two
   attempts, each with its own StudentAssessmentIdentifier. Step 14 uses this
-  record to confirm that the attempts are stored separately.
+  record to confirm that the attempts are stored separately (Playbook §6.1).
 
 </details>
 
@@ -316,7 +318,7 @@ submitted documentation.
 The certifying product will show via screen sharing the methods by which
 exchanges are triggered (and those MUST follow the requirements under
 [Certification Requirements for Data Providers](../../certification-for-data-providers/readme.md)
-and be consistent with the Usage Narrative submitted in step 4, above).
+and be consistent with the Usage Narrative submitted in Step 4, above).
 
 </details>
 
@@ -374,7 +376,7 @@ surfaced and corrected there.
 (Combines data transmission, structural and hierarchy validation, and
 submission sequencing into one test against one data submission.)
 
-**Data transmission.** Using the sample data from step 6, the certifying system
+**Data transmission.** Using the sample data from Step 6, the certifying system
 will transmit an entire set of assessment metadata and student assessment
 results, along with learning standards or learning objective metadata if those
 are included.
@@ -461,21 +463,21 @@ behavior across four scenarios, using the sample data from Step 6:
 4. **Historical backfill.** The Ed-Fi Alliance will delete
    several student assessment result records at random from the previously
    transmitted results. The certifying product will re-submit the same
-   assessment metadata and student assessment results to the sandbox. Ed-Fi
-   Alliance will confirm the deleted records have reappeared, and that no
+   assessment metadata and student assessment results to the sandbox. The
+   Ed-Fi Alliance will confirm the deleted records have reappeared, and that no
    duplicate resource identities were created for records that were not
    deleted.
 
 Across all four scenarios, Ed-Fi will confirm the product uses stable natural
 keys — the same input consistently resolves to the same resource identity (for
 StudentAssessment: assessment reference, student reference, and
-StudentAssessmentIdentifier) — and that AdministrationDate and SchoolYear are never substituted with a processing
-timestamp.
+StudentAssessmentIdentifier) — and that AdministrationDate and SchoolYear reflect when the assessment took
+place, not when the data was processed.
 
 **Multiple attempts.** If the Step 6 sample data includes a student with more
 than one attempt, Ed-Fi will confirm that each attempt is stored as a separate
 StudentAssessment record with its own StudentAssessmentIdentifier, and that no
-attempt overwrote another.
+attempt overwrote another (Playbook §6.1).
 
 </details>
 
@@ -489,7 +491,7 @@ The provider / API client MUST be able to perform the following actions:
 - Capture and log transport errors, including all HTTP errors.
 - Re-attempt delivery of API resources updates following failed transmissions.
 - In the event that repeated delivery fails for the same resource update,
-  surface the error to a system user.
+  surface the error to a district user.
 - Apply a controlled backoff strategy for repeated transient failures that
   respects API rate limits and avoids overwhelming the API during an outage
   (Playbook §13.1).
@@ -501,7 +503,7 @@ will be made unavailable to the client, or in which the API reports other errors
 due to resource availability (e.g., HTTP 500 error). The client is expected to
 be able to successfully handle such situations.
 
-1. Create an error in the Assessment data.
+1. Create an error in a record from the Step 6 sample data.
 2. Attempt to POST or PUT the updated value to the sandbox.
 3. Provide evidence that the error is logged in a API-credential-scoped,
    resource-specific, time-stamped format sufficient for a district user to
