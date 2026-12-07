@@ -40,7 +40,9 @@ The goal of any Ed-Fi API integration is to create, update, and delete data on a
 
 In our example, Limitless SIS has already mapped the data from their application to the Ed-Fi API resources below.
 
- ![SIS Resource Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-1.png) Their Ed-Fi API integration has the following components which we will dive into in the following sections:
+![SIS Resource Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-1.png)
+
+Their Ed-Fi API integration has the following components which we will dive into in the following sections:
 
 - A read-replica of their application database to reduce strain on production systems
 - An Ed-Fi sync service which is the codebase that is processing the data and calling the Ed-Fi API
