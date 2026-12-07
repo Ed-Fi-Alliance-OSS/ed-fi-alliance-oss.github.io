@@ -383,7 +383,7 @@ export default {
       productName: 'Panorama Education',
       provider: 'Panorama Education Student Success',
       website: 'https://www.panoramaed.com/products/student-success',
-      validThrough: 'September 5, 2026',
+      validThrough: 'December 1, 2028',
       verifyingAgencies: ['Boston Public Schools'],
       documentation: {
         'Mapping Document':
