@@ -14,7 +14,7 @@ For the concepts behind this pattern (the push model, data mapping, and tracking
 
 ## Introduction
 
-This article walks through the architecture of an Ed-Fi API integration in more detail. If you are new to Ed-Fi APIs, start with [Getting Started with APIs](./getting-started-with-apis/readme.md), which covers what an Ed-Fi API is, the prerequisites, and a hands-on tutorial.
+This article walks through the architecture of an Ed-Fi API integration in more detail. If you are new to the Ed-Fi API, start with [Getting Started with APIs](./getting-started-with-apis/readme.md), which covers what an Ed-Fi API is, the prerequisites, and a hands-on tutorial.
 
 ## Background
 
