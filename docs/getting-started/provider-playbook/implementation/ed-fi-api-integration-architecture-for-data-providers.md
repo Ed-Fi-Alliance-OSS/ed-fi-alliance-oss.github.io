@@ -6,7 +6,7 @@ A data provider, such as a student information system (SIS) or an assessment pla
 
 - **Ingestion:** read source data from a read-replica of the application database, optionally using change data capture (CDC), so the integration does not slow down the production system.
 - **Sync service:** a process that runs separately from the main application, often on a workflow orchestrator. It turns source records into Ed-Fi API payloads and validates them before sending.
-- **Sync database:** stores, for each record, the source system's ID, the Ed-Fi API `id`, and hashes of the record's natural keys and full payload. Each run compares against it and sends only what changed: POST for new records, PUT for changed records, and DELETE for deleted records. [The Reconciliation Process](#the-reconciliation-process) gives the steps, including natural key changes and incremental runs.
+- **Sync database:** stores, for each record, the source system's ID, the Ed-Fi API `id`, and hashes of the record's natural keys and full payload. Each run compares against it and reacts to what changed: send a POST request for new records, PUT request for changed records, or DELETE request for deleted records. [The Reconciliation Process](#the-reconciliation-process) gives the steps, including natural key changes and incremental runs.
 
 The same pattern works with ODS/API 7.x and with Ed-Fi API v8. A few client details differ; see [ODS/API 7.x and Ed-Fi API v8](#odsapi-7x-and-ed-fi-api-v8).
 
