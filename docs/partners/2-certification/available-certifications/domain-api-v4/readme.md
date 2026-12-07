@@ -7,12 +7,12 @@ The Ed-Fi Domain API for Data Standard v4 Certification is no longer supported. 
 
 :::
 
-Certification Name: Ed-Fi Assessment Outcomes API for Suite 3\
+Certification Name: Ed-Fi Domain API for Data Standard v4\
 Standards Referenced: \
    Ed-Fi API Design & Implementation Guidelines v3.1\
 Technical Suite: Suite 3\
 Obsoletes: –\
-Obsoleted By: [Ed-Fi Assessment Outcomes API V5](../domain-api-v5/readme.md)\
+Obsoleted By: [Ed-Fi Domain API for Data Standard v5 Certification](../domain-api-v5/readme.md)\
 Status: Not active
 
 Certifying Organization: Ed-Fi Alliance\

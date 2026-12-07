@@ -8,17 +8,24 @@ community review. It is aligned to the
 
 :::
 
+:::tip Which certification applies?
+
+The Data Standard v6 and
+[Data Standard v5](../assessment-v5/readme.md) certifications are parallel
+certifications. Choose the one matching the Data Standard version your
+integration targets.
+
+:::
+
 > Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v6 \
-Standards Referenced: \
->    [Ed-Fi API Design & Implementation Guidelines v4](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/)
-\
->    [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/)
-\
+> Standards Referenced: \
+> [Ed-Fi API Design & Implementation Guidelines v4](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/) \
+> [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/) \
 > Data Standard: v6 \
 > Obsoletes: – \
 > Obsoleted By: – \
 > Status: Community Review
-
+>
 > Certifying Organization: Ed-Fi Alliance \
 > Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
 > Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
@@ -30,7 +37,7 @@ Standards Referenced: \
 The Ed-Fi Assessment Outcomes API for Data Standard v6 Certification verifies
 that a source system (the provider) can manage a core set of assessment data on
 a target system (the consumer) using the RESTful APIs defined by
-[Ed-Fi API Specifications](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Specifications/tree/main/api-specifications/resources). 
+[Ed-Fi API Specifications](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Specifications/tree/main/api-specifications/resources).
 
 In this data exchange architecture, the provider implements an API client which
 uses HTTP/S requests and RESTful patterns to manage API resources on the
@@ -179,9 +186,12 @@ not an edge case. The integration MUST be tested across four scenarios:
 incremental reload, vendor correction reload, full-year reload, and historical
 backfill (Playbook §11.3, §13.1).
 
-Across all four, the integration MUST use stable natural keys such that the same
-input always resolves to the same resource identity (Playbook §11.3). Reruns
-MUST upsert existing records rather than create duplicates, and corrections MUST
+Across all four, the integration MUST use stable natural keys (the identifying
+values, such as Namespace and AssessmentIdentifier, that the API uses to decide
+whether two submissions describe the same record) such that the same input
+always resolves to the same resource identity (Playbook §11.3). Reruns MUST
+upsert (update a record that already exists, or insert it if it does not)
+rather than create duplicates, and corrections MUST
 update the existing record for that event rather than create a new one.
 Duplicate prevention MUST be demonstrated during testing, not merely asserted in
 documentation.
@@ -199,8 +209,9 @@ interoperability. The certification testing ensures a basic level of such
 functionality is in place.
 
 Beyond basic retry, the integration MUST demonstrate batch scalability under
-peak load conditions — assessment integrations are inherently bursty (BOY/EOY
-windows, district-wide retesting) and must handle both peak volume and full
+peak load conditions — assessment integrations are inherently bursty
+(beginning-of-year (BOY) and end-of-year (EOY) testing windows, district-wide
+retesting) and must handle both peak volume and full
 reprocessing, not incremental loads alone (Playbook §13.1). Retry logic itself
 MUST be deterministic and bounded, coordinated with safe reprocessing so retries
 never create duplicate records, and MUST respect dependency order — pausing
@@ -259,7 +270,7 @@ original vendor value was, and what rule (if any) produced it (Playbook §10.4,
 
 **Identifier and versioning governance.** AssessmentIdentifier MUST remain
 stable over time when the structure or meaning of results is unchanged, and MUST
-NOT encode administration windows (BOY/MOY/EOY), school year, or other
+NOT encode administration windows (BOY, middle-of-year (MOY), or EOY), school year, or other
 time-based information (Playbook §3.3). Where an AssessmentFamily groups related
 assessments in the same product line, each member MUST retain its own distinct
 Namespace and AssessmentIdentifier (Playbook §3.4). The provider MUST document

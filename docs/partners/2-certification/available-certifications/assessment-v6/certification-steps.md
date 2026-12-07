@@ -137,7 +137,7 @@ provide student results to end users of the certifying system.
 
 The score report template(s):
 
-- MUST cover all of the elements listed in step 2 above
+- MUST cover all of the elements listed in Step 3 (Data Mapping) above
 - MUST be in wide use by the vendor currently _–_ the vendor MAY choose which to
   use if there are different options or variations
 - MUST be clearly marked to show elements that are not included in the Ed-Fi
@@ -373,7 +373,7 @@ are included.
    assessment results to the sandbox.
 2. The submitted score report(s) will be used to check for completeness and for
    valid semantics.
-   1. All fields from 1.1 that are map-able to the Ed-Fi model must be included.
+   1. All fields from the score report (Step 5) that are map-able to the Ed-Fi model must be included.
    2. Field meanings must be accurately represented according to the Ed-Fi
       definitions.
    3. **Full result delivery:** every scale score, performance level,
@@ -448,7 +448,7 @@ behavior across four scenarios, using the sample data from Step 6:
    Ed-Fi will confirm the total record count in the sandbox is unchanged after
    the resubmission — i.e., no duplicates were created for records that were not
    otherwise modified.
-4. **Historical backfill.** Ed-Fi Alliance will delete
+4. **Historical backfill.** The Ed-Fi Alliance will delete
    several student assessment result records at random from the previously
    transmitted results. The certifying product will re-submit the same
    assessment metadata and student assessment results to the sandbox. Ed-Fi
@@ -537,8 +537,8 @@ race-condition duplicate writes occur.
 
 Upon completion, the Alliance will record the certification in the
 [Registry of Ed-Fi Certified Products](../../registry-of-ed-fi-certified-products.mdx).
-The certification record will contain all documentation submitted from 1.1 to
-1.6 above. This data is intended to allow potential users of the certified
+The certification record will contain all documentation submitted in Steps 1
+through 10 above. This data is intended to allow potential users of the certified
 functionality to understand the important features of the integration that are
 available.
 

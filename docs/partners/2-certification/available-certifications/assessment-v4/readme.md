@@ -3,7 +3,7 @@
 :::warning
 
 The  Ed-Fi Assessment Outcomes API for Data Standard v4 Certification is no longer supported. Please refer to
-[Ed-Fi Assessment API for Data Standard V5 Certification](https://docs.ed-fi.org/partners/certification/available-certifications/assessment-v5/). 
+[Ed-Fi Assessment API for Data Standard V5 Certification](https://docs.ed-fi.org/partners/certification/available-certifications/assessment-v5/).
 
 :::
 
@@ -14,7 +14,7 @@ Standards Referenced:\
    Ed-Fi API Design & Implementation Guidelines v3.1\
 Technical Suite: Suite 3\
 Obsoletes: –\
-Obsoleted By: August 2026
+Obsoleted By: [Ed-Fi Assessment Outcomes API for Data Standard v5 Certification](../assessment-v5/readme.md)\
 Status: Not active
 
 Certifying Organization: Ed-Fi Alliance\
