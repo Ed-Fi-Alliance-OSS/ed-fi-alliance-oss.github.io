@@ -1,5 +1,15 @@
 # Ed-Fi Student Information Systems API for Data Standard v5 Certification
 
+:::tip Which certification applies?
+
+The Data Standard v5 and
+[Data Standard v6](../sis-v6/readme.md) certifications are parallel
+certifications. Choose the one matching the Data Standard version your
+integration targets. The Data Standard v6 certification is a draft in community
+review.
+
+:::
+
 Certification Name: Ed-Fi Student Information Systems API for Data Standard v5 \
 Standards Referenced: \
    [Ed-Fi Core Student Data API (RFC    16)](https://edfi.atlassian.net/wiki/spaces/EFDSRFC/pages/25362441/ED-FI+RFC+16+-+CORE+STUDENT+DATA+API)

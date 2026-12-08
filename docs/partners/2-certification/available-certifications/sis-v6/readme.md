@@ -1,21 +1,36 @@
 # Ed-Fi Student Information Systems API for Data Standard v6 Certification
 
-Certification Name: Ed-Fi Student Information Systems API for Data Standard v6 \
-Standards Referenced: \
-   [Ed-Fi Core Student Data API (RFC    16)](https://edfi.atlassian.net/wiki/spaces/EFDSRFC/pages/25362441/ED-FI+RFC+16+-+CORE+STUDENT+DATA+API)
-\
-   [Ed-Fi API Design & Implementation Guidelines    v7.1](https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/Public-REST-API-Design-and-Implementation-Guidelines-Rev2.pdf)
-\
-Technical Suite: Suite 3 \
-Obsoletes: – \
-Obsoleted By: – \
-Status: Active
+:::info
 
-Certifying Organization: Ed-Fi Alliance \
-Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
-Publication Date: July 20 2023 \
-Certification Version: 1.0 \
-Last Revision Date: –
+The Ed-Fi Student Information Systems API for Data Standard v6 Certification is
+a draft in community review. Its requirements may change before publication.
+
+:::
+
+:::tip Which certification applies?
+
+The Data Standard v6 and
+[Data Standard v5](../sis-v5/readme.md) certifications are parallel
+certifications. Choose the one matching the Data Standard version your
+integration targets.
+
+:::
+
+> Certification Name: Ed-Fi Student Information Systems API for Data Standard v6 \
+> Standards Referenced: \
+> [Ed-Fi Core Student Data API (RFC 16)](https://edfi.atlassian.net/wiki/spaces/EFDSRFC/pages/25362441/ED-FI+RFC+16+-+CORE+STUDENT+DATA+API) \
+> [Ed-Fi API Design & Implementation Guidelines v7.1](https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/Public-REST-API-Design-and-Implementation-Guidelines-Rev2.pdf) \
+> Data Standard: v6.1 \
+> Technical Suite: Suite 3 \
+> Obsoletes: – \
+> Obsoleted By: – \
+> Status: Community Review
+>
+> Certifying Organization: Ed-Fi Alliance \
+> Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
+> Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
+> Certification Version: 1.0 \
+> Last Revision Date: 12/8/2026
 
 ## Overview and Purpose
 
@@ -49,7 +64,7 @@ The use case document describes the scope of the API and what is required for
 API integration.
 
 To receive this certification, a product must be able to use the described APIs
-(aligned with Data Standard v5.0) to create and manage a defined set of API
+(aligned with Data Standard v6.1) to create and manage a defined set of API
 resources. A table below shows the Ed-Fi API resources that the product is
 expected to exercise and the operations expected on each resource.
 
@@ -59,8 +74,8 @@ entire surface of Ed-Fi's data standard.  Full visibility to the data standard
 can be found using the following resources:
 
 * [https://api.ed-fi.org/](https://api.ed-fi.org/)
-* [Ed-Fi Unifying Data Model (UDM) Handbook (v5.1)](https://edfidocs.blob.core.windows.net/$web/handbook/v5.1/index.html)
-* [Ed-Fi Unifying Data Model (UDM) Handbook (v5.0)](https://edfidocs.blob.core.windows.net/$web/handbook/v5.0/index.html)
+* [Ed-Fi Unifying Data Model (UDM) Handbook (v6.1)](https://edfidocs.blob.core.windows.net/$web/handbook/v6.1/index.html)
+* [What's New in Data Standard v6](/reference/data-exchange/data-standard/whats-new/)
 
 ## Certification Requirements
 

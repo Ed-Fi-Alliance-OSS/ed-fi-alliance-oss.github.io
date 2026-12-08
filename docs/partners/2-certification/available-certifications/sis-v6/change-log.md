@@ -1,5 +1,5 @@
 # Student Information Systems API for Data Standard v6 Certification - Change Log
 
-| Date          | Change          |
-| ------------- | --------------- |
-| July 20, 2023 | Initial Version |
+| Date             | Change                                                                                                                                                                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| December 8, 2026 | Draft of version 1.0 for community review. Its requirements and steps are based on the [Data Standard v5 certification](../sis-v5/change-log.md), updated for Data Standard v6.1. Test scenario field names, data types and collection flags were corrected to match the v6.1 API specification. |
