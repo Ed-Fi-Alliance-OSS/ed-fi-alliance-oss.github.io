@@ -52,7 +52,7 @@ The certification now has 16 steps: 10 documentation steps and 6 tests.
 | — | 9 | **New** — Descriptor Mapping Configuration Documentation |
 | — | 10 | **New** — Student Identity Crosswalk and Match Rate Methodology |
 | 9. User Interaction and Availability Test | 11 | Unchanged (renumbered only) |
-| 10. Student Roster Configurability Test | 12 | Replaced — Student Identity and Rostering Test (broadened + extended) |
+| 10. Student Roster Configurability Test | 12 | Renamed / Extended — Student Identity and Rostering Test (+ match rates, unmatched-record handling) |
 | 11. Batch Transmission Test | 13 | Extended — Batch Transmission and Structural Validation Test (adds structural/hierarchy and submission-sequencing sub-sections) |
 | 12. Synchronization Recovery Test | 14 | Combined, with Step 13 below, into Safe Reprocessing Simulation Test |
 | 13. Provider Data Update Test | 14 | Combined, with Step 12 above, into Safe Reprocessing Simulation Test |

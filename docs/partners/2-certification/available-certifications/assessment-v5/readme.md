@@ -22,22 +22,20 @@ integration targets.
 
 :::
 
-Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v5 \
-Standards Referenced: \
-   [Ed-Fi API Design & Implementation Guidelines v4](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/)
-\
-   [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/)
-\
-Data Standard: v5 \
-Obsoletes: Version 1.0 (Published December 4, 2023) \
-Obsoleted By: – \
-Status: Community Review
-
-Certifying Organization: Ed-Fi Alliance \
-Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
-Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
-Certification Version: 2.0 \
-Last Revision Date: 11/16/2026
+> Certification Name: Ed-Fi Assessment Outcomes API for Data Standard v5 \
+> Standards Referenced: \
+> [Ed-Fi API Design & Implementation Guidelines v4](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/) \
+> [Ed-Fi Assessment Vendor Native Integration Playbook](/getting-started/provider-playbook/specifics-by-provider-type/assessment-providers/assessment-providers-playbook/) \
+> Data Standard: v5 \
+> Obsoletes: Version 1.0 (Published December 4, 2023) \
+> Obsoleted By: – \
+> Status: Community Review
+>
+> Certifying Organization: Ed-Fi Alliance \
+> Contact: [certification@ed-fi.org](mailto:certification@ed-fi.org) \
+> Publication Date: \[DRAFT — date TBD upon Alliance publication\] \
+> Certification Version: 2.0 \
+> Last Revision Date: 11/16/2026
 
 ## Overview and Purpose
 

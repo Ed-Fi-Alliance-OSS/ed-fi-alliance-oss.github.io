@@ -44,7 +44,7 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | 5 | Score report template(s), as PDFs | Always | Unchanged |
 | 6 | Sample data for 100–500 students + 1 intentionally-unmatched record + 1 multi-attempt record | Always — multi-attempt record only if a student can take your assessment more than once | Extended |
 | 7 | Learning standards reference spreadsheet | Only if your data mapping references learning standards | Unchanged |
-| 8 | Vendor-specific enumeration values, in Ed-Fi JSON/XML format | Only if you use vendor-specific enumeration values | Unchanged |
+| 8 | Vendor-specific enumeration values, in Ed-Fi JSON/XML format | Only if you use vendor-specific enumeration values | Extended |
 | 9 | Descriptor mapping documentation: configurability, override capability, transparency artifact, change control | Always — if your pipeline is pass-through with no transformation, state that explicitly and move on | **New** |
 | 10 | Identity crosswalk methodology: matching approach, match-rate reporting, unmatched-record handling, district correction workflow | Only if your identifiers don't directly match StudentUniqueId | **New** |
 
@@ -55,7 +55,7 @@ detailed section always tells you what to do if a condition doesn't apply to you
 | 11 | You show how data exchanges are triggered | Always | Unchanged |
 | 12 | You demonstrate identifier configuration (or Ed-Fi API rostering), a measured match rate, and unmatched-record handling | Always — identifier-configuration demo only if multiple student IDs are possible for you | Renamed / Extended |
 | 13 | You transmit the full sample data set; it lands completely and correctly; its structure and hierarchy hold up under analysis; and your submission respects dependency order | Always | Extended — adds structural and submission-sequencing checks |
-| 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates, and multiple attempts by one student stay separate | Always — multiple-attempt check only if a student can take your assessment more than once | **New** — absorbs v1.0 Steps 12 & 13 |
+| 14 | You demonstrate 4 reprocessing scenarios (incremental, correction, full reload, backfill) without creating duplicates, and multiple attempts by one student stay separate | Always — multiple-attempt check only if a student can take your assessment more than once | Combined — replaces v1.0 Steps 12 & 13 |
 | 15 | You demonstrate error capture, retry, backoff, and diagnosable logging | Always — parallel-execution demo only if your integration supports parallelized submission | Extended |
 | 16 | You demonstrate namespace alignment and, where relevant, descriptor override configurability | Always — override demo only if your pipeline applies any transformation | **New** |
 
