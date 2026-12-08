@@ -49,7 +49,7 @@ resources that are not preconfigured for cascading updates.  
         flag will be true)
     4. Update the isUpdatable property to true
 2. Run the code generation steps outlined in the [Getting Started
-    Guide](../getting-started) (i.e., from a PowerShell prompt
+    Guide](../getting-started/readme.md) (i.e., from a PowerShell prompt
     run `Initialize-PowershellForDevelopment.ps1` script, followed by
     the `initdev` command)
 3. Update Foreign Key Constraints for all dependencies

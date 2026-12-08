@@ -172,7 +172,8 @@ function Header() {
 
 export default function Community() {
   return (
-    <Layout title="Community">
+    <Layout title="Community"
+      description="Connect with the Ed-Fi help desk or with the Ed-Fi community for expert support.">
       <Header></Header>
       <Main></Main>
     </Layout>

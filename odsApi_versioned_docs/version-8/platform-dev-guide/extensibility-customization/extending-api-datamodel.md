@@ -50,7 +50,7 @@ An extension schema can:
    directory, together with a `bootstrap-api-schema-manifest.json` file that
    lists them. Then set `AppSettings:ApiSchema:UseCustomPath` to `true` and
    `AppSettings:ApiSchema:Path` to that directory (see [Configuration
-   Details](../configuration/configuration-details)). Choose one way to build
+   Details](../configuration/configuration-details.mdx)). Choose one way to build
    the directory:
    - In a local environment, put the core `ApiSchema.json` and your
      `ApiSchema-EXTENSION.json` in one folder and run

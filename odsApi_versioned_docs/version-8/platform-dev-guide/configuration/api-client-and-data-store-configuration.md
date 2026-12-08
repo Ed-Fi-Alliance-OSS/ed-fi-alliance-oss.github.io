@@ -51,7 +51,7 @@ erDiagram
 
 Data stores are managed through the Configuration Service API
 (`/v3/dataStores`). See the
-[Configuration Details](./configuration-details#configuration-service-settings)
+[Configuration Details](./configuration-details.mdx#configuration-service-settings)
 page for encryption key configuration. A data store request can also include
 an optional `provider` field, either `postgresql` or `sqlserver`, which records
 the database engine for reference.

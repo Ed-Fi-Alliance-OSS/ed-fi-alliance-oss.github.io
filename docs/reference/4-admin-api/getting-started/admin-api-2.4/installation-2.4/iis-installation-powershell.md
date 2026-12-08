@@ -328,7 +328,7 @@ Once the installation is complete, make sure the EncryptionKey value matches the
 #### Step 8. Execute First-Time Configuration
 
 Continue on to [First-Time Configuration for Admin API
-2.4](../first-time-configuration).
+2.4](../first-time-configuration.md).
 
 :::info note:
   The following is a Nuget package containing the **Admin API v2.4**

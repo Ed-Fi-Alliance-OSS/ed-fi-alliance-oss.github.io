@@ -51,7 +51,7 @@ Fixes have been released in a patch for **ODS/API v7.3.0**.
 
 ### NuGet Packages
 
-- Refer [7.3 Binary Releases](https://docs.ed-fi.org/reference/ed-fi-api/getting-started/binary-installation/binary-releases) for updated packages.
+- Refer [7.3 Binary Releases](/reference/ed-fi-api/getting-started/binary-installation/binary-releases/) for updated packages.
 - To install:
   - Rename the download by changing the extension `.nupkg` to `.zip`.
   - Open the zip file, extract the DLL files.

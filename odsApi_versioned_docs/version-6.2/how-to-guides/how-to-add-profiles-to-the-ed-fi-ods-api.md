@@ -156,7 +156,7 @@ to the Profiles Project, stored as an embedded resource when the project is
 built, and then the ODS / API reads and applies the Profiles definitions in that
 embedded resource at runtime. The assumption is that the Ed-Fi ODS / API has
 been successfully set up and is running in a local environment per the
-instructions in the [Getting Started](../getting-started/) documentation.
+instructions in the [Getting Started](../getting-started/readme.md) documentation.
 
 Detail on each step follows.
 

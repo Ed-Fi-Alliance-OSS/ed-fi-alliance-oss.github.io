@@ -101,7 +101,7 @@ the "StudentUniqueId" column with the looked-up value to the output file. The
 Transform/Load process then retrieves the output file and performs the mapping
 on each row and POSTs to the ODS.
 
-Similar to the [Quick Start](../../../getting-started/quick-start), the user
+Similar to the [Quick Start](../../../getting-started/quick-start.md), the user
 sets up any necessary _Bootstrap_ items, a _Data Map_ for mapping these CSV
 columns to ODS Student Assessements, and a File System/Powershell _Agent_ that
 is set up to use the script*.* When setting up the _Data Map_, we added a dummy

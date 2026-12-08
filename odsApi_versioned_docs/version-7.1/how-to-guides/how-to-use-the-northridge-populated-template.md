@@ -115,7 +115,7 @@ enabling full feature set of the ODS / API.
 ### Ed-Fi ODS installation
 
 * Build the Ed-Fi solution [from the source
-  code](../getting-started/source-code-installation/). Before running `initdev`,
+  code](../getting-started/source-code-installation/readme.md). Before running `initdev`,
   open the `appsettings.json` file in the WebApi and change the "IsEnabled"
   setting to "false" for the **ChangeQueries** and **Extensions** features.
 

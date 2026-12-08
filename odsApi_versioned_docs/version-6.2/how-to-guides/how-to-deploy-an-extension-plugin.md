@@ -68,7 +68,7 @@ You can also verify the Sample API endpoints in the Swagger UI documentation:
 #### Step 1. Download EdFi.Suite3.RestApi.Databases
 
 * Download the EdFi.Suite3.RestApi.Databases from [Binary
-  Installation](../getting-started/binary-installation/).
+  Installation](../getting-started/binary-installation/readme.md).
 * Change package extension from `nupkg` to `zip`.
 * Right-click the zip file, click **unblock** and unzip the package.
 

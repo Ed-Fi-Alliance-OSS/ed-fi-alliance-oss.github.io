@@ -4,6 +4,7 @@ import {useColorMode} from '@docusaurus/theme-common';
 import SearchBar from '@theme/SearchBar';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useLocation} from '@docusaurus/router';
+import Link from '@docusaurus/Link';
 import styles from './primaryStyles.module.css';
 
 // NOTE: Desktop-focused primary nav. Original Docusaurus Navbar kept for mobile only.
@@ -60,13 +61,14 @@ export default function PrimaryNav() {
               const active = isActive(item);
               return (
                 <li key={item.label} className={styles.navItem}>
-                  <a
-                    href={item.to || item.href}
+                  {/* Internal routes use <Link> so siteConfig.trailingSlash is applied. */}
+                  <Link
+                    {...(item.to ? {to: item.to} : {href: item.href})}
                     className={clsx(styles.navLink, active && styles.navLinkActive)}
                     aria-current={active ? 'page' : undefined}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}

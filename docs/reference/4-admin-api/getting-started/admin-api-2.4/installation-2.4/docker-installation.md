@@ -37,7 +37,7 @@ hosted as part of that ecosystem.
 To install Admin API on Docker, first Install the [ODS / API
 Docker](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS-Docker) environment
 [following these
-instructions](https://docs.ed-fi.org/reference/docker).
+instructions](/reference/docker/).
 Then, apply the below changes to the environment to introduce the Admin API.
 Admin API does not support in-place upgrades from prior versions.  Please
 install a fresh copy of Admin API to upgrade from prior versions.

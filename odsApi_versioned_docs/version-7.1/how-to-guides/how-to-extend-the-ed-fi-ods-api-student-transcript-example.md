@@ -74,7 +74,7 @@ The desired model for the latest ODS / API is "ed-fi-model-5.1".
 
 ### Step 2b. Create a New Extension Project
 
-Create a new extension by following the steps in [MetaEd IDE - Creating and Maintaining Your Extension](https://docs.ed-fi.org/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension). In this example our extension is in a folder called "StudentTranscript"
+Create a new extension by following the steps in [MetaEd IDE - Creating and Maintaining Your Extension](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension/). In this example our extension is in a folder called "StudentTranscript"
 
 ![Create new extension project](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/version-5.4/NewProject.png)
 

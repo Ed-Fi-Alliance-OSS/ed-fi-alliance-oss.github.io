@@ -128,7 +128,7 @@ from the host's loopback interface.
 
 The Docker Compose files support more settings than the ones listed here, such as
 rate limits, circuit breaker thresholds, and JWT clock skew. See
-[Configuration Details](../platform-dev-guide/configuration/configuration-details)
+[Configuration Details](../platform-dev-guide/configuration/configuration-details.mdx)
 for the full reference.
 
 :::
@@ -154,7 +154,7 @@ enterprise identity management or single sign-on.
 ./bootstrap-local-dms.ps1 -IdentityProvider keycloak
 ```
 
-See [Identity Provider Configuration](../platform-dev-guide/configuration/identity-provider)
+See [Identity Provider Configuration](../platform-dev-guide/configuration/identity-provider.md)
 for Keycloak-specific setup steps.
 
 ## Database Overview

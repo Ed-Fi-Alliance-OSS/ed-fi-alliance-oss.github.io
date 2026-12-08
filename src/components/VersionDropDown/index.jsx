@@ -82,11 +82,15 @@ function DataStandardDropDown() {
 }
 
 function SideBarVersionDropDown() {
-  const { pathname } = useLocation();
-  if (pathname.includes('/ed-fi-api/')) {
+  // Match the versioned-doc route prefixes explicitly. With siteConfig.trailingSlash: true,
+  // substring checks such as includes('/ed-fi-api/') would also match unversioned pages
+  // like /reference/ods-api-platform/ed-fi-api/.
+  const pathname = useLocation().pathname.replace(/\/+$/, '');
+  const under = (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`);
+  if (under('/reference/ed-fi-api')) {
     return EdFiApiDropDown();
   }
-  else if (pathname.includes('/data-standard/')) {
+  else if (under('/reference/data-exchange/data-standard')) {
     return DataStandardDropDown();
   }
   else {
