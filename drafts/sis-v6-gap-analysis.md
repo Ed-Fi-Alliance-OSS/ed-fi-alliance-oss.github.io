@@ -171,7 +171,7 @@ to keep enrollment and responsibility apart.
   of admin unit and school area").
 - **Recommendation:** In v6, stop requiring it on StudentSchoolAssociation
   (remove the row or mark it optional and deprecated), and test residency
-  through SEORA instead (see 4.2).
+  through SEORA instead (see 4.2). Not decided; see open question 2.
 
 ### 4.2 StudentEducationOrganizationResponsibilityAssociation: responsible organization
 
@@ -312,8 +312,24 @@ property), `mapping-scenarios.md` (no single resource), or the use-case pages.
 ## Open questions
 
 1. ~~**Target minor version:**~~ Decided: v6.1.
-2. **Residency:** Move residency testing from StudentSchoolAssociation to SEORA
-   with `responsibleEducationOrganizationReference` (sections 4.1 and 4.2)?
+2. **Residency (open, needs SIS working group or data standard team input):**
+   Where should v6 test residency (sections 4.1 and 4.2)? Options:
+   - **Move:** Drop `residencyStatusDescriptor` from the StudentSchoolAssociation
+     scenario and test residency only through SEORA, with
+     `responsibleEducationOrganizationReference`. Follows the v6.1 guidance and
+     the planned v8.0 removal.
+   - **Middle option:** Keep the StudentSchoolAssociation field but make it
+     optional, and require residency on SEORA. Points vendors to the new
+     approach without failing those who still send the old field.
+   - **Keep both as required:** The field is still valid in v6.1 and certified
+     v5 vendors already send it, but the certification would require a field
+     the standard is phasing out. Not recommended.
+
+   **Caveat:** The two may not carry the same information. The
+   StudentSchoolAssociation field records a residency _status_ (for example
+   "Resident of admin unit and school area"); SEORA records which organization
+   is responsible for residency. If states need the status category, moving
+   entirely to SEORA could lose it. Confirm before choosing "Move".
 3. ~~**State abbreviations:**~~ Resolved: code values unchanged (section 4.3).
 4. **Required level for new resources:** Should StudentDemographic,
    StudentDirectory and StudentIdentificationCode be required for all SIS
