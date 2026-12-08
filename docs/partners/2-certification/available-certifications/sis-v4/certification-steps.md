@@ -2,8 +2,8 @@
 
 :::warning
 
-The  Ed-Fi SIS API for Data Standard v4 Certification is no longer supported. Please refer to
-[Ed-Fi Student Information Systems API for Data Standard V5 Certification](https://docs.ed-fi.org/partners/certification/available-certifications/sis-v5/). 
+The Ed-Fi Student Information Systems API for Data Standard v4 Certification is no longer supported. Please refer to
+[Ed-Fi Student Information Systems API for Data Standard v5 Certification](../sis-v5/readme.md).
 
 :::
 
