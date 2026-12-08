@@ -128,11 +128,13 @@ Let's look at what a simplified sync database could look like and how it is used
 - **natural\_key\_hash**: a hash of only the natural keys for the Ed-Fi API resource.
 - **full\_record\_hash**: a hash of the full JSON payload.
 
+For example, a row in the Students table could look like this (hashes shortened):
+
+| source\_id | edfi\_id   | natural\_key\_hash | full\_record\_hash |
+| ---------- | ---------- | ------------------ | ------------------ |
+| 88213      | 526e7a4... | 266ae3da47...      | be965eb34...       |
+
 The sync database also needs a table of pending key changes, described in [Natural Key Changes](#natural-key-changes).
-
-The example record below shows the last three columns.
-
-![Sync Database Example Record](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-5.png)
 
 ### The Reconciliation Process
 
