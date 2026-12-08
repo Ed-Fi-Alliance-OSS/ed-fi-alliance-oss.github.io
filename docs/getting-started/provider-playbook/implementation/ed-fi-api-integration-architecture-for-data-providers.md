@@ -1,3 +1,7 @@
+---
+description: The recommended architecture for a data provider's Ed-Fi API integration - ingestion from a read-replica, a separate sync service, and a sync database that drives POST, PUT, and DELETE requests, including natural key changes, incremental runs, and differences between ODS/API 7.x and Ed-Fi API v8.
+---
+
 # Ed-Fi API Integration Architecture for Data Providers
 
 :::tip
@@ -12,29 +16,25 @@ A data provider, such as a student information system (SIS) or an assessment pla
 
 - **Ingestion:** read source data from a read-replica of the application database, optionally using change data capture (CDC), so the integration does not slow down the production system.
 - **Sync service:** a process that runs separately from the main application, often on a workflow orchestrator. It turns source records into Ed-Fi API payloads and validates them before sending.
-- **Sync database:** stores, for each record, the source system's ID, the Ed-Fi API `id`, and hashes of the record's natural keys and full payload. Each run compares against it and reacts to what changed: send a POST request for new records, PUT request for changed records, or DELETE request for deleted records. [The Reconciliation Process](#the-reconciliation-process) gives the steps, including natural key changes and incremental runs.
+- **Sync database:** stores, for each record, the source record ID, the Ed-Fi API `id`, and hashes of the record's natural keys and full payload. Each run compares against it and reacts to what changed: send a POST request for new records, PUT request for changed records, or DELETE request for deleted records. [The Reconciliation Process](#the-reconciliation-process) gives the steps, including natural key changes and incremental runs.
 
 The same pattern works with ODS/API 7.x and with Ed-Fi API v8. A few client details differ; see [ODS/API 7.x and Ed-Fi API v8](#odsapi-7x-and-ed-fi-api-v8).
 
-For the concepts behind this pattern (the push model, data mapping, and tracking deletes and natural key changes), see [What Does it Mean to Build an Ed-Fi Integration?](../project-planning/what-does-it-mean-to-build-an-ed-fi-integration.md). For where this work fits in the overall process, see the [Technology Provider Ed-Fi Journey](../project-planning/technology-provider-ed-fi-journey.md).
-
-## Introduction
-
-This article walks through the architecture of an Ed-Fi API integration in more detail. If you are new to the Ed-Fi API, start with [Getting Started with APIs](./getting-started-with-apis/readme.md), which covers what an Ed-Fi API is, the prerequisites, and a hands-on tutorial.
+If you are new to the Ed-Fi API, start with [Getting Started with APIs](./getting-started-with-apis/readme.md), which covers what an Ed-Fi API is, the prerequisites, and a hands-on tutorial. For the concepts behind this pattern, and other related pages, see [Related Pages](#related-pages).
 
 ## Background
 
-Architecting an Ed-Fi API integration can be complex. This document seeks to surface things one should consider when implementing an integration for their application. In this document, we try to not be overly prescriptive when it comes to programming language or software. We acknowledge that programming languages and tools can look very different from vendor to vendor and by staying tool agnostic, we hope to provide guidance that is usable by all.
+The guidance in this article does not depend on a programming language or tool, because these vary from vendor to vendor.
 
-While this knowledgebase article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in [Resource Dependency Order](/reference/ed-fi-api/8/client-developers-guide/resource-dependency-order). The same dependency order applies whether an education agency runs ODS/API 7.x or Ed-Fi API v8.
+While this article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in [Resource Dependency Order](/reference/ed-fi-api/8/client-developers-guide/resource-dependency-order). The same dependency order applies whether an education agency runs ODS/API 7.x or Ed-Fi API v8.
 
-Throughout this document, we will be using a fictional student information system, Limitless SIS, to better explain various aspects of architecting an Ed-Fi API integration. For the sake of brevity, let’s imagine that Limitless has decided they will sync information from their SIS to the Ed-Fi API resources below.
+Throughout this article, we will be using a fictional student information system, Limitless SIS, to better explain various aspects of architecting an Ed-Fi API integration. For the sake of brevity, let's imagine that Limitless has decided they will sync information from their SIS to the Ed-Fi API resources below.
 
 ![SIS Resources Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23.png)
 
 The arrows note the dependency order that must be adhered to. While data may be sent to Local Education Agencies and Students at the same time, data must be sent to Local Education Agencies prior to sending data to Schools.
 
-While this document is written to assist source system vendors who are developing an Ed-Fi API integration in-house, we also encourage you to seek out a managed service provider or system integrator who can lend their expertise when it comes to developing or even hosting the integration for you. You can find a list of managed providers on our [registry](/partners/badging/registry-of-ed-fi-badges) and discuss this with our Vendor Team directly.
+While this article is written to assist source system vendors who are developing an Ed-Fi API integration in-house, we also encourage you to seek out a managed service provider or system integrator who can lend their expertise when it comes to developing or even hosting the integration for you. You can find a list of managed providers on our [registry](/partners/badging/registry-of-ed-fi-badges) and discuss this with our Vendor Team directly.
 
 Early on in your development of an Ed-Fi API integration, you will want to understand how your data conforms to the Ed-Fi API. We refer to this as the mapping process. Understanding how the data in your application is represented in the Ed-Fi Data Standard can greatly ease the initial development of the integration as it provides something tangible to work towards.
 
@@ -76,11 +76,11 @@ While CDC is not a necessary component, you can see how utilizing it can greatly
 
 ## Sync Service and Database
 
-### Section Overview
+### Overview
 
-In the architecture seen above, the Ed-Fi sync service sits separately from the main application. Said another way, building upon your SIS or assessment platform’s code base to implement an Ed-Fi API integration may not be the best architecture. Ed-Fi syncs can on occasion be long running batch style jobs better suited to be managed and executed on a workflow/data orchestrator (ie. Azure Data Factory, Airflow, Dagster, Prefect, etc). Leveraging an orchestrator provides one with a framework that more easily allows for unified logging, metadata management, and concurrency / parallelism.
+In the architecture seen above, the Ed-Fi sync service sits separately from the main application. Said another way, building upon your SIS or assessment platform's code base to implement an Ed-Fi API integration may not be the best architecture. Ed-Fi syncs can on occasion be long running batch style jobs better suited to be managed and executed on a workflow/data orchestrator (for example, Azure Data Factory, Airflow, Dagster, or Prefect). Leveraging an orchestrator provides one with a framework that more easily allows for unified logging, metadata management, and concurrency / parallelism.
 
-Back to our fictional SIS, let’s imagine that Limitless develops their integration separate from their SIS application. This allows them more flexibility with programming language and architecture. Importantly, it allows them to run their Ed-Fi sync code via an orchestrator (ie. Airflow, Dagster) providing them with a framework to work within and an environment with separate compute resources.
+Back to our fictional SIS, let's imagine that Limitless develops their integration separate from their SIS application. This allows them more flexibility with programming language and architecture. Importantly, it allows them to run their Ed-Fi sync code via an orchestrator (for example, Airflow or Dagster) providing them with a framework to work within and an environment with separate compute resources.
 
 The diagram below shows a generalized architecture of a workflow / data orchestrator. Typically, these platforms are deployed in a container orchestration system such as Kubernetes allowing pods to be created so a specific job can be run in an environment with its own compute and memory. These pods are ephemeral and are stopped after execution completes.
 
@@ -88,15 +88,15 @@ The diagram below shows a generalized architecture of a workflow / data orchestr
 
 The diagram above shows a SIS application using an API provided by the orchestrator to trigger jobs and read back metadata to report back via their UI the status and result of the job.
 
-Calling an orchestrator’s API allows the front-end application to provide their customers with a unified front end. It is this architecture that allows them to run Ed-Fi syncs throughout the day without ever worrying about affecting application performance in the SIS itself.
+Calling an orchestrator's API allows the front-end application to provide their customers with a unified front end. It is this architecture that allows them to run Ed-Fi syncs throughout the day without ever worrying about affecting application performance in the SIS itself.
 
-Because each pod is short-lived, take care with API access tokens. The ODS/API limits active tokens per client; Ed-Fi API v8.1 hosts using the self-contained identity provider have a configurable limit that hosts can disable and that does not apply to Keycloak hosts. Requesting a new token for each pod or worker can reach a limit. Request one token per run, share it across the run's workers, and reuse it until it expires. On Ed-Fi API v8.1, revoke the token when the run finishes if it will not be reused; otherwise it continues counting against any active-token limit until expiry. For details on the limit and revocation, see [Token Limits and Revocation](/reference/ed-fi-api/8/client-developers-guide/authentication#token-limits-and-revocation).
+Because each pod is short-lived, an integration that requests a new API access token for each pod or worker can run out of tokens. Both platforms can limit how many active tokens a client holds. On Ed-Fi API v8.1 the limit depends on the host's identity provider and configuration, and a client can't tell which applies, so design for the limit. Request one token per run, share it across the run's workers, and reuse it until it expires. On Ed-Fi API v8.1, revoke the token when the run finishes if it will not be reused; otherwise it continues counting against any active-token limit until expiry. For details on the limit and revocation, see [Token Limits and Revocation](/reference/ed-fi-api/8/client-developers-guide/authentication#token-limits-and-revocation).
 
-Let’s step through what actually happens when Limitless SIS kicks off a sync of their supported Ed-Fi API resources and how the sync database is used. For this example, we will focus on Students, Student School Associations, and Student School Attendance Events.
+Let's step through what actually happens when Limitless SIS kicks off a sync of their supported Ed-Fi API resources and how the sync database is used. For this example, we will focus on Students, Student School Associations, and Student School Attendance Events.
 
 ### Natural Keys
 
-The Students resource has only one natural key, **studentUniqueId**. A SIS has multiple identifiers for a student and should consider a configuration setting in their UI to allow the LEA the choice of identifier for **studentUniqueId** (ie. State student ID, local student ID, SIS student ID, etc).
+The Students resource has only one natural key, **studentUniqueId**. A SIS has multiple identifiers for a student and should consider a configuration setting in their UI to allow the LEA the choice of identifier for **studentUniqueId** (for example, state student ID, local student ID, or SIS student ID).
 
 The Student School Associations resource has three natural keys: **schoolId**, **studentUniqueId**, and **entryDate**.
 
@@ -104,7 +104,7 @@ The Student School Attendance Events resource has six natural keys: **schoolId**
 
 ### Fetching Data from the Application
 
-The first thing the sync service does is fetch the necessary data from the application database to create the JSON payloads for the API resources. At this stage, consider using a data validation library such as pydantic or FluentValidation. This will allow you to check the validity of records against what the Ed-Fi API requires (ie. Students must have a birthdate) and discard records early in the process that will be rejected by the Ed-Fi API.
+The first thing the sync service does is fetch the necessary data from the application database to create the JSON payloads for the API resources. At this stage, consider using a data validation library such as pydantic or FluentValidation. This will allow you to check the validity of records against what the Ed-Fi API requires (for example, Students must have a birthdate) and discard records early in the process that will be rejected by the Ed-Fi API.
 
 We now have our data transformed into the format the Ed-Fi API expects.
 
@@ -121,12 +121,14 @@ We now have our data transformed into the format the Ed-Fi API expects.
 
 ### The Sync Database
 
-Let’s look at what a simplified sync database could look like and how it is used. This design would likely be built out further in a full production Ed-Fi deployment to take into account things like supporting multiple Ed-Fi sync profiles. Imagine a table per Ed-Fi API resource along with four columns per table:
+Let's look at what a simplified sync database could look like and how it is used. This design would likely be built out further in a full production Ed-Fi deployment to take into account things like supporting multiple Ed-Fi sync profiles. Imagine a table per Ed-Fi API resource along with four columns per table:
 
-- **source\_id**: the ID of the record in the source system, such as the primary key of the enrollment row. It does not change when the record's natural keys change, so it is how the sync service finds a record it has sent before.
-- **edfi\_id**: this is the ID that is returned by the Ed-Fi API when a record is successfully created
-- **natural\_key\_hash**: this is a hash of only the natural keys for the respective Ed-Fi API resource
-- **full\_record\_hash**: this is a hash of the full JSON payload
+- **source\_id**: the source record ID, such as the primary key of the enrollment row. It does not change when the record's natural keys change, so it is how the sync service finds a record it has sent before.
+- **edfi\_id**: the ID that the Ed-Fi API returns when a record is created.
+- **natural\_key\_hash**: a hash of only the natural keys for the Ed-Fi API resource.
+- **full\_record\_hash**: a hash of the full JSON payload.
+
+The sync database also needs a table of pending key changes, described in [Natural Key Changes](#natural-key-changes).
 
 The example record below shows the last three columns.
 
@@ -137,7 +139,7 @@ The example record below shows the last three columns.
 Each run builds a list of Ed-Fi API payloads. A _full run_ builds a payload for every source record. An _incremental run_ builds payloads only for the records that changed since the last run, for example using [change data capture](#change-data-capture). For each payload in the list:
 
 1. Look up the record in the sync database by its `source_id`.
-2. If no row is found, the record is new: run a POST, then store the `source_id`, the returned Ed-Fi API ID, and both hashes.
+2. If no row is found, the record is new: run a POST, then store the `source_id`, the Ed-Fi API `id` from the response's `Location` header, and both hashes.
 3. If a row is found and the natural key hash has not changed:
    - If the full record hash has changed, run a PUT using the stored Ed-Fi API ID, then store the new full record hash.
    - If the full record hash has **not** changed, do nothing.
@@ -145,7 +147,7 @@ Each run builds a list of Ed-Fi API payloads. A _full run_ builds a payload for 
 
 Then send deletes. How depends on the kind of run:
 
-- **Full run:** a sync database row whose `source_id` was not read from the source system during the run was likely deleted there. Run a DELETE using its Ed-Fi API ID, then remove the row. Compare against all the source IDs read, before validation: a record that failed validation still exists in the source and should not be deleted from the Ed-Fi API.
+- **Full run:** a sync database row whose `source_id` was not read from the source system during the run was likely deleted there. Run a DELETE using its Ed-Fi API ID, then remove the row. Compare against every source record ID read during the run, including records that failed validation; those still exist in the source and should not be deleted from the Ed-Fi API.
 - **Incremental run:** do not treat missing records as deleted. Unchanged records are also missing from the list, so this would delete them. Instead, run a DELETE for each delete that the change data reports, using the Ed-Fi API ID stored for that `source_id`, then remove the row.
 
 ![POST PUT DELETE Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-6.png)
@@ -156,12 +158,12 @@ POST and PUT calls should run in dependency order and DELETE calls should run in
 
 Some Ed-Fi API resources let a PUT change a record's natural key. To find out which ones, see [Identifying Resources that Support Natural Key Updates](/reference/ed-fi-api/8/client-developers-guide/using-the-online-documentation#identifying-resources-that-support-natural-key-updates).
 
-- **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. On Ed-Fi API v8, the host must also allow natural key updates for the resource. If the PUT response's `type` is `urn:ed-fi:api:bad-request:data-validation-failed:key-change-not-supported`, follow the POST-and-reference-update-then-DELETE procedure below. For other `400 Bad Request` responses, preserve the existing record and correct the reported error instead.
-- **If it does not,** POST the record under its new natural key, which creates a new record. Persist a pending migration containing the old and new Ed-Fi API IDs, the new hashes, and migration progress; keep the existing sync row until the migration finishes. On later runs, resume pending migrations before normal reconciliation. Then move the records that reference the old record to the new one:
+- **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. On Ed-Fi API v8, host configuration can also affect whether a resource accepts natural key updates. If the PUT response's `type` is `urn:ed-fi:api:bad-request:data-validation-failed:key-change-not-supported`, follow the next bullet. For other `400 Bad Request` responses, leave the sync row unchanged and log the error.
+- **If it does not,** POST the record under its new natural key, which creates a new record. Save a pending key change with the old and new Ed-Fi API IDs, the new hashes, and progress so far, and keep the existing sync row until the key change finishes. Then move the records that reference the old record to the new one:
   - If the reference is part of a record's natural key, that record's natural key has changed too. Handle it with these same rules: a PUT if its resource supports natural key updates, otherwise a POST under its new natural key.
   - If the reference is not part of the record's natural key, run a PUT on that record with the new reference.
 
-  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending migration in one database transaction. The API rejects a DELETE on a record that other records still reference.
+  The API rejects a DELETE on a record that other records still reference, so delete the old record last. When no records reference it, run a DELETE using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending key change in one database transaction. If a run stops partway, the next run resumes pending key changes before normal reconciliation.
 
 When a PUT changes a natural key, the API may also update the records that reference it. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
 
@@ -182,12 +184,19 @@ Resource URLs differ between the platforms. For example, `/data/v3/ed-fi/student
 The architecture in this article applies to both platforms. Ed-Fi API v8 uses the same resources and REST design as the ODS/API, so the ingestion, sync service, sync database, and reconciliation process do not change. These client details differ:
 
 - **Property names are case-sensitive in Ed-Fi API v8.** POST and PUT bodies must use the exact `camelCase` names from the resource's OpenAPI specification. If an optional property is cased wrongly, Ed-Fi API v8 drops it without returning an error. The ODS/API does not check casing, so an integration that works against ODS/API 7.x can lose data on v8. Check property names in your validation step.
-- **Ed-Fi API v8.1 limits request rates by default.** Ed-Fi API v8.1 limits requests for each host name and returns `429 Too Many Requests` with a `Retry-After` header when a client goes over the limit. The ODS/API has no built-in rate limiting, but many education agencies add rate limiting in front of it. Assume a `429` response can come from either platform: a sync service, especially during a first full load, should wait for the `Retry-After` time and then retry.
+- **Ed-Fi API v8.1 limits request rates by default.** Ed-Fi API v8.1 limits requests for each host name, shared by every client that reaches the API through that host name, so a first full load competes with other clients' traffic. It returns `429 Too Many Requests` with a `Retry-After` header when a client goes over the limit. The ODS/API has no built-in rate limiting, but many education agencies add rate limiting in front of it. Assume a `429` response can come from either platform: a sync service, especially during a first full load, should wait for the `Retry-After` time and then retry.
 
-For the full list of differences, see the Ed-Fi API v8 [breaking changes and migration checklist](/reference/ed-fi-api/8/whats-new/release-notes#ed-fi-api-v80---breaking-changes-from-previous-releases). For which platform an agency should use, see [Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API v8?](/reference/roadmap/api-faq#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8). For support windows, see [Supported Versions](/reference/roadmap/supported-versions).
+For the full list of differences, see the Ed-Fi API v8 [breaking changes and migration checklist](/reference/ed-fi-api/8/whats-new/release-notes#ed-fi-api-v80---breaking-changes-from-previous-releases).
+
+## Related Pages
+
+- [What Does it Mean to Build an Ed-Fi Integration?](../project-planning/what-does-it-mean-to-build-an-ed-fi-integration.md): the concepts behind this pattern (the push model, data mapping, and tracking deletes and natural key changes).
+- [Technology Provider Ed-Fi Journey](../project-planning/technology-provider-ed-fi-journey.md): where this work fits in the overall process.
+- [Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API v8?](/reference/roadmap/api-faq#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8): which platform an agency should use.
+- [Supported Versions](/reference/roadmap/supported-versions): support windows.
 
 ## Summary
 
-Leveraging an architecture as described in this knowledgebase article can provide you with an Ed-Fi API integration that is efficient, does not make unnecessary API calls, and runs in such a way where your application’s production system is not impacted (using an orchestrator).
+Leveraging an architecture as described in this article can provide you with an Ed-Fi API integration that is efficient, does not make unnecessary API calls, and runs in such a way that your application's production system is not impacted (using an orchestrator).
 
 We hope this article has helped you understand how to approach architecting an Ed-Fi API integration for your application. For further reading on best practices related to interfacing with the Ed-Fi API, we recommend you read our article [Best Practices - API Integration](./best-practices-api-integration.md).
