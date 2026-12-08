@@ -1,5 +1,11 @@
 # Ed-Fi API Integration Architecture for Data Providers
 
+:::tip
+
+This article uses "Ed-Fi API" to refer to any supported version of the legacy Ed-Fi ODS/API v7.x or the Ed-Fi API v8.x application. All links to more detailed technical guidance for building client integrations will point to the 8.x documentation, and they apply equally to the legacy system.
+
+:::
+
 ## Recommended Integration Pattern
 
 A data provider, such as a student information system (SIS) or an assessment platform, integrates by pushing data from its application to an education agency's Ed-Fi API as that data changes. This article recommends an integration with three parts:
@@ -148,30 +154,35 @@ POST and PUT calls should run in dependency order and DELETE calls should run in
 
 #### Natural Key Changes
 
-Some Ed-Fi API resources let a PUT change a record's natural key. To find out which ones, see [Cascading Key Updates on ODS/API Resources](/reference/ed-fi-api/technical-articles/cascading-key-updates-on-ods-api-resources) for ODS/API 7.3, and [Identifying Resources that Support Natural Key Updates](/reference/ed-fi-api/8/client-developers-guide/using-the-online-documentation#identifying-resources-that-support-natural-key-updates) for Ed-Fi API v8.
+Some Ed-Fi API resources let a PUT change a record's natural key. To find out which ones, see [Identifying Resources that Support Natural Key Updates](/reference/ed-fi-api/8/client-developers-guide/using-the-online-documentation#identifying-resources-that-support-natural-key-updates).
 
 - **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. On Ed-Fi API v8, the host must also allow natural key updates for the resource. If the PUT response's `type` is `urn:ed-fi:api:bad-request:data-validation-failed:key-change-not-supported`, follow the POST-and-reference-update-then-DELETE procedure below. For other `400 Bad Request` responses, preserve the existing record and correct the reported error instead.
 - **If it does not,** POST the record under its new natural key, which creates a new record. Persist a pending migration containing the old and new Ed-Fi API IDs, the new hashes, and migration progress; keep the existing sync row until the migration finishes. On later runs, resume pending migrations before normal reconciliation. Then move the records that reference the old record to the new one:
   - If the reference is part of a record's natural key, that record's natural key has changed too. Handle it with these same rules: a PUT if its resource supports natural key updates, otherwise a POST under its new natural key.
   - If the reference is not part of the record's natural key, run a PUT on that record with the new reference.
 
-  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending migration in one database transaction. The API rejects a DELETE on a record that other records still reference, with a [`409 Conflict`](/reference/ed-fi-api/8/client-developers-guide/error-response-knowledge-base#dependent-item-exists) error.
+  When no records reference the old record, run a DELETE on it using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending migration in one database transaction. The API rejects a DELETE on a record that other records still reference.
 
-When a PUT changes a natural key, the API may also update the records that reference it. ODS/API 7.3 does this for the resources listed in Cascading Key Updates. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
+When a PUT changes a natural key, the API may also update the records that reference it. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
 
 On an incremental run, records that reference the changed record may not appear in the change data, because nothing changed in their own source rows. Add those records to the run, or run a full sync for their resources.
+
+## Discovering API URLs
+
+Because an education agency may host either platform, keep only the API base URL configurable for each customer. Read everything else from the [Discovery API](/reference/data-exchange/api-guidelines/design-and-implementation-guidelines/api-design-guidelines/discovery-api) at that base URL: its `urls` section gives the `oauth` URL for requesting tokens and the `dataManagementApi` URL for building resource URLs, and the response also lists the application version and the supported data models. For a hands-on example, see the [Discovery](/reference/data-exchange/tutorial#discovery) step of the tutorial. For what to collect from each customer (base URL, client key and secret, Data Standard version), see [Getting Started with APIs](./getting-started-with-apis/readme.md#prerequisites).
+
+:::note
+
+Resource URLs differ between the platforms. For example, `/data/v3/ed-fi/students` on the ODS/API is `/api/data/ed-fi/students` on Ed-Fi API v8 (the host sets the prefix). Building resource URLs from the `dataManagementApi` URL handles this difference without any platform-specific code.
+
+:::
 
 ## ODS/API 7.x and Ed-Fi API v8
 
 The architecture in this article applies to both platforms. Ed-Fi API v8 uses the same resources and REST design as the ODS/API, so the ingestion, sync service, sync database, and reconciliation process do not change. These client details differ:
 
 - **Property names are case-sensitive in Ed-Fi API v8.** POST and PUT bodies must use the exact `camelCase` names from the resource's OpenAPI specification. If an optional property is cased wrongly, Ed-Fi API v8 drops it without returning an error. The ODS/API does not check casing, so an integration that works against ODS/API 7.x can lose data on v8. Check property names in your validation step.
-- **Resource URLs drop the `v3` segment.** For example, `/data/v3/ed-fi/students` on the ODS/API is `/api/data/ed-fi/students` on Ed-Fi API v8 (the host sets the prefix).
-- **Ed-Fi API v8.1 limits request rates.** The ODS/API has no built-in rate limiting. Ed-Fi API v8.1 limits requests for each host name by default and returns `429 Too Many Requests` with a `Retry-After` header when a client goes over the limit. A sync service, especially during a first full load, should handle `429` responses by waiting for the `Retry-After` time and then retrying.
-
-Some ODS/API features are not available in every v8 release. For example, ownership-based authorization is available in Ed-Fi API v8.1 but not in v8.0. See the [feature availability table](/reference/ed-fi-api/8/whats-new/release-notes#feature-availability) for details.
-
-Because an education agency may host either platform, keep the API base URL and token URL configurable for each customer rather than hard-coding them. For what to collect from each customer (base URL, client key and secret, Data Standard version), see [Getting Started with APIs](./getting-started-with-apis/readme.md#prerequisites).
+- **Ed-Fi API v8.1 limits request rates by default.** Ed-Fi API v8.1 limits requests for each host name and returns `429 Too Many Requests` with a `Retry-After` header when a client goes over the limit. The ODS/API has no built-in rate limiting, but many education agencies add rate limiting in front of it. Assume a `429` response can come from either platform: a sync service, especially during a first full load, should wait for the `Retry-After` time and then retry.
 
 For the full list of differences, see the Ed-Fi API v8 [breaking changes and migration checklist](/reference/ed-fi-api/8/whats-new/release-notes#ed-fi-api-v80---breaking-changes-from-previous-releases). For which platform an agency should use, see [Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API v8?](/reference/roadmap/api-faq#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8). For support windows, see [Supported Versions](/reference/roadmap/supported-versions).
 
