@@ -134,13 +134,18 @@ For example, a row in the Students table could look like this (hashes shortened)
 | ---------- | ---------- | ------------------ | ------------------ |
 | 88213      | 526e7a4... | 266ae3da47...      | be965eb34...       |
 
+Two refinements for a production sync database:
+
+- If a payload is built from several source rows, use a stable combination of their IDs as the `source_id`.
+- If the same source row is sent to more than one Ed-Fi API connection, for example to several education agencies or school years, keep one sync row per connection and include the connection in the key. Look up records, and compare the records read for deletes, within one connection at a time.
+
 The sync database also needs a table of pending key changes, described in [Natural Key Changes](#natural-key-changes).
 
 ### The Reconciliation Process
 
 Each run builds a list of Ed-Fi API payloads. A _full run_ builds a payload for every source record. An _incremental run_ builds payloads only for the records that changed since the last run, for example using [change data capture](#change-data-capture). For each payload in the list:
 
-1. Look up the record in the sync database by its `source_id`.
+1. Look up the record in the sync database by its `source_id` (and connection, if you sync to more than one).
 2. If no row is found, the record is new: run a POST, then store the `source_id`, the Ed-Fi API `id` from the response's `Location` header, and both hashes.
 3. If a row is found and the natural key hash has not changed:
    - If the full record hash has changed, run a PUT using the stored Ed-Fi API ID, then store the new full record hash.
@@ -149,7 +154,7 @@ Each run builds a list of Ed-Fi API payloads. A _full run_ builds a payload for 
 
 Then send deletes. How depends on the kind of run:
 
-- **Full run:** a sync database row whose `source_id` was not read from the source system during the run was likely deleted there. Run a DELETE using its Ed-Fi API ID, then remove the row. Compare against every source record ID read during the run, including records that failed validation; those still exist in the source and should not be deleted from the Ed-Fi API.
+- **Full run:** a sync database row whose `source_id` was not read from the source system during the run was likely deleted there. Run a DELETE using its Ed-Fi API ID, then remove the row. Compare against every source record ID read during the run, including records that failed validation; those still exist in the source and should not be deleted from the Ed-Fi API. If you read from a read-replica, send these deletes only when the replica has caught up with the primary database, or when the run reads a consistent snapshot; otherwise a record the replica has not received yet looks deleted.
 - **Incremental run:** do not treat missing records as deleted. Unchanged records are also missing from the list, so this would delete them. Instead, run a DELETE for each delete that the change data reports, using the Ed-Fi API ID stored for that `source_id`, then remove the row.
 
 ![POST PUT DELETE Diagram](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/image-2024-2-11_19-5-23-6.png)
@@ -160,12 +165,12 @@ POST and PUT calls should run in dependency order and DELETE calls should run in
 
 Some Ed-Fi API resources let a PUT change a record's natural key. To find out which ones, see [Identifying Resources that Support Natural Key Updates](/reference/ed-fi-api/8/client-developers-guide/using-the-online-documentation#identifying-resources-that-support-natural-key-updates).
 
-- **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. On Ed-Fi API v8, host configuration can also affect whether a resource accepts natural key updates. If the PUT response's `type` is `urn:ed-fi:api:bad-request:data-validation-failed:key-change-not-supported`, follow the next bullet. For other `400 Bad Request` responses, leave the sync row unchanged and log the error.
-- **If it does not,** POST the record under its new natural key, which creates a new record. Save a pending key change with the old and new Ed-Fi API IDs, the new hashes, and progress so far, and keep the existing sync row until the key change finishes. Then move the records that reference the old record to the new one:
+- **If the resource supports natural key updates,** run a PUT with the new payload using the stored Ed-Fi API ID. The record keeps its Ed-Fi API ID. Store the new natural key hash and full record hash. If the PUT response's `type` is `urn:ed-fi:api:bad-request:data-validation-failed:key-change-not-supported`, follow the next bullet. For other `400 Bad Request` responses, leave the sync row unchanged and log the error.
+- **If it does not,** POST the record under its new natural key. Save a pending key change with the old and new Ed-Fi API IDs, the new hashes, and progress so far, and keep the existing sync row until the key change finishes. Then move the records that reference the old record to the new one:
   - If the reference is part of a record's natural key, that record's natural key has changed too. Handle it with these same rules: a PUT if its resource supports natural key updates, otherwise a POST under its new natural key.
   - If the reference is not part of the record's natural key, run a PUT on that record with the new reference.
 
-  The API rejects a DELETE on a record that other records still reference, so delete the old record last. When no records reference it, run a DELETE using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending key change in one database transaction. If a run stops partway, the next run resumes pending key changes before normal reconciliation.
+  The API rejects a DELETE on a record that other records still reference, with a [`409 Conflict`](/reference/ed-fi-api/8/client-developers-guide/error-response-knowledge-base#dependent-item-exists) error, so delete the old record last. When no records reference it, run a DELETE using its old Ed-Fi API ID. Only after the DELETE succeeds, update the sync row with the new Ed-Fi API ID and hashes and clear the pending key change in one database transaction. If a run stops partway, the next run resumes pending key changes before normal reconciliation.
 
 When a PUT changes a natural key, the API may also update the records that reference it. The sync database still holds the old natural key hashes for those records, so the next run would treat them as natural key changes and could delete records that the API already updated. After the PUT, store the new natural key hashes and full record hashes for those records.
 
