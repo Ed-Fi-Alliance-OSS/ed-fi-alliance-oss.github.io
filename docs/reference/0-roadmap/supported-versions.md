@@ -40,14 +40,14 @@ v8?](./api-faq.md#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api
 ## Status Definitions
 
 Each table below has a _Status_ column. It uses the support levels defined in
-[Support Notifications](./notifications/readme.mdx):
+[Support Lifecycle Policy](./notifications/readme.mdx#support-lifecycle-policy):
 
 - _Fully supported_: receives new features and compatibility updates and testing
   with related software, in addition to bug and security fixes and framework /
   dependency updates.
 - _Maintenance mode_: receives framework / dependency updates and critical bug /
-  security fixes only. No new features, and may be incompatible with newer
-  versions of other software.
+  security fixes only. It receives no new features and may be incompatible with
+  newer versions of other software.
 - _Out of support_: no further updates or enhancements. See [What changes when a
   product or version of a product is
   out-of-support?](./notifications/readme.mdx#what-changes-when-a-product-or-version-of-a-product-is-out-of-support)
@@ -211,7 +211,7 @@ All versions of these applications are no longer supported.
 | ------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Data Import              | [Transitioning to Ed-Fi Community Tools](./notifications/data-import.md)          | [Data Import](/getting-started/community-tools/technology/data-import)                                                    |
 | Docker Deployments       | [Transitioning to Ed-Fi Community Tools](./notifications/docker.md)               | (coming soon)                                                                                                             |
-| Analytics Middle Tier    | [Transitioning to Ed-Fi Community Tools](./notifications/amt.md)                  | (coming soon)                                                                                                             |
+| Analytics Middle Tier    | [Transitioning to Ed-Fi Community Tools](./notifications/amt.md)                  | [Analytics Middle Tier](/getting-started/community-tools/technology/analytics-middle-tier)                                |
 | Migration Utility        | [End of Support Notice and Product Discontinuation](./notifications/migration.md) | [ODS Migration Utility](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22492292/Migration+Utility)                 |
 | MappingEDU               | [MappingEDU - Service EOL and Open Source Notice](./notifications/mappingedu.md)  | [MappingEDU](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22496563/MappingEDU)                                   |
 | LMS Toolkit              | not available                                                                     | [Ed-Fi LMS Toolkit](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22498933/Ed-Fi+LMS+Toolkit)                     |
