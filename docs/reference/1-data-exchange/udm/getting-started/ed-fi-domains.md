@@ -56,6 +56,13 @@ school districts.
 The Enrollment domain represents student enrollment in a school and other
 associations with education organizations like school districts.
 
+A student's enrollment in a school is a _StudentSchoolAssociation_; the
+_StudentEducationOrganizationAssociation_ is not an enrollment record. See the
+[Enrollment domain
+overview](/reference/data-exchange/data-standard/model-reference/enrollment-domain/overview)
+and [How to Retrieve Student Enrollment Through the Ed-Fi
+API](../../retrieve-student-enrollment.md).
+
 ## Finance
 
 The Finance domain represents the financial information captured in accounts
