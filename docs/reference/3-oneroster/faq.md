@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 # Ed-Fi OneRoster® FAQ
@@ -172,6 +172,8 @@ standard endpoints (`/orgs`, `/users`, `/classes`, `/enrollments`,
 and the related filtered views for `/schools`, `/students`,
 `/teachers`, `/terms`, and `/gradingPeriods`). It identifies itself
 as OneRoster v1.2 and does not add an Ed-Fi-specific version label.
+For how the service applies the specification's paging, filtering,
+and record conventions, see [Using the API](./using-the-api/readme.mdx).
 
 ### Q: What about extensions and additional fields?
 
@@ -189,9 +191,10 @@ pre-built views or tables in the ODS (materialized views on
 PostgreSQL, tables populated by stored procedures on Microsoft SQL
 Server) that refresh on a schedule, independent of ODS / API
 traffic. It supports full-roster reads with pagination as described
-in [Query
-parameters](./data-model/endpoint-source-mapping.md#query-parameters).
-It is not designed for real-time updates or event streaming.
+in [Pagination](./using-the-api/pagination.md), and incremental reads
+as described in [Keeping data in
+sync](./using-the-api/common-tasks.md#keeping-data-in-sync). It is not
+designed for real-time updates or event streaming.
 
 ### Q: Does the service support multi-tenancy?
 
