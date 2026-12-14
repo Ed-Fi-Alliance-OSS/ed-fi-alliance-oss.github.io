@@ -52,18 +52,19 @@ Keep Ed-Fi's descriptors and your state's own data in separate folders under you
 
 ## Example: loading seed data
 
-Before, with the Bulk Load Client against the ODS/API, the token URL came from the base URL. Now set it explicitly to the Ed-Fi API's `/oauth/token`, which includes the API path base:
+Point the Bulk Load Client at the Ed-Fi API's base URL, which includes the API path base. The client gets the token URL from the API's discovery endpoint, so you do not need to set it:
 
 ```powershell
 EdFi.BulkLoadClient.Console `
   --baseurl http://localhost:8080/api `
-  --oauthurl http://localhost:8080/api/oauth/token `
   -k <key> -s <secret> `
   -d ./eng/<your-state>/seedData `
   -w ./working
 ```
 
 Use a client with a claimset that allows creating descriptors and education organizations, such as `BootstrapDescriptorsandEdOrgs`.
+
+The Bulk Load Client's defaults send enough requests at once to hit the Ed-Fi API v8.1 rate limit of 20,000 requests every 10 seconds. If the load fails with `429 Too Many Requests`, lower its concurrency and rerun, or raise the limit for the load. See [Rate Limiting](/reference/ed-fi-api/8/whats-new/release-notes#rate-limiting) and the [Bulk Load Client walkthrough](/reference/ed-fi-api/8/how-to-guides/how-to-load-the-ods-with-sample-xml-data-using-bulk-load-client-utility#429-too-many-requests).
 
 ## Annual rollover
 

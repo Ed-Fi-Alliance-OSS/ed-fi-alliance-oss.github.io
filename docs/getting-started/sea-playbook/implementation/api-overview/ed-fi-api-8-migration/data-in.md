@@ -48,6 +48,8 @@ Content-Type: application/json
 
 Property names are case-sensitive on Ed-Fi API v8. A wrongly cased optional property is dropped without an error. See [Case-Sensitive Property Names](/reference/ed-fi-api/8/whats-new/release-notes#case-sensitive-property-names).
 
+Ed-Fi API v8.1 limits requests by default to 20,000 every 10 seconds for each host name, shared by every client that uses it. Over the limit it returns `429 Too Many Requests` with a `Retry-After` header. Jobs that send many requests, such as file loads and identity syncs, should wait for the `Retry-After` time and retry. Platform operators can raise the limit. See [Rate Limiting](/reference/ed-fi-api/8/whats-new/release-notes#rate-limiting).
+
 :::info[Still being worked out]
 
 - **Rewriting identity and validation code as plugins.** ODS/API customizations for identity systems and validation have to be rewritten against the Ed-Fi API v8 plugin contracts. Tell us what your state's code does through the [Ed-Fi Community](/community), so we can check that the plugins cover it.

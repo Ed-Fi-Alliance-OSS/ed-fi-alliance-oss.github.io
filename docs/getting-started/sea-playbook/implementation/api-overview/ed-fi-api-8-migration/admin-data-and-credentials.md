@@ -16,7 +16,7 @@ sidebar_position: 3
 | Token endpoint for the Resources and Descriptors APIs | `https://{host}/oauth/token` on the ODS/API | `https://{api-host}/api/oauth/token` on the Ed-Fi API (still on the API host; `api` is the default path base) |
 | Token endpoint for managing vendors, applications and claimsets | `https://{admin-api-host}/connect/token` on the Admin API | `https://{config-service-host}/connect/token` on the Configuration Service |
 
-The Configuration Service implements the [Ed-Fi Management API specification V3](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Specifications/tree/main/api-specifications/management). See [Admin API Replaced by Configuration Service](/reference/ed-fi-api/8/whats-new/release-notes#admin-api-replaced-by-configuration-service).
+The Configuration Service implements the [Ed-Fi Management API specification V3](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-API-Specifications/tree/main/api-specifications/management). See [ODS Admin API Replaced by Configuration Service](/reference/ed-fi-api/8/whats-new/release-notes#ods-admin-api-replaced-by-configuration-service).
 
 The Configuration Service has its own path base, like the Ed-Fi API. It is `config` (`CONFIGURATION_SERVICE_PATH_BASE`) in the default Docker environment file and it is configurable. The Configuration Service URLs on this page leave it out, so check the exact URLs for your deployment.
 

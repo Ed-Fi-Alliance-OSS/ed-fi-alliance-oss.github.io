@@ -84,7 +84,7 @@ GET /api/data/ed-fi/studentSchoolAssociations?minChangeVersion=1001&maxChangeVer
 GET /api/data/ed-fi/studentSchoolAssociations/deletes?minChangeVersion=1001&maxChangeVersion=2000
 ```
 
-The parameters work the same way. See [Using the Changed Record Queries](/reference/ed-fi-api/8/client-developers-guide/using-the-changed-record-queries) and [Current Limitations](/reference/ed-fi-api/8/platform-dev-guide/features/changed-record-queries#current-limitations).
+The parameters work the same way. See [Using the Changed Record Queries](/reference/ed-fi-api/8/client-developers-guide/using-the-changed-record-queries) and [Changed Record Queries](/reference/ed-fi-api/8/platform-dev-guide/features/changed-record-queries).
 
 :::warning[Start your extracts again from scratch]
 
