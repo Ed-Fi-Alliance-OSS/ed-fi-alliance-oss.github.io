@@ -58,16 +58,18 @@ describe query parameters and paging.
 
 ### Current Enrollment
 
-The Data Standard defines an _active_ enrollment as a StudentSchoolAssociation
-with an `entryDate` and no `exitWithdrawDate`, meaning the student is still
-enrolled. When a student is enrolled in more than one school at the same time,
-`primarySchool` marks the primary enrollment. See the [Enrollment domain best
+An _active_ enrollment is a StudentSchoolAssociation whose `entryDate` is on or
+before today and whose `exitWithdrawDate` is either absent or on or after
+today. A record with a future `entryDate`, such as a pre-registered student, is
+not active yet. When a student is enrolled in more than one school at the same
+time, `primarySchool` marks the primary enrollment. See the [Enrollment domain
+best
 practices](/reference/data-exchange/data-standard/model-reference/enrollment-domain/best-practices).
 
 To find a school's current enrollments, read its StudentSchoolAssociation
-records and check each record's `exitWithdrawDate`: a record without one is an
-active enrollment. The `entryTypeDescriptor` and `exitWithdrawTypeDescriptor`
-say how the student entered and left the school.
+records and keep those that meet both date conditions. The
+`entryTypeDescriptor` and `exitWithdrawTypeDescriptor` say how the student
+entered and left the school.
 
 ## Class Enrollment: StudentSectionAssociation
 
@@ -97,10 +99,12 @@ FAQ](/reference/oneroster/faq#oneroster-vs-ed-fi-ods--api-when-to-use-which)
 compares the two.
 
 The OneRoster service requires Ed-Fi ODS/API 7.3.2 or later, on Data Standard
-4.0 or 5.0–5.2. It does not yet support Data Standard 6. On a deployment that
-runs Data Standard 6, read enrollment through the Ed-Fi API resources described
-above. See [supported Data Standard
-versions](/reference/oneroster#supported-data-standard-versions).
+4.0 or 5.0–5.2. Support for Data Standard 6 comes with OneRoster service 1.1.
+The service does not yet work with Ed-Fi API v8; support is planned for [Ed-Fi
+API v8.2](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Technology-Roadmap/issues/125).
+Until then, on a deployment that runs Data Standard 6 or Ed-Fi API v8, read
+enrollment through the Ed-Fi API resources described above. See [supported
+Data Standard versions](/reference/oneroster#supported-data-standard-versions).
 
 ## The Enrollment API Composite Is Deprecated
 
