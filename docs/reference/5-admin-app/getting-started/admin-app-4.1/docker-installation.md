@@ -20,7 +20,7 @@ environment variable configuration.
 ## Docker Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
-- [PowerShell](https://docs.microsoft.com/en-us/powershell/) (Windows)
+- [PowerShell](https://docs.microsoft.com/en-us/powershell/) 7+ (Windows)
 
 ## Database engine
 
