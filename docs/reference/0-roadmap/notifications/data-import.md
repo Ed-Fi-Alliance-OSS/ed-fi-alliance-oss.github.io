@@ -12,7 +12,7 @@ Updated: Dec 4, 2026 formal support ended June 30, 2026.
 Data Import was in [maintenance mode](./readme.mdx) from the version 2.3 release
 in 2024 until June 30, 2026, receiving releases for framework / dependency updates and critical
 bugs and security fixes. The last release was
-[v2.4.0](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-DataImport/releases/tag/v2.4.0),
+[v2.4.0](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-DataImport/releases/tag/v2.4.0),
 in April 2026. On June 30, 2026, formal support ended. Data Import has moved to
 [Ed-Fi Community
 Tools](/getting-started/community-tools/technology/data-import), and its source
@@ -37,4 +37,4 @@ that do not require support and maintenance from the Alliance.
 
 * Anyone wishing to continue using Data Import is welcome to create a fork of
   the archived [source code
-  repository](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-DataImport).
+  repository](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-DataImport).

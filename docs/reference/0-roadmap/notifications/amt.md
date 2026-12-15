@@ -33,4 +33,4 @@ pattern that the Ed-Fi Alliance no longer encourages, for several reasons:
 
 * Anyone wishing to continue using Analytics Middle Tier is welcome to create a
   fork of the [source code
-  repository](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Analytics-Middle-Tier).
+  repository](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-Analytics-Middle-Tier).

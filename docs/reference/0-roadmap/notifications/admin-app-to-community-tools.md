@@ -13,7 +13,7 @@ repository has been archived.
 
 Because no replacement was ready yet, the Alliance decided in June 2025 to
 extend the support date by one year, from June 2025 to June 2026. The
-[v3.3.4](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS-AdminApp-Legacy/releases/tag/v3.3.4)
+[v3.3.4](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-ODS-AdminApp-Legacy/releases/tag/v3.3.4)
 release was the last release.
 
 :::note
@@ -44,4 +44,4 @@ self-sufficient.
   supported Admin App versions and the ODS/API versions they support.
 * Anyone wishing to continue using Admin App 3.x is welcome to create a fork of
   the archived [source code
-  repository](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS-AdminApp-Legacy).
+  repository](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-ODS-AdminApp-Legacy).
