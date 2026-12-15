@@ -52,7 +52,8 @@ and combine the results.
 ### Limits
 
 - Send `filter` once per request. To apply several conditions, combine
-  them in one filter with `AND` or `OR`.
+  them in one filter with `AND` or `OR`. A repeated `filter`, `sort`,
+  `orderBy`, or `fields` parameter returns HTTP 500, not 400.
 - A filter can contain up to 20 conditions. The specification recommends
   no more than one `AND` or `OR`, so other OneRoster providers may accept
   fewer.
@@ -73,8 +74,13 @@ matches any single character, so `title~'50%'` also matches "500
 Level". On hosts using SQL Server, `[` also has a special meaning:
 `[a-c]` matches any one character in that range.
 
-Use `~` when you need a match that ignores case. Whether `=` ignores
-case depends on the host's database, so don't rely on it either way.
+The specification says filter values are handled without regard to
+case. The service follows that for `~`. For `=`, `!=`, `<`, `<=`, `>`,
+and `>=`, whether case matters depends on the host's database: on
+hosts using PostgreSQL, comparisons are case-sensitive, so
+`familyName='smith'` doesn't match "Smith". This differs from the
+specification. On hosts using SQL Server, they usually ignore case. Use
+`~` when you need a match that ignores case on every host.
 
 A missing value never matches a condition. For example,
 `endDate>='2026-12-08'` excludes enrollments that have no `endDate`.
@@ -97,11 +103,11 @@ that are allowed.
 | `/demographics` | `sourcedId`, `status`, `dateLastModified`, `birthDate`, `sex`, `americanIndianOrAlaskaNative`, `asian`, `blackOrAfricanAmerican`, `nativeHawaiianOrOtherPacificIslander`, `white`, `demographicRaceTwoOrMoreRaces`, `hispanicOrLatinoEthnicity`, `countryOfBirthCode`, `stateOfBirthAbbreviation`, `cityOfBirth` |
 
 Fields that hold a list or a reference to another record, such as
-`roles` on users or `terms` and `school` on classes, aren't supported
-for filtering. `roles` on users and `periods` on classes are not
-rejected with HTTP 400, but depending on the host's database a filter
-on them either fails or matches against the field's raw text. Don't
-filter on them.
+`terms` and `school` on classes, can't be filtered on. Two such fields,
+`roles` on users and `periods` on classes, are accepted rather than
+rejected, but depending on the host's database a filter on them either
+fails or matches against the field's raw text. Don't filter on them.
+
 To list users by role, use `/students` and `/teachers`. To find the
 classes for a term, see [Current classes](./common-tasks.md#current-classes).
 
@@ -119,9 +125,11 @@ the direction (`asc`, the default, or `desc`):
   a different order on different requests. When paging through a whole
   collection, leave `sort` out so that no record is skipped or repeated.
   See [Ordering](./pagination.md#ordering).
-- A `sort` field that the endpoint doesn't return is ignored rather than
-  rejected. Check the spelling of field names if the order is not what
-  you expect.
+- A `sort` field that the endpoint doesn't return, such as a misspelled
+  one, is ignored rather than rejected. If none of the `sort` fields is
+  valid, the records have no defined order, and on hosts using SQL
+  Server a request with an `offset` greater than 0 fails with HTTP 500.
+  Check field names carefully.
 
 ## Selecting fields
 

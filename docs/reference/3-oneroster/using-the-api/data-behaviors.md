@@ -14,10 +14,10 @@ Ed-Fi data, see [Data model](../data-model/readme.mdx).
 ## Freshness
 
 The service reads from a copy of the rostering data that is refreshed
-from the Ed-Fi ODS on a schedule set by the host. As shipped, hosts on
-PostgreSQL refresh every 15 minutes and hosts on SQL Server once a day.
-A change made in the ODS appears in the API after the next refresh. Your
-host can tell you the schedule it uses.
+from the Ed-Fi ODS on a schedule set by the host. With the shipped
+default schedules, hosts on PostgreSQL refresh every 15 minutes and
+hosts on SQL Server once a day. A change made in the ODS appears in the
+API after the next refresh. Your host can tell you the schedule it uses.
 
 ## Identifiers
 
@@ -25,7 +25,7 @@ Each record carries several identifiers. They serve different purposes:
 
 | Field | What it holds | Use it to |
 | --- | --- | --- |
-| `sourcedId` | A value derived from the record's Ed-Fi identifiers. Treat it as opaque: don't parse it or build it yourself. It stays the same between refreshes as long as those identifiers don't change. A parent or guardian's `sourcedId` also depends on the school of their most recently enrolled linked student, so it can change when that student enrolls at another school. | Refer to the record in OneRoster requests and references |
+| `sourcedId` | A value derived from the record's Ed-Fi identifiers. Treat it as opaque: don't parse it or build it yourself. It stays the same between refreshes as long as those identifiers don't change. A parent or guardian's `sourcedId` also depends on the school where one of their linked students most recently enrolled, so it can change when a linked student enrolls at another school. | Refer to the record in OneRoster requests and references |
 | `identifier` (users, orgs) | The person's Ed-Fi unique ID (for example, the student unique ID), or the organization's Ed-Fi ID | Display or match on the Ed-Fi ID |
 | `userIds` (users) | A list of typed IDs. The first entry is the person's Ed-Fi unique ID, labeled `studentUniqueId`, `staffUniqueId`, or `contactUniqueId` (`parentUniqueId` on Ed-Fi Data Standard 4.0). Further entries are other identification codes, labeled with the district's identification system names. For students, they are the codes recorded at that record's school. For staff, they are all of the person's codes, the same on every record. On hosts using PostgreSQL, `userIds` is absent for staff with no other identification codes recorded. | Match people across systems |
 | `metadata.edfi` | The Ed-Fi resource name and its natural key values | Trace a record back to the Ed-Fi ODS |
@@ -63,9 +63,10 @@ school, not their primary role:
   as primary and the school with the most recent entry date are all
   marked `primary`, so a student can have more than one `primary` entry.
 - For staff, exactly one school is `primary`: the school assignment
-  added most recently. The array can have an entry for each of the
-  person's classifications at a school, so that school can appear in more
-  than one `primary` entry.
+  added most recently. On hosts using PostgreSQL, the array has an entry
+  for each of the person's classifications at a school, so that school
+  can appear in more than one `primary` entry. On hosts using SQL Server,
+  each school appears once, and every entry has the same `role`.
 - For parents and guardians, every entry is `primary`.
 
 The array can include schools the person no longer attends or works at.
@@ -78,6 +79,13 @@ A staff member's `role` comes from their Ed-Fi staff classification. See
 [Descriptor mappings](../data-model/descriptor-mappings.md#staffclassificationdescriptor-25-shipped-entries).
 `/teachers` returns only staff whose role is `teacher`. Other staff, such
 as aides, counselors, and administrators, appear in `/users`.
+
+A staff member who teaches a section but has no classification that
+maps to a OneRoster role is handled differently depending on the host's
+database. On hosts using PostgreSQL, their `role` is `teacher`. On hosts
+using SQL Server, they have no `role` and don't appear in `/teachers`,
+while their enrollments still have `role` set to `teacher`. To look them
+up from an enrollment, use `/users/{sourcedId}`.
 
 ### `enabledUser`
 

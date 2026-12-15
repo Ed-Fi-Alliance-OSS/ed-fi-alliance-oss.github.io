@@ -28,14 +28,15 @@ secret. Request a token with the scope you need and call the API. See
 
 ### Q: Why do pages come back smaller than the `limit` I asked for?
 
-The host's maximum page size is lower than your `limit`. The service
-returns at most the maximum rather than rejecting the request. See
-[Maximum page size](./pagination.md#maximum-page-size).
+If more pages follow, the host's maximum page size is lower than your
+`limit`. The service returns at most the maximum rather than rejecting
+the request. See [Maximum page size](./pagination.md#maximum-page-size).
 
 ### Q: How do I know how many records there are, or when I've reached the last page?
 
 The service doesn't return a total count. Keep requesting pages until a
-page returns fewer records than the page size in effect. See
+page returns no records. A short page isn't a reliable end signal,
+because the host may have reduced your `limit` to its maximum. See
 [Pagination](./pagination.md#knowing-when-you-have-reached-the-end).
 
 ### Q: Paging gets slower the further I go. What can I do?
@@ -52,7 +53,9 @@ values can move between pages. See [Ordering](./pagination.md#ordering).
 ### Q: Can I pass more than one `filter` parameter, or group conditions with parentheses?
 
 No. Send a single `filter` and join conditions with `AND` or `OR`.
-`AND` is evaluated before `OR`. See [Combining
+`AND` is evaluated before `OR`. A repeated `filter` parameter returns
+HTTP 500, so check for one before treating the error as an outage. See
+[Combining
 conditions](./filtering-and-sorting.md#combining-conditions).
 
 ### Q: Why doesn't `endDate>='<today>'` return enrollments that are still in progress?
@@ -133,6 +136,6 @@ to `active`.
 
 ### Q: How soon do changes in the Ed-Fi ODS appear in the API?
 
-After the next scheduled refresh. As shipped, that is every 15 minutes
-on PostgreSQL and once a day on SQL Server. Your host can tell you the
+After the next scheduled refresh. With the shipped default schedules,
+that is every 15 minutes on PostgreSQL and once a day on SQL Server. Your host can tell you the
 schedule it uses. See [Freshness](./data-behaviors.md#freshness).

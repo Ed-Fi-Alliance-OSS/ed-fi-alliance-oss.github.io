@@ -88,7 +88,9 @@ catches a teacher whose assignment ended before the session did.
 Use `/students` for students and `/teachers` for teachers. Other staff,
 such as aides, counselors, and administrators, and parents and
 guardians are returned by `/users`. Filtering on `roles` isn't supported,
-so read `/users` and check `roles[].role` in your application.
+so read `/users` and check `roles[].role` in your application. See
+[Staff roles and `/teachers`](./data-behaviors.md#staff-roles-and-teachers)
+for how a staff member's role is set.
 
 ## Matching students to an Ed-Fi ODS
 
@@ -130,11 +132,12 @@ Between full syncs, read only records changed since the last sync:
 /enrollments?filter=dateLastModified>'2026-12-08T13:45:00'
 ```
 
-- Use the time your previous sync **started**, in UTC, minus the host's
-  refresh interval (see [Freshness](./data-behaviors.md#freshness)).
+- Use the time your previous sync **started**, in UTC, minus twice the
+  host's refresh interval (see [Freshness](./data-behaviors.md#freshness)).
   Changes reach the API only after a refresh but keep their original
-  `dateLastModified`, so without the overlap a change made just before
-  your previous sync could be missed.
+  `dateLastModified`. A change made while a refresh is running appears
+  only after the following refresh, so without this overlap a change
+  made shortly before your previous sync could be missed.
 - The overlap returns some records you already have. Update them by
   `sourcedId`.
 - An incremental sync doesn't report deletions or changes to related

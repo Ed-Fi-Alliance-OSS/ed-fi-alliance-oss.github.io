@@ -23,19 +23,26 @@ numbers, such as `1.5`, `-1`, or `1e3`, return HTTP 400.
 ### Maximum page size
 
 Each host sets a maximum page size. It is 500 unless the host has
-raised it with
-[`MAX_PAGE_SIZE`](../configuration/environment-variables.md#application).
-A request with a larger `limit` is not rejected: the service returns at
-most the maximum number of records. If pages come back smaller than the
-`limit` you asked for, the host's maximum is lower than your request.
-Ask the host to raise it if your application reads large collections.
+changed it with
+[`MAX_PAGE_SIZE`](../configuration/environment-variables.md#application),
+which can be set anywhere from 1 to 10,000. A request with a larger
+`limit` is not rejected: the service returns at most the maximum number
+of records, and nothing in the response says the limit was reduced. If
+pages that aren't the last one come back smaller than your `limit`, the
+host's maximum is lower than your request. Ask the host for its
+maximum, or to raise it if your application reads large collections.
 
 ### Knowing when you have reached the end
 
 The service does not currently return the optional `X-Total-Count` or
 `Link` headers described in the specification. Keep requesting pages
-until a page returns fewer records than the page size in effect. That
-page is the last one.
+until a page returns no records.
+
+A page with fewer records than your `limit` is not a reliable end
+signal, because the host may have reduced the `limit` to its maximum
+page size. If you know the host's maximum, you can stop as soon as a
+page returns fewer records than the smaller of your `limit` and that
+maximum.
 
 ## Ordering
 
@@ -58,19 +65,20 @@ because the database steps through every skipped record. Paging by
 `sourcedId` instead of by `offset` keeps every page fast:
 
 1. Request the first page without a filter on `sourcedId`, for example
-   `/enrollments?limit=1000`.
+   `/enrollments?limit=500`.
 2. Note the `sourcedId` of the last record on the page.
 3. Request the next page with a filter on that value and `offset` left
-   at 0, for example `/enrollments?limit=1000&filter=sourcedId>'<last sourcedId>'`.
-4. Repeat until a page returns fewer records than the page size in
-   effect.
+   at 0, for example
+   `/enrollments?limit=500&filter=sourcedId>'<last sourcedId>'`.
+4. Repeat until a page returns no records. See [Knowing when you have
+   reached the end](#knowing-when-you-have-reached-the-end).
 
 This works because records are ordered by `sourcedId`. Do not combine
 it with a `sort` parameter. It can be combined with other filters using
 `AND`, for example:
 
 ```text
-/enrollments?limit=1000&filter=role='student' AND sourcedId>'<last sourcedId>'
+/enrollments?limit=500&filter=role='student' AND sourcedId>'<last sourcedId>'
 ```
 
 :::tip
@@ -93,7 +101,14 @@ sync](./common-tasks.md#keeping-data-in-sync).
 
 Hosts limit the number of requests a client can make in a time window,
 100 requests per minute per client IP address unless the host has
-changed it. Each response carries `RateLimit-Limit`,
-`RateLimit-Remaining`, and `RateLimit-Reset` headers. When the limit is
-exceeded, the service returns HTTP 429. Wait until the reset time before
-retrying.
+changed it. Each response carries these headers:
+
+| Header | Value |
+| --- | --- |
+| `RateLimit-Limit` | Requests allowed in the window |
+| `RateLimit-Remaining` | Requests left in the current window |
+| `RateLimit-Reset` | Seconds until the window resets |
+
+When the limit is exceeded, the service returns HTTP 429 with a
+`Retry-After` header. Wait the number of seconds in `Retry-After` (or
+`RateLimit-Reset`) before retrying.
