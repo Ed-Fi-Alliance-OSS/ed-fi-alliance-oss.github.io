@@ -1,4 +1,4 @@
-# Analytics Middle Tier Transitioning to Ed-Fi Community Tools in 2025
+# Analytics Middle Tier Transitioned to Ed-Fi Community Tools in 2025
 
 Oct 11, 2023
 

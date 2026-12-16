@@ -1,4 +1,4 @@
-# Admin App Transitioning to Ed-Fi Community Tools in 2026
+# Admin App Transitioned to Ed-Fi Community Tools in 2026
 
 First published: 12 Dec 2023 \
 Updated: 4 December 2026

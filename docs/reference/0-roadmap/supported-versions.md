@@ -137,7 +137,7 @@ latest minor release is supported.
 The legacy ODS Admin App user interface (version 3.3) supports ODS/API 5.x and
 6.x. It was in maintenance mode until June 30, 2026, when formal support ended,
 and it has moved to Ed-Fi Community Tools.
-See [Admin App Transitioning to Ed-Fi Community
+See [Admin App Transitioned to Ed-Fi Community
 Tools](./notifications/admin-app-to-community-tools.md).
 
 The new Ed-Fi Admin App user interface (version 4.0) was released in December
@@ -209,9 +209,9 @@ All versions of these applications are no longer supported.
 
 | Product                  | Notice                                                                            | Ed-Fi Community Tools                                                                                                     |
 | ------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Data Import              | [Transitioning to Ed-Fi Community Tools](./notifications/data-import.md)          | [Data Import](/getting-started/community-tools/technology/data-import)                                                    |
+| Data Import              | [Transitioned to Ed-Fi Community Tools](./notifications/data-import.md)           | [Data Import](/getting-started/community-tools/technology/data-import)                                                    |
 | Docker Deployments       | [Transitioning to Ed-Fi Community Tools](./notifications/docker.md)               | (coming soon)                                                                                                             |
-| Analytics Middle Tier    | [Transitioning to Ed-Fi Community Tools](./notifications/amt.md)                  | [Analytics Middle Tier](/getting-started/community-tools/technology/analytics-middle-tier)                                |
+| Analytics Middle Tier    | [Transitioned to Ed-Fi Community Tools](./notifications/amt.md)                   | [Analytics Middle Tier](/getting-started/community-tools/technology/analytics-middle-tier)                                |
 | Migration Utility        | [End of Support Notice and Product Discontinuation](./notifications/migration.md) | [ODS Migration Utility](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22492292/Migration+Utility)                 |
 | MappingEDU               | [MappingEDU - Service EOL and Open Source Notice](./notifications/mappingedu.md)  | [MappingEDU](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22496563/MappingEDU)                                   |
 | LMS Toolkit              | not available                                                                     | [Ed-Fi LMS Toolkit](https://edfi.atlassian.net/wiki/spaces/EXCHANGE/pages/22498933/Ed-Fi+LMS+Toolkit)                     |

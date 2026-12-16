@@ -1,4 +1,4 @@
-# Data Import Transitioning to Ed-Fi Community Tools in 2026
+# Data Import Transitioned to Ed-Fi Community Tools in 2026
 
 Originally published: Dec 12, 2023
 
