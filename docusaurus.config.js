@@ -782,11 +782,6 @@ const config = {
           { to: '/reference', label: 'Reference', position: 'left' },
           { to: '/blog', label: 'Dev Blog', position: 'left' },
           {
-            href: 'https://academy.ed-fi.org/',
-            label: 'Academy',
-            position: 'right',
-          },
-          {
             href: 'https://www.ed-fi.org/',
             label: 'ed-fi.org',
             position: 'right',
@@ -853,11 +848,6 @@ const config = {
               {
                 href: 'https://community.ed-fi.org/',
                 label: 'Community Hub',
-                position: 'right',
-              },
-              {
-                href: 'https://academy.ed-fi.org/',
-                label: 'Academy',
                 position: 'right',
               },
               {
