@@ -4,19 +4,17 @@
 
 This knowledge base article attempts to provide an overview of the architecting an Ed-Fi API integration.  
 
-If you haven’t already completed:
-
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-* [Ed-Fi 251 – Technology Providers Playbook](https://academy.ed-fi.org/courses/ed-fi-251/) - Particularly the _**Mapping to the Data Standard**_ section  
-
-We recommend doing so before attempting to digest all the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite),
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
+and [Tutorial: Interacting with an Ed-Fi API](/reference/data-exchange/tutorial).
 
 ## Background
 
 Architecting an Ed-Fi API integration can be complex. This document seeks to surface things one should consider when implementing an integration for their application. In this document, we try to not be overly prescriptive when it comes to programming language or software. We acknowledge that programming languages and tools can look very different from vendor to vendor and by staying tool agnostic, we hope to provide guidance that is usable by all.
 
-While this knowledgebase article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in [Resource Dependency Order](/reference/ed-fi-api/client-developers-guide/resource-dependency-order) as well as the Ed-Fi API Resource Dependency page in the Ed-Fi Academy course [Publishing Your First Set of Data](https://academy.ed-fi.org/courses/ed-fi-142-publishing-your-first-set-of-data/lessons/ed-fi-api/topic/ed-fi-api-resource-dependency-2/).
+While this knowledgebase article does not go deep into the dependency order built into the Ed-Fi API, you can find more information in [Resource Dependency Order](/reference/ed-fi-api/client-developers-guide/resource-dependency-order).
 
 Throughout this document, we will be using a fictional student information system, Limitless SIS, to better explain various aspects of architecting an Ed-Fi API integration. For the sake of brevity, let’s imagine that Limitless has decided they will sync information from their SIS to the Ed-Fi API resources below.
 

@@ -61,15 +61,17 @@ The full playbook content is available as an online, readable page with diagrams
 
 * [Ed-Fi Overview and Implementation Playbook](./ed-fi-overview-and-implementation-playbook.md)
 
-## Ed-Fi Academy Content
+## Getting Started and Getting Help
 
-If you haven’t already completed:
+If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
+before reading this playbook.
 
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-* [Ed-Fi 1021 - Implementation Patterns](https://academy.ed-fi.org/courses/ed-fi-1021-implementation-patterns/)
-
-We recommend these resources for those very new to Ed-Fi - they will assist in digesting the information presented in the playbook.
+For questions, join the [Ed-Fi Community Slack](https://ed-fi-alliance.slack.com/),
+where you can ask other members of the Ed-Fi Community or ask Fiona, an AI
+assistant built on the Ed-Fi documentation. You can also visit the
+[Ed-Fi Community Hub](https://community.ed-fi.org/).
 
 ## SEA Knowledge Base
 
