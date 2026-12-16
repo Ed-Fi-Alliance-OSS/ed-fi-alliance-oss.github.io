@@ -15,7 +15,7 @@ There are two intended audiences for the this playbook:
 * The first three sections are for anyone who works at a K–12 technology company interested in Ed-Fi.
 * The remaining sections are for software developers (though business analysts may find them helpful too).
 
-## Background Reading
+## Getting Started and Getting Help
 
 If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
 [Ed-Fi Technology Suite Overview](/reference/technology-suite) and

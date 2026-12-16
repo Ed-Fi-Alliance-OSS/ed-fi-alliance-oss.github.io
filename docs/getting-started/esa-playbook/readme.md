@@ -71,7 +71,7 @@ information that goes deeper into the topics in the playbook.
 
 * [Ed-Fi Overview and ESA Implementation Playbook](./ed-fi-overview-and-esa-implementation-playbook.md)
 
-## Background Reading
+## Getting Started and Getting Help
 
 If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
 [Ed-Fi Technology Suite Overview](/reference/technology-suite) and

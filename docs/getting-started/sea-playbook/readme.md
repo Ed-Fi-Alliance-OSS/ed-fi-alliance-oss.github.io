@@ -61,7 +61,7 @@ The full playbook content is available as an online, readable page with diagrams
 
 * [Ed-Fi Overview and Implementation Playbook](./ed-fi-overview-and-implementation-playbook.md)
 
-## Background Reading
+## Getting Started and Getting Help
 
 If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
 [Ed-Fi Technology Suite Overview](/reference/technology-suite) and

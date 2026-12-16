@@ -6,8 +6,9 @@ This knowledge base article attempts to provide an overview of the architecting 
 
 This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
 technology. If you're new to them, start with the
-[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
-[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
+[Ed-Fi Technology Suite Overview](/reference/technology-suite),
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
+and [Tutorial: Interacting with an Ed-Fi API](/reference/data-exchange/tutorial).
 
 ## Background
 
