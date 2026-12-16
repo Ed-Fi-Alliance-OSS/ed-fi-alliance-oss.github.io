@@ -36,9 +36,3 @@ Webinar Link: [Advancing Educator Preparation Through State-Level Data Innovatio
 * [Performance Diversity and Persistence Use Case/Dashboard](/getting-started/educator-pipeline/use-cases/program-diversity)
 
 * [Educator Preparation Data Model (EPDM) Technical Resources](/reference/educator-pipeline/)
-
-## Ed-Fi Academy Content
-
-* [Ed-Fi 240: Introduction to the Educator Preparation Data model](https://academy.ed-fi.org/learn/learning-plans/6/educator-preparation-programs-pathway)
-
-* [Ed-Fi 230: From Essential Question to Visual Design](https://academy.ed-fi.org/learn/learning-plans/6/educator-preparation-programs-pathway)

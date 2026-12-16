@@ -8,12 +8,10 @@ Data validation stands as a critical and necessary element in successful Ed-Fi O
 
 In the context of the Ed-Fi ODS/API, where standardization and interoperability of data are key, robust data validation processes are indispensable. They ensure that the data driving educational decisions and policies is reliable and aligns with the structured data models of the Ed-Fi Data Standard.
 
-This article assumes prerequisite knowledge from:
-
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-
- If you have not already completed these courses, we recommend doing so before attempting to digest the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
 
 ## Understanding Levels of Data Validation
 

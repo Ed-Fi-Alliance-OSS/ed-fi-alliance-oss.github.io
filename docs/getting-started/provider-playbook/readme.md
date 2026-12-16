@@ -15,14 +15,17 @@ There are two intended audiences for the this playbook:
 * The first three sections are for anyone who works at a K–12 technology company interested in Ed-Fi.
 * The remaining sections are for software developers (though business analysts may find them helpful too).
 
-## Ed-Fi Academy Content
+## Background Reading
 
-If you haven’t already completed:
+If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
+before reading this playbook.
 
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-
-We recommend these resources for those very new to Ed-Fi - they will assist in digesting the information presented in the playbook.
+For questions, join the [Ed-Fi Community Slack](https://ed-fi-alliance.slack.com/),
+where you can ask other members of the Ed-Fi Community or ask Fiona, an AI
+assistant built on the Ed-Fi documentation. You can also visit the
+[Ed-Fi Community Hub](https://community.ed-fi.org/).
 
 ## Playbook Content
 
