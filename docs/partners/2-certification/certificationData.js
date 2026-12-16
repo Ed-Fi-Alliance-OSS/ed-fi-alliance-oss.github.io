@@ -109,7 +109,7 @@ export default {
       ],
     },
     {
-      productName: 'Ascender SIS',
+      productName: 'ASCENDER SIS',
       logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/certification/ascender_logo.png',
       website: 'https://ascendertx.com/',
       validThrough: 'December 16, 2027',
@@ -300,7 +300,7 @@ export default {
       ],
     },
     {
-      productName: 'Ascender SIS',
+      productName: 'ASCENDER SIS',
       logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/certification/ascender_logo.png',
       website: 'https://ascendertx.com/',
       validThrough: 'December 14, 2024',
