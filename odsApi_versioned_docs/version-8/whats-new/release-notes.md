@@ -43,22 +43,15 @@ describes each change below in full.
 ### Upgrading from v8.1.0
 
 Ed-Fi API v8.1.1 is upgraded from v8.1.0 offline and in place, for existing
-v8.1.0 databases of the supported schema sets. Follow the [upgrade
-procedure](https://github.com/Ed-Fi-Alliance-OSS/Data-Management-Service/blob/v8.1.1/docs/UPGRADE-8.1.1.md),
-with the upgrade package named in the GitHub Release:
+v8.1.0 databases of the supported schema sets. The [upgrade
+procedure](https://github.com/Ed-Fi-Alliance-OSS/Data-Management-Service/blob/v8.1.1/docs/UPGRADE-8.1.1.md)
+is the authoritative set of steps. Follow it with the upgrade package named in
+the GitHub Release, and rehearse it on test copies first, including a restore.
 
-1. Rehearse the whole procedure on test copies, including a restore.
-2. Stop every writer.
-3. Back up the Configuration Service database and every Ed-Fi API primary
-   database as one consistent set, and check that it restores.
-4. Run the preflight `dry-run`, and the extension-table check on every selected
-   primary database.
-5. Run `apply`.
-6. Run a final `dry-run`, and require `[Target]` for every database.
-7. With everything still stopped, run the offline catalog checks on every
-   selected primary database, and require no difference.
-8. Before restarting any service, decide whether to continue or to restore. To
-   roll back, restore the whole backup set.
+The upgrade runs with every writer stopped, after a backup of the Configuration
+Service database and every Ed-Fi API primary database as one consistent set.
+Verify the result while writers are still stopped. Then, before restarting any
+service, decide whether to continue or to restore the whole backup set.
 
 For deployments the package does not cover, see [Deployments this package does
 not
@@ -91,7 +84,7 @@ in the changelog before upgrading. In summary:
 * **Pending (DMS-1774):** effective schema hash changes for extensions
   regenerated with MetaEd 4.10, and the upgrade options.
 
-### General Improvements & Enhancements
+### General Improvements & Enhancements {#v811-general-improvements--enhancements}
 
 * DMS-1729 - Offline, in-place upgrade from v8.1.0, with rehearsal, backup,
   verification and rollback steps
@@ -116,7 +109,7 @@ in the changelog before upgrading. In summary:
   and ignores other names
 * DMS-1633 - School year seed data covers 1991–2050
 
-### Bug Fixes
+### Bug Fixes {#v811-bug-fixes}
 
 * DMS-1721 - On SQL Server, `POST` and `PUT` failed with `500` for date-time
   values before 1753
