@@ -12,7 +12,6 @@ export default function Navbar(props) {
             <a href="https://www.ed-fi.org/" className={styles.topLink} target="_blank" rel="noopener noreferrer">Ed-Fi.org</a>
             <a href="/" className={`${styles.topLink} ${styles.active}`} aria-current="page">Docs</a>
             <a href="/community" className={styles.topLink}>Community</a>
-            <a href="https://academy.ed-fi.org/" className={styles.topLink} target="_blank" rel="noopener noreferrer">Academy</a>
           </div>
           <div className={styles.topRight}>
             <a href="https://github.com/Ed-Fi-Alliance-OSS" className={styles.iconLink} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
