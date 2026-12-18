@@ -252,6 +252,11 @@ next section.
 
 ### Creating a Student School Association
 
+A `studentSchoolAssociation` is the student's enrollment record at the school:
+besides granting access here, it is the resource a client reads to retrieve
+enrollment. See [How to Retrieve Student Enrollment Through the Ed-Fi
+API](./retrieve-student-enrollment.md).
+
 The data model for `studentSchoolAssociation` has only four required properties:
 
 * `schoolReference`
