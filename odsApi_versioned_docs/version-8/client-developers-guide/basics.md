@@ -159,11 +159,20 @@ resources.
 
 ### JSON Property Names
 
-Property names are case-sensitive and must match the names in the API
-definition exactly. If a property name isn't recognized, including one with the
-wrong capitalization, the API doesn't reject the request. It drops the property
-and ignores its value. If that property was required, the request then fails
-with `400 Bad Request` because the required property is missing.
+In Ed-Fi API v8.0 and v8.1.0, property names are case-sensitive and must match
+the names in the API definition exactly. If a property name isn't recognized,
+including one with the wrong capitalization, the API doesn't reject the
+request. It drops the property and ignores its value. If that property was
+required, the request then fails with `400 Bad Request` because the required
+property is missing.
+
+Starting in Ed-Fi API v8.1.1, resource and descriptor `POST` and `PUT` requests
+accept property names in any letter case, and a `GET` returns each property
+under its schema spelling. Some writes that v8.1.0 accepted are now refused,
+such as one name sent twice in different cases. See [Case-Sensitive Property
+Names](../whats-new/release-notes.md#case-sensitive-property-names). To work
+with every version, send property names exactly as spelled in the API
+definition.
 
 ## Security
 
