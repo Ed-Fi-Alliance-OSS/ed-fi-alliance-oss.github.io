@@ -918,6 +918,7 @@ const config = {
       defer: true,
     },
   ],
+  clientModules: ['./src/clientModules/intercom.js'],
   markdown: {
     mermaid: true,
     hooks: {
