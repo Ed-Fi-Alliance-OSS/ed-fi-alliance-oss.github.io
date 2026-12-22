@@ -98,9 +98,15 @@ A student associated with two or more _mapped_ race values gets
 
 ### `StaffClassificationDescriptor` (25 shipped entries)
 
-Populates the `role` field on staff `/users` records. The most commonly
-used entries are grouped below. The full list is in
-`02_descriptorMappings.sql`.
+Populates the `role` field on staff `/users` records. The role is set
+separately for each school, so a staff member can be a `teacher` at one
+school and a `principal` at another. For each school, a mapped
+classification recorded at that school comes first, then a mapped one
+recorded at the district. When several mapped classifications apply at
+the same level, the one whose OneRoster value sorts first
+alphabetically wins (for example, `districtAdministrator` before
+`teacher`). The most commonly used entries are grouped below. The full
+list is in `02_descriptorMappings.sql`.
 
 | Ed-Fi value | OneRoster `role` |
 | --- | --- |
@@ -116,21 +122,15 @@ See _Known unmapped Ed-Fi StaffClassificationDescriptor values_ below.
 
 ### `ClassroomPositionDescriptor` (4 shipped entries)
 
-:::warning
+Populates the `primary` field on staff `/enrollments` records, from the
+classroom position on the Ed-Fi staff section association.
 
-**Shipped but not consumed in the current release.** `01_descriptors.sql`
-and `02_descriptorMappings.sql` seed a `ClassroomPositionDescriptor`
-mapping (`Teacher of Record` maps to `TRUE`, the three other shipped
-values map to `FALSE`) so that the service can later flag a primary
-teacher on each staff enrollment. The current `enrollments.sql` view
-hardcodes `role = 'teacher'` and `primary = 'false'` for all
-staff-section associations and does not read this mapping.
+| Ed-Fi value | OneRoster `primary` |
+| --- | --- |
+| `Teacher of Record` | `true` |
+| `Assistant Teacher`, `Substitute Teacher`, `Support Teacher` | `false` |
 
-Until the enrollments view is updated to consume the mapping, extending
-or customizing `ClassroomPositionDescriptor` entries has no effect on
-OneRoster output.
-
-:::
+Student enrollments always have `primary` set to `false`.
 
 ## Behavior for unmapped values
 
@@ -149,8 +149,8 @@ unmapped values differently:
 | `TermDescriptor` | Inner join | **The entire session is dropped from `/academicSessions`.** Any `edfi.session` whose `TermDescriptor` is unmapped will not appear in OneRoster output. |
 | `SexDescriptor` | Left join | `sex` is emitted as `null` on `/demographics`. The student is still returned. |
 | `RaceDescriptor` | Left join plus `array_remove(..., null)` | Unmapped race values are dropped from the student's race array. If all of a student's race values are unmapped, every race boolean is `'false'` and `demographicRaceTwoOrMoreRaces = 'false'`. The student is still returned. |
-| `StaffClassificationDescriptor` | Left join plus `coalesce(..., 'teacher')` when the staff member has any `staffSectionAssociation` | If the staff member has any section assignment, their role defaults to `'teacher'` when unmapped. If they have no section assignment and no mapped classification, **they are filtered out of `/users`**. |
-| `ClassroomPositionDescriptor` | Not consumed | No effect. See the warning above. |
+| `StaffClassificationDescriptor` | Left join, resolved per school | At a school where the staff member has no mapped classification, their role is `'teacher'` if they have a section assignment at that school; otherwise it is their role from their other schools. If they have no role at any school, **they are filtered out of `/users`**. |
+| `ClassroomPositionDescriptor` | Left join plus default | `primary` is `'false'` on the staff enrollment. |
 
 :::warning
 
@@ -162,7 +162,8 @@ The two high-impact cases are `TermDescriptor` and
   not appear in OneRoster output.
 - A principal or counselor with a non-shipped local classification and no
   section assignments will not appear in `/users` until the descriptor is
-  mapped.
+  mapped, unless a mapped classification gives them a role at another
+  school.
 
 :::
 

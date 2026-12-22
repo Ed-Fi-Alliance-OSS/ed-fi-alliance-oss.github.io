@@ -31,9 +31,9 @@ see [Descriptor mappings](./descriptor-mappings.md).
 | OneRoster endpoint | `oneroster12` object | Primary Ed-Fi sources | Defined in |
 | --- | --- | --- | --- |
 | `/academicSessions`, `/academicSessions/{id}` | `academicsessions` | `edfi.session`, `edfi.school`, `edfi.calendardate`, `edfi.calendardatecalendarevent` | `academic_sessions.sql` |
-| `/classes`, `/classes/{id}` | `classes` | `edfi.section`, `edfi.courseoffering`, `edfi.school`, `edfi.sectionclassperiod` | `classes.sql` |
+| `/classes`, `/classes/{id}` | `classes` | `edfi.section`, `edfi.courseoffering`, `edfi.course` (title fallback), `edfi.school`, `edfi.sectionclassperiod` | `classes.sql` |
 | `/courses`, `/courses/{id}` | `courses` | `edfi.course`, `edfi.courseoffering` | `courses.sql` |
-| `/demographics`, `/demographics/{id}` | `demographics` | `edfi.student`, `edfi.studenteducationorganizationassociation`, `edfi.studenteducationorganizationassociationrace` | `demographics.sql` |
+| `/demographics`, `/demographics/{id}` | `demographics` | `edfi.student`, `edfi.studentSchoolAssociation`, and the race and ethnicity records: `edfi.studenteducationorganizationassociation` and `edfi.studenteducationorganizationassociationrace` (Data Standard 4.0 and 5.x), `edfi.studentdemographic` and `edfi.studentdemographicrace` (Data Standard 6.1) | `demographics.sql` |
 | `/enrollments`, `/enrollments/{id}` | `enrollments` | `edfi.staffSectionAssociation`, `edfi.studentSectionAssociation`, `edfi.section` | `enrollments.sql` |
 | `/gradingPeriods`, `/gradingPeriods/{id}` | `academicsessions` (filtered) | see `/academicSessions` | `academic_sessions.sql` |
 | `/orgs`, `/orgs/{id}` | `orgs` | `edfi.school`, `edfi.localEducationAgency`, `edfi.stateEducationAgency`, `edfi.educationOrganization` | `orgs.sql` |
@@ -41,7 +41,7 @@ see [Descriptor mappings](./descriptor-mappings.md).
 | `/students`, `/students/{id}` | `users` (filtered to `role = 'student'`) | see `/users` | `users.sql` |
 | `/teachers`, `/teachers/{id}` | `users` (filtered to `role = 'teacher'`) | see `/users` | `users.sql` |
 | `/terms`, `/terms/{id}` | `academicsessions` (filtered) | see `/academicSessions` | `academic_sessions.sql` |
-| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.studentContactAssociation`) | `users.sql` |
+| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.staffSectionAssociation`, `edfi.studentContactAssociation`). On Data Standard 4.0, parents come from `edfi.parent` and `edfi.studentParentAssociation` instead. | `users.sql` |
 
 The SQL artifacts live in the OneRoster service repository under
 `standard/{dataStandardVersion}/artifacts/{pgsql,mssql}/core/`.
@@ -52,23 +52,40 @@ OneRoster requires a globally unique `sourcedId` on every record. The
 service builds these deterministically from Ed-Fi natural keys using MD5
 (PostgreSQL `md5()`, Microsoft SQL Server `HASHBYTES('MD5', ...)`).
 
+In the table, `lower()` marks the parts that are lowercased first, so
+case variants of the same section produce one `sourcedId`.
+
 | Record | `sourcedId` input |
 | --- | --- |
 | School | `md5(schoolId)` |
 | LEA (district) | `md5(localEducationAgencyId)` |
 | SEA (state) | `md5(stateEducationAgencyId)` |
 | Course | `md5(educationOrganizationId + '-' + courseCode)` |
-| Class (section) | `md5(localCourseCode + '-' + schoolId + '-' + sectionIdentifier + '-' + sessionName)` |
-| Academic session (term) | `md5(schoolId + '-' + sessionName)` |
-| Academic session (school year) | `md5(schoolYear)` |
-| Student user | `md5('STU-' + studentUniqueId + '-' + educationOrganizationId)` |
-| Staff user | `md5('STA-' + staffUniqueId + '-' + schoolId)` |
-| Parent / contact user | `md5('PAR-' + contactUniqueId + '-' + schoolId)` |
-| Student enrollment | `md5(studentUniqueId + '-' + localCourseCode + '-' + schoolId + '-' + sectionIdentifier + '-' + sessionName + '-' + beginDate)` |
-| Staff enrollment | `md5(staffUniqueId + '-' + localCourseCode + '-' + schoolId + '-' + sectionIdentifier + '-' + sessionName + '-' + beginDate)` |
+| Class (section) | `md5(lower(localCourseCode) + '-' + schoolId + '-' + schoolYear + '-' + lower(sectionIdentifier) + '-' + lower(sessionName))` |
+| Academic session (term, semester, grading period) | `md5(schoolId + '-' + schoolYear + '-' + sessionName)` |
+| Academic session (school year) | `md5(localEducationAgencyId + '-' + schoolYear)` |
+| Student user | `md5('STU-' + studentUniqueId + '-' + schoolId)`, one per school |
+| Staff user | `md5('STA-' + staffUniqueId + '-' + schoolId)`, one per school |
+| Parent / contact user | `md5('PAR-' + contactUniqueId + '-' + schoolId)`, where `schoolId` is the school where a linked student most recently enrolled |
+| Demographics | Same as the student user |
+| Student enrollment | `md5(lower(studentUniqueId) + '-' + lower(localCourseCode) + '-' + schoolId + '-' + schoolYear + '-' + lower(sectionIdentifier) + '-' + lower(sessionName) + '-' + beginDate)` |
+| Staff enrollment | `md5('STA-' + lower(staffUniqueId) + '-' + lower(localCourseCode) + '-' + schoolId + '-' + schoolYear + '-' + lower(sectionIdentifier) + '-' + lower(sessionName) + '-' + beginDate)` |
+
+A user with no school association has no `schoolId` part: for example,
+`md5('STU-' + studentUniqueId)`.
 
 Because the inputs are Ed-Fi natural keys, `sourcedId` values remain stable
 across refreshes so long as the source Ed-Fi identifiers do not change.
+
+:::note
+
+Staff enrollments gained the `STA-` prefix in v1.1, so a staff member and
+a student who share a unique ID can't get the same enrollment
+`sourcedId`. Every teacher enrollment's `sourcedId` changes once on the
+upgrade to v1.1. Clients that store enrollment `sourcedId` values see
+the old ones disappear and new ones appear on their next full sync.
+
+:::
 
 ## Ed-Fi natural key metadata
 
@@ -108,7 +125,7 @@ explicitly `null`.
 - `course.grades`, `course.subjects`, `course.subjectCodes` (courses; SCED
   codes would need to be sourced from Ed-Fi data that is not uniformly
   populated across deployments)
-- `user.sms`, `user.phone`, `user.password`, `user.agentSourceIds`,
+- `user.sms`, `user.phone`, `user.password`, `user.agents`,
   `user.userProfiles`, `user.pronouns`, `user.preferredMiddleName`
 
 The same null-stripping means that optional fields like `middleName`,
@@ -116,6 +133,8 @@ The same null-stripping means that optional fields like `middleName`,
 Ed-Fi source has a value and are omitted on records where it does not.
 
 The `enrollment.role` field is fixed to `'teacher'` for staff enrollments
-and `'student'` for student enrollments. The shipped
-`ClassroomPositionDescriptor` mapping is seeded but not read by the
-enrollments view. See [Descriptor mappings](./descriptor-mappings.md).
+and `'student'` for student enrollments. For staff enrollments,
+`enrollment.primary` comes from the section assignment's
+`ClassroomPositionDescriptor` (`'true'` for Teacher of Record); it is
+always `'false'` for student enrollments. See [Descriptor
+mappings](./descriptor-mappings.md#classroompositiondescriptor-4-shipped-entries).
