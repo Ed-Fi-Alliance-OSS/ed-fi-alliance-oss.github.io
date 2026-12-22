@@ -19,8 +19,14 @@ up:
 - The Ed-Fi ODS / API v7 (used as both the OAuth issuer and the Ed-Fi
   resource API) plus its `EdFi_Admin` database
 - An NGINX TLS reverse proxy fronting the APIs
-- The OneRoster Node service, built from the repository root
-- Swagger UI and pgAdmin for inspection
+- The OneRoster Node service, from the published
+  `edfialliance/one-roster-api` image (`ONEROSTER_IMAGE`), or built from
+  your clone with `-Rebuild`
+- Swagger UI for inspection, plus pgAdmin on the PostgreSQL stack
+
+There are stacks for PostgreSQL (`stack/pgsql/`) and SQL Server
+(`stack/mssql/`), each with env file templates for Data Standard 4.0.0,
+5.2.0 and 6.1.0.
 
 ## Prerequisites
 
@@ -28,24 +34,63 @@ up:
 - PowerShell 7 or later (`pwsh`). The helper scripts are PowerShell and
   run on macOS, Linux, and Windows.
 - Git
+- OpenSSL and a Bash shell, to generate the NGINX certificates (Git Bash
+  on Windows includes both)
+
+:::note
+
+**ARM64 hosts (Windows on ARM, Apple Silicon).** Only the PostgreSQL
+6.1.0 stack runs natively; the others use images without an arm64 build,
+which run slowly under emulation or fail. Use the PostgreSQL 6.1.0 stack
+with `-Rebuild`, because the published OneRoster `:pre` image is
+amd64-only.
+
+:::
 
 ## Quick start
 
 From a clone of `Ed-Fi-Alliance-OSS/edfi-oneroster`:
 
-```bash
-cd stack
-cp .env.5.2.0.example .env.5.2.0    # or .env.4.0.0.example for DS 4.0
-# edit .env.5.2.0 with credentials, image tags, JWT keys, and
-# ODS_CONNECTION_STRING_ENCRYPTION_KEY
+1. Generate the NGINX TLS certificates (from a Bash shell):
 
-pwsh ./start-services.ps1 -EnvFile ./.env.5.2.0 -GenerateSigningKeys -InitializeAdminClients
-```
+   ```bash
+   cd stack/ssl
+   ./generate-certificate.sh
+   ```
 
-`-GenerateSigningKeys` creates an ephemeral RSA key pair for a
-zero-config trial; `-InitializeAdminClients` seeds test vendors and
-API clients. For the full set of helper-script flags (`-Rebuild`,
-`-Purge`, custom env file paths, teardown), see
+2. Copy the env file template for your engine and Data Standard, then
+   edit the copy:
+
+   ```bash
+   cd ..
+   cp pgsql/.env.5.2.0.example pgsql/.env.5.2.0
+   # or pgsql/.env.4.0.0, pgsql/.env.6.1.0, mssql/.env.<version>
+   ```
+
+   Set the database passwords, the bootstrap API client keys and secrets
+   (`LEA_*`, `SCHOOL_*`), and `ODS_CONNECTION_STRING_ENCRYPTION_KEY`
+   (for example, `openssl rand -base64 32`). The templates' JWT keys are
+   placeholders: use `-GenerateSigningKeys` below, or paste a real key
+   pair. The [stack README's "Before you
+   start"](https://github.com/Ed-Fi-Alliance-OSS/edfi-oneroster/blob/main/stack/README.md#before-you-start)
+   lists every value.
+
+3. Start the stack:
+
+   ```bash
+   pwsh ./start-services.ps1 -EnvFile pgsql/.env.5.2.0 -Rebuild -GenerateSigningKeys -InitializeAdminClients -InitializeOneRosterViews -DbType Postgres
+   ```
+
+   For SQL Server, use an `mssql/` env file with `-DbType Mssql`.
+
+`-GenerateSigningKeys` creates an RSA key pair for the session; a new
+pair is generated on every run, so tokens issued before a restart stop
+working. `-InitializeAdminClients` seeds test vendors and API clients,
+and `-InitializeOneRosterViews` deploys the OneRoster SQL artifacts into
+the ODS. The first start takes several minutes while the ODS database
+restores its templates. The initialize flags are needed only on the
+first start, or after `stop-services.ps1 -Purge`. For the full set of
+helper-script flags and teardown, see
 [stack/README.md](https://github.com/Ed-Fi-Alliance-OSS/edfi-oneroster/blob/main/stack/README.md).
 
 ## Accessing the stack
@@ -57,7 +102,7 @@ Once containers are healthy:
 | Ed-Fi API | `https://localhost/<ODS_API_VIRTUAL_NAME>` |
 | OneRoster API | `https://localhost/<ONEROSTER_API_VIRTUAL_NAME>` |
 | Swagger UI | `https://localhost/<DOCS_VIRTUAL_NAME>` |
-| pgAdmin | `http://localhost:5050` |
+| pgAdmin (PostgreSQL stack) | `http://localhost:5050` |
 
 Virtual-name values come from the env file. See [Environment
 variables](../configuration/environment-variables.md) for the configuration
