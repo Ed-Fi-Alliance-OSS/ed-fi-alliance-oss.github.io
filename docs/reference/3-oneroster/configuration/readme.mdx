@@ -8,11 +8,12 @@ supported variables, their runtime behavior, and the tuning decisions that
 affect refresh cadence and API response time.
 
 - [Environment variables](./environment-variables.md). Full table of supported
-  variables grouped by concern (database, OAuth, CORS, rate limiting,
-  scheduling).
-- [OAuth and JWT](./oauth-and-jwt.md). Token validation modes, JWKS versus
-  PEM-based verification, OneRoster v1.2 scope expectations, and integration
-  with the Ed-Fi ODS / API token issuer.
+  variables grouped by concern (database and tenancy, OAuth, CORS, rate
+  limiting, scheduling, logging, correlation IDs, and the API documentation
+  endpoints).
+- [OAuth and JWT](./oauth-and-jwt.md). Token validation with a PEM-encoded
+  public key, OneRoster v1.2 scope expectations, and integration with the
+  Ed-Fi ODS / API token issuer.
 - [CORS, rate limiting, and proxy](./cors-rate-limit-proxy.md). Origin
   allowlisting, request rate limits, and trust-proxy behavior when the service
   runs behind IIS, NGINX, or another reverse proxy.

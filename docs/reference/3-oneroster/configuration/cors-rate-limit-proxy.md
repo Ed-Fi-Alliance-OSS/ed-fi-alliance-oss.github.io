@@ -46,32 +46,35 @@ CORS_ORIGINS=https://oneroster.example.org,https://odsapi.example.org:56641
 JWT validation still applies regardless of origin. CORS only decides
 whether the browser is allowed to read the response.
 
+When correlation IDs are returned (the default), the correlation ID
+response header is exposed through CORS, so browser clients can read
+it. See [Correlation IDs](./environment-variables.md#correlation-ids).
+
 ## Rate limiting
 
 The `/ims/oneroster/*` routes are rate-limited by
 [`express-rate-limit`](https://www.npmjs.com/package/express-rate-limit)
-using the IP address of the client. Other routes (`/health-check`,
-`/docs`, `/swagger.json`, `/`) are not rate-limited.
+using the IP address of the client.
 
 | Variable | Default | Behavior |
 | --- | --- | --- |
-| `RATE_LIMIT_WINDOW_MS` | `60000` (1 minute) | Sliding window length. |
+| `RATE_LIMIT_WINDOW_MS` | `60000` (1 minute) | Window length. The count resets at the end of each window. |
 | `RATE_LIMIT_MAX_REQUESTS` | `100` | Maximum requests per IP per window. |
+
+The API documentation routes, `/docs` and `/swagger.json`, have their
+own fixed limit of 100 requests per IP every 15 minutes, which isn't
+configurable. `/health-check`, `/`, and `/oauth/token` are not
+rate-limited.
 
 Response headers follow the RFC draft for rate-limit headers
 (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`). The
 legacy `X-RateLimit-*` headers are disabled.
 
-When a client exceeds the limit, the service returns an IMS-formatted
-error:
-
-```json
-{
-  "imsx_codeMajor": "failure",
-  "imsx_severity": "error",
-  "imsx_description": "Too many requests. Server is busy, retry later."
-}
-```
+When a client exceeds the limit, the service returns HTTP 429 until
+the window ends; `RateLimit-Reset` gives the seconds remaining. The
+response body is the plain-text message
+`Too many requests, please try again later.`, not an IMS-formatted
+error.
 
 For deployments where clients routinely retrieve large result sets
 through pagination, raise `RATE_LIMIT_MAX_REQUESTS` or widen the
@@ -84,17 +87,20 @@ The OneRoster service reads `X-Forwarded-Proto`, `X-Forwarded-Host`,
 and `X-Forwarded-Prefix` to generate self-referencing discovery URLs
 (the Swagger UI `servers` entry and the JSON returned by `GET /`).
 Express only honors these headers when the application has `trust
-proxy` enabled.
+proxy` enabled. The same setting decides which IP address the rate
+limiter counts: with `TRUST_PROXY=true`, the client address from
+`X-Forwarded-For`; otherwise, the address of the connection, which
+behind a proxy is the proxy itself, so all clients share one limit.
 
 | `TRUST_PROXY` | Behavior |
 | --- | --- |
-| `false` (default) | `X-Forwarded-*` headers are ignored. Discovery URLs use the protocol and host the Node process observes directly. |
-| `true` | `X-Forwarded-*` headers are trusted. Discovery URLs reflect the public-facing protocol and host from the proxy. |
+| `false` (default) | `X-Forwarded-*` headers are ignored. Discovery URLs use the protocol and host the Node process observes directly, and rate limits apply per connecting address. |
+| `true` | `X-Forwarded-*` headers are trusted. Discovery URLs reflect the public-facing protocol and host from the proxy, and rate limits apply per client address. |
 
 Set `TRUST_PROXY=true` whenever the service is deployed behind:
 
 - IIS (ARR reverse-proxy setups)
-- NGINX (including the bundled `stack/nginx-compose.yml`)
+- NGINX (including the bundled `stack/pgsql/single-tenant/nginx-compose.yml`)
 - Any other reverse proxy terminating TLS
 
 :::warning
@@ -102,7 +108,7 @@ Set `TRUST_PROXY=true` whenever the service is deployed behind:
 Do not set `TRUST_PROXY=true` when the service is exposed directly to
 untrusted networks without a trusted proxy in front of it. In that
 case, callers could forge `X-Forwarded-*` headers to influence
-discovery URLs.
+discovery URLs and get around the rate limit.
 
 :::
 
