@@ -20,7 +20,9 @@ Required variables:
   root URL of your Ed-Fi ODS / API (for example, `http://localhost:54746`).
 - `OAUTH2_AUDIENCE`. The expected `aud` claim — typically the base URL
   of the OneRoster service itself (for example, `http://localhost:3000`).
-- `OAUTH2_TOKENSIGNINGALG`. Typically `RS256`.
+- `OAUTH2_TOKENSIGNINGALG`. Must be `RS256`, the only supported
+  algorithm. The service has no JWKS support; it uses the configured
+  public key only.
 - `OAUTH2_PUBLIC_KEY_PEM`. The PEM public key on a single line, with
   `\n` between lines and including the `-----BEGIN PUBLIC KEY-----` and
   `-----END PUBLIC KEY-----` markers.
@@ -42,7 +44,7 @@ validates:
 | Claim | Source |
 | --- | --- |
 | Signature | `OAUTH2_PUBLIC_KEY_PEM` |
-| `iss` | Must match `OAUTH2_ISSUERBASEURL` |
+| `iss` | Must match `OAUTH2_ISSUERBASEURL` (a trailing slash on either is ignored) |
 | `aud` | Must match `OAUTH2_AUDIENCE` |
 | `exp` | Must not be in the past |
 
@@ -53,9 +55,12 @@ error:
 {
   "imsx_codeMajor": "failure",
   "imsx_severity": "error",
-  "imsx_description": "Authentication failed: Invalid or missing token."
+  "imsx_description": "Invalid or expired token."
 }
 ```
+
+A request with no `Authorization: Bearer` header gets the same
+response with `"imsx_description": "Missing or invalid Authorization header."`.
 
 ## JWT claims used for ODS resolution
 
@@ -88,6 +93,10 @@ In all four flows:
 - The ODS connection string is read from `EdFi_Admin.OdsInstances` by
   ID and decrypted with
   [`ODS_CONNECTION_STRING_ENCRYPTION_KEY`](./environment-variables.md#admin-database-single-tenant-default).
+  When [`ODS_INSTANCES`](./environment-variables.md#admin-database-single-tenant-default)
+  (single-tenant) or a tenant's `OdsInstances` entry is configured, the
+  connection string comes from there instead, and is decrypted only if
+  it is encrypted.
 - In multi-tenant mode, the admin database is selected from
   [`TENANTS_CONNECTION_CONFIG`](./environment-variables.md#multi-tenant-mode)
   by `tenantId`. In single-tenant mode, the admin database is the one
@@ -195,7 +204,9 @@ curl -i http://localhost:3000/ims/oneroster/rostering/v1p2/orgs \
   -H "Authorization: Bearer <access_token>"
 ```
 
-A 401 response with `"imsx_description": "Authentication failed"` on a
-valid-looking request usually indicates an `iss` or `aud` mismatch or
-a missing OneRoster scope. Check the decoded token at
+A 401 response with `"imsx_description": "Invalid or expired token."`
+on a valid-looking request usually indicates an `iss` or `aud`
+mismatch, an expired token, or a public key that doesn't match the
+issuer's signing key. A missing OneRoster scope returns HTTP 403
+instead. Check the decoded token at
 [jwt.io](https://jwt.io) against the values in `.env`.
