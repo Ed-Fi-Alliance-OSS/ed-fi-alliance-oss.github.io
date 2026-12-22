@@ -17,7 +17,7 @@ connects to the ODS / API's `EdFi_Admin` database and selects the correct ODS
 instance at request time based on claims on the inbound JWT, supporting
 single-tenant, multi-tenant, and context-routed (for example, school-year-based)
 deployments. It is released independently of the Ed-Fi ODS / API and currently
-supports Ed-Fi Data Standard 4.0 and 5.0 through 5.2 from a single code base.
+supports Ed-Fi Data Standard 4.0, 5.0 through 5.2, and 6.1 from a single code base.
 
 ## Why this exists
 
@@ -71,7 +71,8 @@ into the smaller OneRoster v1.2 model.
   Ed-Fi-specific claims above). See
   [OAuth and JWT](./configuration/oauth-and-jwt.md) for the specifics.
 - Refresh of the derived OneRoster views runs on a schedule, independent of ODS
-  / API traffic. The default cadence is every 15 minutes.
+  / API traffic. By default it runs every 15 minutes on PostgreSQL and once a
+  day on SQL Server.
 
 OneRoster v1.2 defines a smaller, rostering-focused set of entities than the
 Ed-Fi Data Standard. The service bridges the two in three ways:
@@ -103,7 +104,9 @@ should start with [Using the API](./using-the-api/readme.mdx).
 The OneRoster service mounts an interactive Swagger UI at `/docs` and exposes
 the raw OpenAPI 3.0 specification at `/swagger.json`. The live docs let a
 consumer exercise every endpoint, inspect the full schema, and authenticate with
-an OAuth 2.0 bearer token directly from the page.
+an OAuth 2.0 bearer token directly from the page. Hosts can turn off either one
+with `ENABLE_SWAGGER_UI` and `ENABLE_OPEN_API_METADATA` (see
+[Environment variables](./configuration/environment-variables.md)).
 
 This mirrors the live-docs experience the Ed-Fi ODS / API has long offered (for
 example, the ODS / API 7.1 Swagger UI at
@@ -144,7 +147,7 @@ under `standard/{dataStandardVersion}/artifacts/{pgsql|mssql}/core/`.
 
 | Data Standard | Supported | Notes                                               |
 | ------------- | --------- | --------------------------------------------------- |
-| 6             | No        | Not yet supported. Planned for a future release.    |
+| 6.1           | Yes       | Separate artifact set under `standard/6.1.0/`.      |
 | 5.2           | Yes       | Default artifact set, located under standard/5.2.0/ |
 | 5.1           | Yes       | Uses the 5.2 SQL artifacts.                         |
 | 5.0           | Yes       | Uses the 5.2 SQL artifacts.                         |

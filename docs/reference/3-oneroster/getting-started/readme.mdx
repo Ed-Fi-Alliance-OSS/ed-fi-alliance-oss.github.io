@@ -55,7 +55,7 @@ are repopulated by stored procedures on a schedule driven by SQL Server Agent.
   procedures)
 - SQL Server Agent must be running. For SQL Server in Docker, add
   `MSSQL_AGENT_ENABLED=True` to the container environment.
-- Default refresh cadence is every 15 minutes
+- Default refresh cadence is once a day at 02:00 (SQL Server local time)
 - See [Deploy on Microsoft SQL Server](./deploy-mssql.md)
 
 </TabItem>
