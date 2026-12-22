@@ -65,7 +65,7 @@ and combine the results.
 
 | Kind of field | Format | Example |
 | --- | --- | --- |
-| Dates (`startDate`, `endDate`, `beginDate`, `birthDate`) | `YYYY-MM-DD` | `startDate<='2026-12-08'` |
+| Dates (`startDate`, `endDate`, `beginDate`, `birthDate`) | `YYYY-MM-DD`. On `/enrollments`, any other `beginDate` or `endDate` value returns HTTP 400. | `startDate<='2026-12-08'` |
 | `dateLastModified` | Date and time in UTC, `YYYY-MM-DDThh:mm:ss` | `dateLastModified>'2026-12-01T00:00:00'` |
 | True/false fields (`enabledUser`, `primary`, race fields) | The text `'true'` or `'false'` | `primary='true'` |
 
@@ -82,10 +82,14 @@ hosts using PostgreSQL, comparisons are case-sensitive, so
 specification. On hosts using SQL Server, they usually ignore case. Use
 `~` when you need a match that ignores case on every host.
 
-A missing value never matches a condition. For example,
-`endDate>='2026-12-08'` excludes enrollments that have no `endDate`.
-See [Current enrollments](./common-tasks.md#current-enrollments) for how
-to handle this.
+A missing value doesn't match a condition, with one exception: on
+`/enrollments`, `endDate>` and `endDate>=` also match enrollments that
+have no `endDate`, because those enrollments haven't ended. For example,
+`endDate>='2026-12-08'` returns the enrollments that end on or after
+that date and those with no end date. Every other condition, including
+`endDate<`, `endDate<=`, and every `beginDate` condition, excludes
+records where the field is missing. See [Current
+enrollments](./common-tasks.md#current-enrollments).
 
 ## Filterable fields
 
@@ -121,15 +125,14 @@ the direction (`asc`, the default, or `desc`):
 ```
 
 - Without `sort`, records are ordered by `sourcedId`.
-- With `sort`, records that share the same sort values can come back in
-  a different order on different requests. When paging through a whole
-  collection, leave `sort` out so that no record is skipped or repeated.
-  See [Ordering](./pagination.md#ordering).
+- With `sort`, records that share the same sort values are ordered by
+  `sourcedId`, so pages are stable. See [Ordering](./pagination.md#ordering).
+- `orderBy` applies to the `sort` fields, not to the `sourcedId`
+  tiebreaker, which is always ascending.
 - A `sort` field that the endpoint doesn't return, such as a misspelled
   one, is ignored rather than rejected. If none of the `sort` fields is
-  valid, the records have no defined order, and on hosts using SQL
-  Server a request with an `offset` greater than 0 fails with HTTP 500.
-  Check field names carefully.
+  valid, records are ordered by `sourcedId`. Check field names
+  carefully.
 
 ## Selecting fields
 

@@ -25,7 +25,7 @@ numbers, such as `1.5`, `-1`, or `1e3`, return HTTP 400.
 Each host sets a maximum page size. It is 500 unless the host has
 changed it with
 [`MAX_PAGE_SIZE`](../configuration/environment-variables.md#application),
-which can be set anywhere from 1 to 10,000. A request with a larger
+which has no upper limit. A request with a larger
 `limit` is not rejected: the service returns at most the maximum number
 of records, and nothing in the response says the limit was reduced. If
 pages that aren't the last one come back smaller than your `limit`, the
@@ -46,15 +46,13 @@ maximum.
 
 ## Ordering
 
-Without a `sort` parameter, records are ordered by `sourcedId`. That
-order is stable from one request to the next, so paging does not skip
-or repeat records.
-
-With a `sort` parameter, records are ordered by the fields you name.
-Records that share the same values in those fields can come back in a
-different order on different requests, so a record can be skipped or
-repeated across pages. To read a whole collection, leave `sort` out and
-sort the records in your application. See [Filtering and
+Without a `sort` parameter, records are ordered by `sourcedId`. With a
+`sort` parameter, records are ordered by the fields you name, and
+records that share the same values in those fields are ordered by
+`sourcedId`. Either way, the order is the same from one request to the
+next, so paging with `offset` doesn't skip or repeat records unless the
+data changes between requests (see [Data that changes while you
+page](#data-that-changes-while-you-page)). See [Filtering and
 sorting](./filtering-and-sorting.md#sorting).
 
 ## Reading large collections
@@ -73,8 +71,8 @@ because the database steps through every skipped record. Paging by
 4. Repeat until a page returns no records. See [Knowing when you have
    reached the end](#knowing-when-you-have-reached-the-end).
 
-This works because records are ordered by `sourcedId`. Do not combine
-it with a `sort` parameter. It can be combined with other filters using
+This works because records are ordered by `sourcedId` when there is no
+`sort` parameter. Do not combine it with a `sort` parameter. It can be combined with other filters using
 `AND`, for example:
 
 ```text
@@ -87,6 +85,11 @@ Use the largest page size the host allows. Fewer, larger pages finish
 sooner and use fewer of your rate-limit requests.
 
 :::
+
+Each request must finish within the host's database time limit (30
+seconds unless the host has changed it). A request that takes longer
+returns HTTP 500. If requests for very large pages fail this way, use a
+smaller `limit`, or narrow the request with a filter.
 
 ## Data that changes while you page
 

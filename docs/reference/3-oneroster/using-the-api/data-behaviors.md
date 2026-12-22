@@ -63,10 +63,8 @@ school, not their primary role:
   as primary and the school with the most recent entry date are all
   marked `primary`, so a student can have more than one `primary` entry.
 - For staff, exactly one school is `primary`: the school assignment
-  added most recently. On hosts using PostgreSQL, the array has an entry
-  for each of the person's classifications at a school, so that school
-  can appear in more than one `primary` entry. On hosts using SQL Server,
-  each school appears once, and every entry has the same `role`.
+  added most recently. Each school appears once, with the person's role
+  at that school (see [Staff roles and `/teachers`](#staff-roles-and-teachers)).
 - For parents and guardians, every entry is `primary`.
 
 The array can include schools the person no longer attends or works at.
@@ -75,17 +73,24 @@ See [Current enrollments](./common-tasks.md#current-enrollments).
 
 ### Staff roles and `/teachers`
 
-A staff member's `role` comes from their Ed-Fi staff classification. See
-[Descriptor mappings](../data-model/descriptor-mappings.md#staffclassificationdescriptor-25-shipped-entries).
-`/teachers` returns only staff whose role is `teacher`. Other staff, such
-as aides, counselors, and administrators, appear in `/users`.
+A staff member's `role` comes from their Ed-Fi staff classification,
+and is set separately for each school. See [Descriptor
+mappings](../data-model/descriptor-mappings.md#staffclassificationdescriptor-25-shipped-entries).
+A classification recorded at the school comes first; one recorded at the
+district applies to schools that have none. A staff member who is a
+teacher at one school and a principal at another has role `teacher`
+on their record for the first school and `principal` on the
+other, and the `roles` array shows each school's role.
 
-A staff member who teaches a section but has no classification that
-maps to a OneRoster role is handled differently depending on the host's
-database. On hosts using PostgreSQL, their `role` is `teacher`. On hosts
-using SQL Server, they have no `role` and don't appear in `/teachers`,
-while their enrollments still have `role` set to `teacher`. To look them
-up from an enrollment, use `/users/{sourcedId}`.
+`/teachers` returns the staff records whose role is `teacher`, so it
+includes a staff member's record for each school where they are a
+teacher. Other staff, such as aides, counselors, and administrators,
+appear in `/users`.
+
+A staff member with no classification that maps to a OneRoster role
+gets role `teacher` at each school where they teach a section. At other
+schools, they get the role from their other schools, or no role when
+there is none. This works the same on every host.
 
 ### `enabledUser`
 
@@ -121,9 +126,8 @@ school but are still associated with it in Ed-Fi.
   lookup returns 404.
 - **`school`** always refers to a school, never to a district.
 - **`title`** is the course title the district has given that course
-  offering. When the district doesn't provide one, `title` is an empty
-  string. Follow the `course` reference to `/courses/{sourcedId}` for
-  the course's own title.
+  offering. When the district doesn't provide one, it is the course's
+  own title, the same as `/courses/{sourcedId}` returns.
 
 ## Enrollments
 
@@ -132,7 +136,13 @@ school but are still associated with it in Ed-Fi.
   4.0, where it may be missing.
 - **`endDate`** is often missing for enrollments that are still in
   progress. A missing `endDate` means the enrollment has no end date
-  recorded, not that it has ended.
+  recorded, not that it has ended. Filters treat it that way:
+  `endDate>=` also matches enrollments with no `endDate`. See [Current
+  enrollments](./common-tasks.md#current-enrollments).
+- **`user`** can occasionally refer to a `sourcedId` that `/users`
+  doesn't return, when the person's section assignment and school
+  records in Ed-Fi don't match up. Expect `/users/{sourcedId}` to return
+  404 in that case.
 
 ## Demographics
 

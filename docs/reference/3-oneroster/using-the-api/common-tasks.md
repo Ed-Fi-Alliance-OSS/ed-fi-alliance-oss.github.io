@@ -14,24 +14,22 @@ For large collections, read each collection with the paging approach in
 
 ## Current enrollments
 
-An enrollment is current when it has started and has not ended. Because
-enrollments still in progress usually have no `endDate`, and a filter
-never matches a missing value, filter on `beginDate` on the server and
-check `endDate` in your application:
+An enrollment is current when it has started and has not ended. One
+request returns them:
 
-1. Request enrollments that have started:
+```text
+/enrollments?filter=beginDate<='2026-12-08' AND endDate>='2026-12-08'
+```
 
-   ```text
-   /enrollments?filter=beginDate<='2026-12-08'
-   ```
+Enrollments still in progress usually have no `endDate`. On
+`/enrollments`, `endDate>=` also matches a missing `endDate`, so they
+are included. See [Value formats](./filtering-and-sorting.md#value-formats).
 
-   To read only students or only teachers, add a role condition, for
-   example `role='student' AND beginDate<='2026-12-08'`.
-
-2. Keep the enrollments whose `endDate` is missing or on or after today.
+To read only students or only teachers, add a role condition, for
+example `role='student' AND beginDate<='2026-12-08' AND endDate>='2026-12-08'`.
 
 On hosts running Ed-Fi Data Standard 4.0, a teacher enrollment may have
-no `beginDate`, and the filter in step 1 leaves it out. If your host runs
+no `beginDate`, and the `beginDate` condition leaves it out. If your host runs
 Data Standard 4.0, or you're not sure, read teacher enrollments with
 `role='teacher'` and no date condition, and check their dates as
 described in [Teachers without a begin date](#teachers-without-a-begin-date).
