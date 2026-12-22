@@ -46,9 +46,9 @@ collections](./pagination.md#reading-large-collections).
 
 ### Q: Do I need to pass `sort` to get stable pages?
 
-No, leave it out. Without `sort`, records are ordered by `sourcedId`,
-which keeps pages stable. With `sort`, records that share the same sort
-values can move between pages. See [Ordering](./pagination.md#ordering).
+No. Pages are stable with or without `sort`. Without it, records are
+ordered by `sourcedId`; with it, records that share the same sort values
+are ordered by `sourcedId`. See [Ordering](./pagination.md#ordering).
 
 ### Q: Can I pass more than one `filter` parameter, or group conditions with parentheses?
 
@@ -58,10 +58,12 @@ HTTP 500, so check for one before treating the error as an outage. See
 [Combining
 conditions](./filtering-and-sorting.md#combining-conditions).
 
-### Q: Why doesn't `endDate>='<today>'` return enrollments that are still in progress?
+### Q: How do I get the enrollments that are current today?
 
-Those enrollments usually have no `endDate`, and a filter never matches a
-missing value. See [Current enrollments](./common-tasks.md#current-enrollments).
+Request `/enrollments?filter=beginDate<='<today>' AND endDate>='<today>'`.
+On `/enrollments`, `endDate>=` also matches enrollments with no
+`endDate`, so enrollments still in progress are included. See [Current
+enrollments](./common-tasks.md#current-enrollments).
 
 ### Q: Can I filter users by role, or classes by term?
 
@@ -98,10 +100,12 @@ Terms and semesters are defined per school, so each school has its own
 "Fall Semester" session. See [Academic
 sessions](./data-behaviors.md#academic-sessions).
 
-### Q: Why is a class's `title` empty?
+### Q: Why is a teacher missing from `/teachers` at one of their schools?
 
-The district hasn't provided a title for that course offering. Use the
-title of the class's course. See [Classes](./data-behaviors.md#classes).
+A staff member's role is set for each school. At a school where their
+classification maps to another role, such as `principal`, that
+school's record isn't in `/teachers`. See [Staff roles and
+`/teachers`](./data-behaviors.md#staff-roles-and-teachers).
 
 ### Q: Why do some teacher enrollments have no `beginDate`?
 
@@ -133,6 +137,11 @@ status.
 
 Not in the current release. Every record is returned with `status` set
 to `active`.
+
+### Q: What should I include when I report a problem with a request?
+
+The value of the response's `correlation-id` header. The host's logs
+record it for every request. See [Correlation IDs](./readme.mdx#correlation-ids).
 
 ### Q: How soon do changes in the Ed-Fi ODS appear in the API?
 
