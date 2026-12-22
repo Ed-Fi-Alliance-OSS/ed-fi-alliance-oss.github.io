@@ -7,7 +7,7 @@ values (`sex = 'female'`). The translation uses rows in
 are deployed. Implementations can extend the mapping with their own
 `INSERT` statements.
 
-This page lists the six shipped descriptor mappings, documents what each
+This page lists the eight shipped descriptor mappings, documents what each
 mapping produces in OneRoster output, describes what happens to Ed-Fi
 descriptor values that are not in the mapping, and shows the `INSERT`
 template for extending a mapping.
@@ -132,6 +132,46 @@ OneRoster output.
 
 :::
 
+### `StudentIdentificationSystemDescriptor` (12 shipped entries)
+
+Decides which student identification codes appear in `userIds` on
+`/users` and `/students` records. Only codes whose identification system
+maps to `TRUE` are returned, after the student's Ed-Fi unique ID.
+
+| Ed-Fi value | Mapped value | Returned in `userIds`? |
+| --- | --- | --- |
+| `State`, `District`, `School`, `Local`, `Student Number` | `TRUE` | Yes |
+| `SSN`, `Canadian SIN`, `Federal`, `Family`, `National Migrant`, `State Migrant`, `Other` | `FALSE` | No |
+
+### `StaffIdentificationSystemDescriptor` (15 shipped entries)
+
+Decides which staff identification codes appear in `userIds` on `/users`
+and `/teachers` records, after the staff member's Ed-Fi unique ID.
+
+| Ed-Fi value | Mapped value | Returned in `userIds`? |
+| --- | --- | --- |
+| `State`, `District`, `School` | `TRUE` | Yes |
+| `SSN`, `Canadian SIN`, `Drivers License`, `Health Record`, `Medicaid`, `US Visa`, `Selective Service`, `PIN`, `Professional Certificate`, `Federal`, `Other Federal`, `Other` | `FALSE` | No |
+
+:::warning
+
+**Write access to descriptor mappings controls which identifiers are
+exposed.** Mapping an identification system to `TRUE` returns its codes to
+every OneRoster client that can read users. Anyone who can create or
+update rows in `edfi.descriptormapping`, directly or through the Ed-Fi
+API `descriptorMappings` resource, can therefore expose Social Security
+numbers or other sensitive identifiers.
+
+Hosts should:
+
+- limit write access to the `descriptorMappings` resource (Ed-Fi API
+  claim sets) and to the `edfi.descriptormapping` table to trusted
+  administrators;
+- review the `TRUE` mappings for these two descriptors after any change,
+  and before mapping a locally-added identification system to `TRUE`.
+
+:::
+
 ## Behavior for unmapped values
 
 An _unmapped_ descriptor is an Ed-Fi descriptor value that has no row in
@@ -151,6 +191,7 @@ unmapped values differently:
 | `RaceDescriptor` | Left join plus `array_remove(..., null)` | Unmapped race values are dropped from the student's race array. If all of a student's race values are unmapped, every race boolean is `'false'` and `demographicRaceTwoOrMoreRaces = 'false'`. The student is still returned. |
 | `StaffClassificationDescriptor` | Left join plus `coalesce(..., 'teacher')` when the staff member has any `staffSectionAssociation` | If the staff member has any section assignment, their role defaults to `'teacher'` when unmapped. If they have no section assignment and no mapped classification, **they are filtered out of `/users`**. |
 | `ClassroomPositionDescriptor` | Not consumed | No effect. See the warning above. |
+| `StudentIdentificationSystemDescriptor`, `StaffIdentificationSystemDescriptor` | Inner join with `mappedvalue = 'TRUE'` | The code is left out of `userIds`. The person is still returned, and `userIds` still starts with their Ed-Fi unique ID. Locally-added identification systems stay hidden until they are mapped to `TRUE`. |
 
 :::warning
 
@@ -231,6 +272,59 @@ VALUES
      'edfi.CalendarEventDescriptor')
 ON CONFLICT DO NOTHING;
 ```
+
+Return the codes of a locally-added student identification system
+`Badge` in `userIds`. Read the warning under
+_`StaffIdentificationSystemDescriptor`_ first:
+
+```sql
+INSERT INTO edfi.descriptormapping
+    (namespace, value, mappednamespace, mappedvalue, discriminator)
+VALUES
+    ('uri://mydistrict.edu/StudentIdentificationSystemDescriptor',
+     'Badge',
+     'uri://1edtech.org/oneroster12/StudentIdentificationSystemDescriptor',
+     'TRUE',
+     'edfi.StudentIdentificationSystemDescriptor')
+ON CONFLICT DO NOTHING;
+```
+
+### Changing a shipped mapping
+
+To change what a value maps to, update its existing row. Don't insert a
+second row with a different `mappedvalue`: the table's primary key
+includes `mappedvalue`, so `ON CONFLICT DO NOTHING` adds the second row
+instead of replacing the first, and the value then maps to both.
+
+For example, stop returning students' `District` codes in `userIds`:
+
+```sql
+UPDATE edfi.descriptormapping
+SET mappedvalue = 'FALSE'
+WHERE namespace = 'uri://ed-fi.org/StudentIdentificationSystemDescriptor'
+  AND value = 'District'
+  AND mappednamespace = 'uri://1edtech.org/oneroster12/StudentIdentificationSystemDescriptor';
+```
+
+Redeploying the OneRoster SQL artifacts keeps changed mappings: the
+deployment adds a shipped row only when that Ed-Fi value has no mapping
+for the OneRoster descriptor yet.
+
+:::note
+
+In earlier releases, redeploying on PostgreSQL inserted the shipped row
+again next to a changed one. After upgrading, look for values that map to
+more than one OneRoster value, and delete the rows you don't want:
+
+```sql
+SELECT namespace, value, mappednamespace, count(*)
+FROM edfi.descriptormapping
+WHERE mappednamespace LIKE 'uri://1edtech.org/oneroster12/%'
+GROUP BY namespace, value, mappednamespace
+HAVING count(*) > 1;
+```
+
+:::
 
 ### Applying changes
 
