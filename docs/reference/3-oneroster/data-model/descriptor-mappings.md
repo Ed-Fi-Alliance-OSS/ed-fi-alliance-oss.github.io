@@ -153,6 +153,12 @@ and `/teachers` records, after the staff member's Ed-Fi unique ID.
 | `State`, `District`, `School` | `TRUE` | Yes |
 | `SSN`, `Canadian SIN`, `Drivers License`, `Health Record`, `Medicaid`, `US Visa`, `Selective Service`, `PIN`, `Professional Certificate`, `Federal`, `Other Federal`, `Other` | `FALSE` | No |
 
+**Allowing or hiding an identification system.** The shipped rows cover
+the `uri://ed-fi.org` values only. A locally-added system, or one in any
+other namespace even with the same name, is hidden until you map it to
+`TRUE` (see [Extending a mapping](#extending-a-mapping)). To hide a system,
+map it to `FALSE`. A system mapped to both `TRUE` and `FALSE` is hidden.
+
 :::warning
 
 **Write access to descriptor mappings controls which identifiers are
