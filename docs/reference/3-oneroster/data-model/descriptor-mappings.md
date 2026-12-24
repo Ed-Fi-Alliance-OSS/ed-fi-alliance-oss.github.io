@@ -191,7 +191,7 @@ unmapped values differently:
 | `RaceDescriptor` | Left join plus `array_remove(..., null)` | Unmapped race values are dropped from the student's race array. If all of a student's race values are unmapped, every race boolean is `'false'` and `demographicRaceTwoOrMoreRaces = 'false'`. The student is still returned. |
 | `StaffClassificationDescriptor` | Left join plus `coalesce(..., 'teacher')` when the staff member has any `staffSectionAssociation` | If the staff member has any section assignment, their role defaults to `'teacher'` when unmapped. If they have no section assignment and no mapped classification, **they are filtered out of `/users`**. |
 | `ClassroomPositionDescriptor` | Not consumed | No effect. See the warning above. |
-| `StudentIdentificationSystemDescriptor`, `StaffIdentificationSystemDescriptor` | Inner join with `mappedvalue = 'TRUE'` | The code is left out of `userIds`. The person is still returned, and `userIds` still starts with their Ed-Fi unique ID. Locally-added identification systems stay hidden until they are mapped to `TRUE`. |
+| `StudentIdentificationSystemDescriptor`, `StaffIdentificationSystemDescriptor` | Inner join with `mappedvalue = 'TRUE'`, skipping values that also have a `FALSE` row | The code is left out of `userIds`. The person is still returned, and `userIds` still starts with their Ed-Fi unique ID. Locally-added identification systems stay hidden until they are mapped to `TRUE`. A value mapped to both `TRUE` and `FALSE` is hidden. |
 
 :::warning
 
@@ -294,7 +294,9 @@ ON CONFLICT DO NOTHING;
 To change what a value maps to, update its existing row. Don't insert a
 second row with a different `mappedvalue`: the table's primary key
 includes `mappedvalue`, so `ON CONFLICT DO NOTHING` adds the second row
-instead of replacing the first, and the value then maps to both.
+instead of replacing the first, and the value then maps to both. For
+identification systems, a value mapped to both is treated as `FALSE`, so
+a duplicate row hides the codes rather than exposing them.
 
 For example, stop returning students' `District` codes in `userIds`:
 
