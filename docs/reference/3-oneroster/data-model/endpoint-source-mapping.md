@@ -41,7 +41,7 @@ see [Descriptor mappings](./descriptor-mappings.md).
 | `/students`, `/students/{id}` | `users` (filtered to `role = 'student'`) | see `/users` | `users.sql` |
 | `/teachers`, `/teachers/{id}` | `users` (filtered to `role = 'teacher'`) | see `/users` | `users.sql` |
 | `/terms`, `/terms/{id}` | `academicsessions` (filtered) | see `/academicSessions` | `academic_sessions.sql` |
-| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.studentContactAssociation`) | `users.sql` |
+| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.studentContactAssociation`); student and staff identification codes for `userIds`, limited to the identification systems mapped to `TRUE` (see [Descriptor mappings](./descriptor-mappings.md#studentidentificationsystemdescriptor-12-shipped-entries)) | `users.sql` |
 
 The SQL artifacts live in the OneRoster service repository under
 `standard/{dataStandardVersion}/artifacts/{pgsql,mssql}/core/`.
