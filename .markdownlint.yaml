@@ -35,7 +35,8 @@ table-pipe-style:
   style: leading_and_trailing
 no-duplicate-heading:
   siblings_only: true
-# MD060 (table-column-style) arrived with markdownlint 0.39 and flags ~16,500
+# MD060 (table-column-style) arrived in the markdownlint library 0.39 (this
+# repo resolves 0.42 through markdownlint-cli2 0.25) and flags ~16,500
 # existing table cells. Disabled for now; revisit separately (DOC-270).
 table-column-style: false
 # The rules below need content or structural judgment to fix. Disabled
