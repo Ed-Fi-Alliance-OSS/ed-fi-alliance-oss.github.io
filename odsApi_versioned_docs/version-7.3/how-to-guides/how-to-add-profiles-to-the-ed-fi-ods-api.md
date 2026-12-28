@@ -70,6 +70,15 @@ profiles cache can be adjusted in the `appsettings.json` file, as shown below.
 }
 ```
 
+:::note
+
+When a Profile is assigned to an application while the API is running, a
+client that gets a new token can receive 500 on the profiled resource until the
+profiles cache expires. With Redis cache notifications enabled, the cache can
+be refreshed earlier by sending `expire-cache` for `profile-metadata`.
+
+:::
+
 ## Step 2. Verify that the API Profiles feature is enabled
 
 Ensure that the API Profiles feature is enabled by looking at the

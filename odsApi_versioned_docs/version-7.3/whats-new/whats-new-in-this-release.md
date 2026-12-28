@@ -105,6 +105,13 @@ v7.3.3.
 
 ### Operations Notes
 
+* **Writes retried after a deadlock.** When the database cancels a POST or PUT
+  because of a deadlock, the API repeats the whole request with a new database
+  session, up to 5 times. The retry log messages changed to
+  `Retrying persistence of` and `Successfully persisted`; update log searches
+  or alerts that match the previous text. Refer to _Behavior Changes_ in the
+  [Release Notes](./release-notes.md) for the details, including a check
+  recommended for v7.3.2 logs.
 * **IIS behind a reverse proxy.** The shipped web.config runs the API out of
   process, so the API receives every request from IIS over loopback. In that
   setup, `ApiSettings:KnownProxies`, `ApiSettings:KnownNetworks` and the per-IP

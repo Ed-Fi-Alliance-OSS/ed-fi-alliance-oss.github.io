@@ -102,9 +102,14 @@ Refer to [Upgrading an Existing ODS from Data Standard 6.1 to
 * [ODS-6938](https://edfi.atlassian.net/browse/ODS-6938) - Docker Test fails on main since the hadolint-action 3.5.0 bump (DL3066)
 * [ODS-6939](https://edfi.atlassian.net/browse/ODS-6939) - Installer packages built December 7 do not load because the AppCommon folder is missing
 * [ODS-6940](https://edfi.atlassian.net/browse/ODS-6940) - WebApi installer and Docker bootstrap still default to Data Standard 6.1, which 7.3.3 does not ship
-* [ODS-6942](https://edfi.atlassian.net/browse/ODS-6942) - Write retried after a deadlock is not saved: the API returns 409, 500 or a false success (to confirm)
+* [ODS-6942](https://edfi.atlassian.net/browse/ODS-6942) - Write retried after a deadlock is not saved: the API returns 409, 500 or a false success
 * [ODS-6945](https://edfi.atlassian.net/browse/ODS-6945) - Upgrade log4net to 3.6.0
 * [ODS-6946](https://edfi.atlassian.net/browse/ODS-6946) - After an upgrade from Data Standard 6.1 to 6.2, changes to existing records return 500 when Serialized Data is on (to confirm)
+
+### Known Issues
+
+* [ODS-6943](https://edfi.atlassian.net/browse/ODS-6943) - The sample in [How To: Add API Composites to the Ed-Fi ODS / API Solution](../how-to-guides/how-to-add-api-composites-to-the-ed-fi-ods-api-solution.md) uses the same route as the built-in enrollment composite; with the sample project added, `enrollment/sections/{id}/students` returns 500 for both composites. Workaround: remove the sample project.
+* [ODS-6944](https://edfi.atlassian.net/browse/ODS-6944) - When a Profile is assigned to an application while the API is running, a client that gets a new token can receive 500 on the profiled resource until the profiles cache expires (1800 seconds in the shipped settings). Workaround: with Redis cache notifications enabled, send `expire-cache` for `profile-metadata`.
 
 ### Behavior Changes
 
@@ -176,6 +181,18 @@ unchanged.
   usual error response; the exception goes to the API log. The dependencies
   endpoint builds each response once and keeps it until the API restarts; it
   stays anonymous.
+* **Writes retried after a deadlock (ODS-6942).** When the database cancels a
+  POST or PUT because of a deadlock, the API repeats the whole request with a
+  new database session, up to 5 times; if every attempt hits a deadlock, the
+  API returns 500. In v7.3.2 the retry could fail with 409 or 500, and on SQL
+  Server it could return 201 or 204 without saving the data, so a
+  `Retry #N: Successfully created` or `Retry #N: Successfully updated` message
+  in a v7.3.2 log does not prove that the data was saved; operators who find
+  these messages should check those records. The log text changed:
+  `Retrying create of` and `Retrying update of` are now
+  `Retrying persistence of`, and `Successfully created` and
+  `Successfully updated` are now `Successfully persisted`. Update any log
+  search or alert that matches the old text.
 * **Request and response content logging (ODS-6893).** With more than one ODS
   database, logged bodies could be written to another ODS database or dropped
   with a buffered appender. The API logs a warning while
@@ -211,9 +228,11 @@ unchanged.
   in the builder passed to `AddApiHttpClients`, or reference the Polly packages
   directly. The API itself has not changed: SDKs built for 7.3.2 continue to
   work with 7.3.3.
-* **Custom ODS forks (ODS-6868).** `DeadlockPolicyHelper.RetryPolicy` is now a
-  `ResiliencePipeline` (Microsoft.Extensions.Resilience), and `EdFi.Ods.Common`
-  no longer references Polly.
+* **Custom ODS forks (ODS-6868, ODS-6942).** `DeadlockPolicyHelper.RetryPolicy`
+  is now a `ResiliencePipeline` (Microsoft.Extensions.Resilience), and
+  `EdFi.Ods.Common` no longer references Polly. `CreateEntity` and
+  `UpdateEntity` no longer retry by themselves; only writes that go through the
+  put pipeline are retried after a deadlock.
 * **Composite types (ODS-6891).** Custom code that implements, calls or
   overrides the composite types must be updated; composite definitions (XML)
   need no changes. `ICompositeItemBuilder.ApplyRootResource` is now

@@ -142,6 +142,16 @@ named **EdFi.OdsApi.Sdk.sln** will be created with the SDK artifacts.
     --url <ODS API Base URL> --key <client key> --secret <client secret>
     ```
 
+    :::note
+
+    The generated SDK expects its base address without a trailing slash. The
+    API advertises its data management URL as `.../data/v3/`; if that value
+    is used as is, the SDK sends requests to `/data/v3//ed-fi/...` and
+    receives 404. Remove the trailing slash before passing the URL to the SDK
+    configuration.
+
+    :::
+
 8. Run the application and you should see the following results:
 
    ```none
