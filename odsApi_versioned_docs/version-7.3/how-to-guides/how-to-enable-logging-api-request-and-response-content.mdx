@@ -11,6 +11,20 @@ database that handled the API call. Furthermore, the duration for which this
 logging can be enabled is limited because it has the potential to generate a
 large amount of data.
 
+:::warning
+
+* Use this only for debugging, and only for a short time. The logged bodies can
+  include student data. They are stored in the ODS database that handled the
+  request and are not purged: limit who can read the table, and delete the
+  entries when done. The API logs a warning while this logging is on.
+* With more than one ODS database (multi-tenancy or ODS instance routes), create
+  the table in every ODS database.
+* Use `RequestResponseContentAppender` only from the
+  `RequestResponseContentLogger` shown on this page; do not attach it to other
+  loggers.
+
+:::
+
 ## Step 1. Create a table for storing the log in the ODS database
 
 Because the content of an API transaction may contain sensitive data, the only
