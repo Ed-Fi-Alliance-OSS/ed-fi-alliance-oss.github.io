@@ -68,10 +68,19 @@ name of the package (e.g., `C:\temp\EdFi.Suite3.RestApi.Databases`).
 
 The basic settings for Microsoft SQL Server deployment are provided in
 configuration.json and the basic settings for PostgreSQL deployment are provided
-in configuration.postgreSQL.json file. If deploying to PostgreSQL, you can
-delete configuration.json file; you can delete configuration.postgreSQL.json
-when deploying to a Microsoft SQL Server. Update the settings in the file to fit
-your needs.
+in configuration.postgreSQL.json file. Update the settings in the file for your
+database engine to fit your needs.
+
+:::warning PostgreSQL deployments
+
+The settings in configuration.postgreSQL.json are used only when the
+installation script is run with `-Engine PostgreSQL` (see the next section).
+Without that parameter the script reads configuration.json: if that file was
+deleted, the script stops with "Cannot index into a null array"; if it was kept,
+the databases are deployed to SQL Server. Keep both files and pass the engine on
+the command line.
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -134,12 +143,30 @@ Import-Module .\Deployment.psm1
 
 Then, execute the following command in PowerShell:
 
-```powershell
-Initialize-DeploymentEnvironment
+<Tabs>
+  <TabItem value="MSSQL" label="SQL Server" default>
+    ```powershell
+    Initialize-DeploymentEnvironment
 
-# Alternatively
-initdev
-```
+    # Alternatively
+    initdev
+    ```
+  </TabItem>
+  <TabItem value="PostgreSQL" label="PostgreSQL">
+    ```powershell
+    Initialize-DeploymentEnvironment -Engine PostgreSQL
+
+    # Alternatively
+    initdev -Engine PostgreSQL
+    ```
+
+    The `-Engine PostgreSQL` parameter makes the script read
+    configuration.postgreSQL.json. The script, and the WebApi and Sandbox Admin
+    installers in the next steps, call `psql -U postgres` on the local machine
+    to check and create the database login, so the `psql` client must be on the
+    `PATH`.
+  </TabItem>
+</Tabs>
 
 ## Step 3. Install WebApi
 

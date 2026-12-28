@@ -70,8 +70,21 @@ name of the package (e.g., `C:\temp\EdFi.Suite3.RestApi.Databases`).
 ### Edit the configuration.json File
 
 There are several settings in the configuration file that are left empty as they
-depend on whether you are opting of SQL Server or PostgreSQL backend. Update the
-settings by consulting the samples provided below.
+depend on whether you are opting of SQL Server or PostgreSQL backend. The
+settings for Microsoft SQL Server are in configuration.json and the settings for
+PostgreSQL are in configuration.postgreSQL.json. Update the settings by
+consulting the samples provided below.
+
+:::warning PostgreSQL deployments
+
+The settings in configuration.postgreSQL.json are used only when the
+installation script is run with `-Engine PostgreSQL` (see [Run Installation
+Script](#run-installation-script)). Without that parameter the script reads
+configuration.json: if that file was deleted, the script stops with "Cannot
+index into a null array"; if it was kept, the databases are deployed to SQL
+Server. Keep both files and pass the engine on the command line.
+
+:::
 
 <Tabs>
   <TabItem value="MSSQL" label="SQL Server" default>
@@ -224,9 +237,23 @@ Import-Module .\Deployment.psm1
 
 Next, execute the following command in PowerShell:
 
-```powershell
-Initialize-DeploymentEnvironment
-```
+<Tabs>
+  <TabItem value="MSSQL" label="SQL Server" default>
+    ```powershell
+    Initialize-DeploymentEnvironment
+    ```
+  </TabItem>
+  <TabItem value="PostgreSQL" label="PostgreSQL">
+    ```powershell
+    Initialize-DeploymentEnvironment -Engine PostgreSQL
+    ```
+
+    The `-Engine PostgreSQL` parameter makes the script read
+    configuration.postgreSQL.json. The script, and the WebApi installer in the
+    next step, call `psql -U postgres` on the local machine to check and create
+    the database login, so the `psql` client must be on the `PATH`.
+  </TabItem>
+</Tabs>
 
 ## Step 3. Install WebApi
 

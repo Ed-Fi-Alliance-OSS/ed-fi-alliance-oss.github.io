@@ -107,6 +107,10 @@ server:
   * **[Microsoft Visual C++ 2015
     Redistributable](https://www.microsoft.com/en-us/download/details.aspx?id=52685).**
     Required by some of the PostgreSQL Binary tools.
+  * **`psql` command line client**, installed with PostgreSQL and available on
+    the `PATH` of the machine where the installers run. The database deployment
+    script and the WebApi and Sandbox Admin installers call `psql -U postgres`
+    on the local machine to check and create the database login.
   * See [PostgreSQL Installation Notes](./postgresql-installation-notes.md) for
     additional information.
 
