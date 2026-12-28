@@ -15,6 +15,209 @@ the Git commit history to find the changes for that specific update.
 
 :::
 
+## Ed-Fi ODS / API v7.3.3 - Release Notes
+
+### Important Epics
+
+* [ODS-6870](https://edfi.atlassian.net/browse/ODS-6870) - Security review remediation (authentication, OAuth, authorization and hardening)
+* [ODS-6905](https://edfi.atlassian.net/browse/ODS-6905) - Align ODS / API to v6.2 Data Standard
+
+### General Improvements & Enhancements
+
+* [ODS-6796](https://edfi.atlassian.net/browse/ODS-6796) - Testing JWT flow: new `initdev -AccessTokenType` parameter to run the API with JWT access tokens locally
+* [ODS-6842](https://edfi.atlassian.net/browse/ODS-6842) - OneRosterVersionUrl should support relative links
+* [ODS-6843](https://edfi.atlassian.net/browse/ODS-6843) - EdFi.SmokeTest.Console uses the data management URL advertised by the API as the SDK base address
+* [ODS-6844](https://edfi.atlassian.net/browse/ODS-6844) - Constrain EdFi.LoadTools.SmokeTest's default random numeric range to within common decimal validation caps
+* [ODS-6867](https://edfi.atlassian.net/browse/ODS-6867) - Update GitHub Actions pins to latest approved versions
+* [ODS-6868](https://edfi.atlassian.net/browse/ODS-6868) - Migrate Ed-Fi-ODS off the direct Polly dependency (v7 to v8)
+* [ODS-6869](https://edfi.atlassian.net/browse/ODS-6869) - New `ApiSettings:DefaultPageSize` setting for requests without `limit` or `pageSize`
+* [ODS-6906](https://edfi.atlassian.net/browse/ODS-6906) - Add Data Standard v6.2 to build matrix
+* [ODS-6907](https://edfi.atlassian.net/browse/ODS-6907) - Bring DS 6.2 changes (1)
+* [ODS-6912](https://edfi.atlassian.net/browse/ODS-6912) - Add ApiClients.InheritsApplicationEducationOrganizations to the EdFi_Admin database
+* [ODS-6919](https://edfi.atlassian.net/browse/ODS-6919) - Bring DS 6.2 changes (2)
+* [ODS-6920](https://edfi.atlassian.net/browse/ODS-6920) - Bring the DS 6.2 Individualized Graduation Plan
+* [ODS-6934](https://edfi.atlassian.net/browse/ODS-6934) - Update GitHub Action versions and NOTICES files
+* [ODS-6941](https://edfi.atlassian.net/browse/ODS-6941) - Update InformationalVersion to 7.3.3
+
+### Bug Fixes
+
+* [ODS-6841](https://edfi.atlassian.net/browse/ODS-6841) - 7.3.2 Docker images krb5 error when token requested
+* [ODS-6845](https://edfi.atlassian.net/browse/ODS-6845) - Swagger.json returns a HTTP 500 when Azure App config has orphaned Tenant entries
+* [ODS-6846](https://edfi.atlassian.net/browse/ODS-6846) - OdsInstanceSelector not found exception
+* [ODS-6862](https://edfi.atlassian.net/browse/ODS-6862) - Many NHibernate timeouts in the 7.3 API
+* [ODS-6863](https://edfi.atlassian.net/browse/ODS-6863) - API 7.3.2 source code build failing
+* [ODS-6864](https://edfi.atlassian.net/browse/ODS-6864) - Microsoft.OpenApi advisory blocks restore for pull requests to main
+* [ODS-6866](https://edfi.atlassian.net/browse/ODS-6866) - RelationshipsWithStudentsOnlyIncludingDeletes fails to exclude Contact identifier, generating redundant join on StudentContactAssociation/StudentParentAssociation deletes
+* [ODS-6871](https://edfi.atlassian.net/browse/ODS-6871) - [Security] With multi-tenancy and the external API client details cache enabled, a token issued by one tenant was accepted by another tenant
+* [ODS-6872](https://edfi.atlassian.net/browse/ODS-6872) - [Security] Identity endpoints may be missing relationship/EdOrg-based authorization
+* [ODS-6873](https://edfi.atlassian.net/browse/ODS-6873) - [Security] Raw exception objects serialized to API clients in IdentitiesControllerBase
+* [ODS-6874](https://edfi.atlassian.net/browse/ODS-6874) - [Security] CORS policy allows any origin/method/header and is applied unconditionally
+* [ODS-6875](https://edfi.atlassian.net/browse/ODS-6875) - [Security] No rate limiting or lockout on POST /oauth/token
+* [ODS-6876](https://edfi.atlassian.net/browse/ODS-6876) - [Security] Client-ID enumeration via timing side-channel on ApiClientAuthenticator
+* [ODS-6877](https://edfi.atlassian.net/browse/ODS-6877) - [Security] Non-constant-time comparison on the plaintext-secret verification path
+* [ODS-6878](https://edfi.atlassian.net/browse/ODS-6878) - Forwarded-headers bitwise-AND bug plus hand-rolled X-Forwarded-\* trust (host-header risk)
+* [ODS-6879](https://edfi.atlassian.net/browse/ODS-6879) - [Security] Build scripts and initdev no longer print keys, secrets and passwords
+* [ODS-6880](https://edfi.atlassian.net/browse/ODS-6880) - \[Bug\]\[Security\] Static mutable HashSet written from a per-request instance constructor in CompositeResourceController
+* [ODS-6881](https://edfi.atlassian.net/browse/ODS-6881) - [Bug] Convert.ToBoolean on raw query-string values throws 500 instead of returning 400
+* [ODS-6882](https://edfi.atlassian.net/browse/ODS-6882) - A changed client secret is now effective on the next token request (previously the old secret could still obtain tokens for up to 15 minutes because of caching)
+* [ODS-6883](https://edfi.atlassian.net/browse/ODS-6883) - [Security] No HTTPS enforcement, HSTS, or security headers in the Kestrel pipeline
+* [ODS-6884](https://edfi.atlassian.net/browse/ODS-6884) - \[Bug\]\[Security\] OAuth token endpoint has multiple RFC 6749 / RFC 7662 conformance gaps
+* [ODS-6885](https://edfi.atlassian.net/browse/ODS-6885) - With JWT access tokens, a token requested with an education organization `scope` now lists only that education organization in its `educationOrganizationId` claim
+* [ODS-6885](https://edfi.atlassian.net/browse/ODS-6885) - The OneRoster `.createput` scope is now granted only when the claim set allows both Create and Update
+* [ODS-6886](https://edfi.atlassian.net/browse/ODS-6886) - [Security] useJoinAuth query parameter lets callers select the authorization SQL strategy; possible unfiltered /partitions path
+* [ODS-6887](https://edfi.atlassian.net/browse/ODS-6887) - [Security] Anonymous, computationally expensive AggregateDependencyController endpoint
+* [ODS-6889](https://edfi.atlassian.net/browse/ODS-6889) - [Security] Unauthenticated log injection via correlation ID header/query value
+* [ODS-6890](https://edfi.atlassian.net/browse/ODS-6890) - \[Bug\]\[Security\] Regex constructed per-request with no timeout on user-supplied 'q' query parameter
+* [ODS-6891](https://edfi.atlassian.net/browse/ODS-6891) - Composite requests and ODS instance selection no longer block request threads while they wait for asynchronous work
+* [ODS-6892](https://edfi.atlassian.net/browse/ODS-6892) - [Bug] MustBeMultipartContent action filter does not actually gate anything
+* [ODS-6893](https://edfi.atlassian.net/browse/ODS-6893) - \[Security\]\[Compliance\] Full request/response bodies (student PII) can be logged to a database table
+* [ODS-6894](https://edfi.atlassian.net/browse/ODS-6894) - \[Bug\]\[Security\] Change Queries authorization uses incorrect boolean grouping across relationship strategies
+* [ODS-6895](https://edfi.atlassian.net/browse/ODS-6895) - Composites apply the authorization filters of flattened references and of the collections under them
+* [ODS-6895](https://edfi.atlassian.net/browse/ODS-6895) - Composites no longer return a 500 error for API clients with more than one namespace prefix
+* [ODS-6896](https://edfi.atlassian.net/browse/ODS-6896) - [Security] 403-before-404 ordering creates a resource-existence oracle
+* [ODS-6897](https://edfi.atlassian.net/browse/ODS-6897) - JWT validation does not set an explicit ClockSkew, leaving the 5-minute default
+* [ODS-6899](https://edfi.atlassian.net/browse/ODS-6899) - Assessment POST failures in API 7.3 with SecurityConfigurationException
+* [ODS-6900](https://edfi.atlassian.net/browse/ODS-6900) - API response invalid hrefs
+* [ODS-6901](https://edfi.atlassian.net/browse/ODS-6901) - Build fails on main: vulnerable System.Security.Cryptography.Pkcs 9.0.4 (NU1902/NU1903)
+* [ODS-6902](https://edfi.atlassian.net/browse/ODS-6902) - Update ASP.NET Core Docker base images to 10.0.13 (CVE-2026-88092, CVE-2026-70188)
+* [ODS-6903](https://edfi.atlassian.net/browse/ODS-6903) - Ed-Fi API Publisher - Reader claim set cannot read the survey resources
+* [ODS-6904](https://edfi.atlassian.net/browse/ODS-6904) - Aggregate data reference corruption
+* [ODS-6911](https://edfi.atlassian.net/browse/ODS-6911) - Generated SDK nuspec declares stale dependencies (RestSharp/Newtonsoft) instead of the generichost ones
+* [ODS-6916](https://edfi.atlassian.net/browse/ODS-6916) - Fix PostgreSQL template package workflows failing on a removed postgresql-client version
+* [ODS-6917](https://edfi.atlassian.net/browse/ODS-6917) - JWT token response scope has a trailing space when an EdOrg scope is requested
+* [ODS-6918](https://edfi.atlassian.net/browse/ODS-6918) - JWT mode returns different 401 error messages than GUID mode
+* [ODS-6927](https://edfi.atlassian.net/browse/ODS-6927) - Unit tests fail on GitHub runners with .NET SDK 11 (double-to-decimal constant conversion)
+* [ODS-6931](https://edfi.atlassian.net/browse/ODS-6931) - SdkGen fails InitDev CI runs when Maven Central returns 429 for openapi-generator-cli
+* [ODS-6936](https://edfi.atlassian.net/browse/ODS-6936) - [Security] Upgrade Microsoft.AspNetCore.Mvc.NewtonsoftJson to 10.0.16 (GHSA-ffhp-5cmr-mj35)
+* [ODS-6938](https://edfi.atlassian.net/browse/ODS-6938) - Docker Test fails on main since the hadolint-action 3.5.0 bump (DL3066)
+* [ODS-6939](https://edfi.atlassian.net/browse/ODS-6939) - Installer packages built December 7 do not load because the AppCommon folder is missing
+* [ODS-6940](https://edfi.atlassian.net/browse/ODS-6940) - WebApi installer and Docker bootstrap still default to Data Standard 6.1, which 7.3.3 does not ship
+* [ODS-6942](https://edfi.atlassian.net/browse/ODS-6942) - Write retried after a deadlock is not saved: the API returns 409, 500 or a false success (to confirm)
+* [ODS-6945](https://edfi.atlassian.net/browse/ODS-6945) - Upgrade log4net to 3.6.0; Ed-Fi-ODS builds fail on NU1902
+* [ODS-6946](https://edfi.atlassian.net/browse/ODS-6946) - After an upgrade from Data Standard 6.1 to 6.2, changes to existing records return 500 when Serialized Data is on (to confirm)
+
+### Behavior Changes
+
+The fixes above change the following behaviors. Unless noted, API responses are
+unchanged.
+
+* **Client secrets and tokens (ODS-6882, ODS-6871, ODS-6876, ODS-6877).** A
+  changed secret takes effect on the next token request, and the previous secret
+  can no longer be used to obtain tokens. Deleted tokens and changes to a
+  client's claim set or education organizations take effect within
+  `ApiSettings:Caching:ApiClientDetails:AbsoluteExpirationSeconds` (default
+  900). With the external cache, cache keys now hold a hash of the token;
+  entries written by earlier versions are no longer read and expire on their
+  own, and nodes that share one Redis should be upgraded together. Each ODS /
+  API deployment needs its own Redis server or database; tenants of one
+  multi-tenant deployment can share it. A token request for an unknown
+  `client_id`, or for a client whose secret is not hashed yet, now takes about
+  as long as one with a wrong secret (one PBKDF2 hash). Secrets that are not
+  hashed are compared in constant time, and the warning logged when a secret
+  fails verification now names `ConstantTimeUnhashedSecretVerifier` instead of
+  `SecureHashAwareSecretVerifier`.
+* **Token endpoint (ODS-6875, ODS-6884, ODS-6917, ODS-6918).** An opt-in rate
+  limit, `ApiSettings:TokenRateLimit`, returns 429 Too Many Requests with a
+  `Retry-After` header when a client IP address or a `client_id` is over its
+  limit. With JWT access tokens, the token response `scope` no longer ends with
+  a space, and 401 responses carry the same messages as with GUID tokens:
+  "Unknown Authorization header scheme.", "Missing Authorization header bearer
+  token value." and "Invalid token". Token validation details (IDX messages)
+  are no longer returned.
+* **JWT access tokens (ODS-6885, ODS-6897).** A token requested with an
+  education organization `scope` lists only that education organization in its
+  `educationOrganizationId` claim. The OneRoster `.createput` scope is granted
+  only when the claim set allows both Create and Update; the claim sets that
+  ship with the ODS / API grant only Read on these resources. An expired token
+  is rejected 30 seconds after it expires (`Security:Jwt:ClockSkewSeconds`)
+  instead of 5 minutes, and a token that is not valid yet is logged as a
+  warning that points to the servers' clocks.
+* **Reverse proxies and headers (ODS-6878, ODS-6874, ODS-6883).** Forwarded
+  headers are handled by the ASP.NET Core forwarded headers middleware. When
+  `ApiSettings:UseReverseProxyHeaders` is true, the client IP is taken from
+  `X-Forwarded-For`, the original headers are moved to `X-Original-*`, and a
+  proxy that sends `X-Forwarded-Host` without `X-Forwarded-Port` now yields
+  URLs on port 443 or 80 by scheme. `ApiSettings:KnownProxies` and
+  `ApiSettings:KnownNetworks` restrict which proxies are trusted.
+  `ApiSettings:CorsAllowedOrigins` restricts cross-origin requests; the CORS
+  policy was renamed from `_development_` to `EdFiOdsApiCorsPolicy`. The API
+  adds `X-Content-Type-Options: nosniff` and `X-Frame-Options: SAMEORIGIN`
+  itself, and the EdFi.Ods.WebApi web.config no longer adds `X-Frame-Options`
+  or `X-XSS-Protection`.
+* **Query parameters (ODS-6881, ODS-6886, ODS-6889, ODS-6890).**
+  `allowSmallPartitions` on the partitions endpoints accepts `true` and `false`
+  in any casing; any other value returns 400 instead of 500. The undocumented
+  `useJoinAuth` query parameter is ignored on GET all and partitions requests;
+  no setting replaces it. A client-supplied correlation id is kept only if it
+  has at most 64 characters and no control or line separator characters;
+  otherwise the API uses a new GUID. The `q` query parameter is matched with a
+  1-second timeout, and a value that takes longer returns 400.
+* **Composites (ODS-6895, ODS-6891).** Flattened references are authorized for
+  each row. When the client is not authorized to read the referenced row, the
+  flattened reference returns only its key fields, its other fields (including
+  `id`) are left out or returned as null, and the collections under it are
+  returned as empty arrays. For a person reference the UniqueId is a key field,
+  so it is still returned. Rows, paging and counts are unchanged, and clients
+  without filters on the referenced resources get the same responses as before.
+  If a UniqueId-to-USI lookup fails during a composite request, the error
+  response reflects the original exception instead of a generic wrapped one.
+* **Other endpoints (ODS-6873, ODS-6887).** When the identity service fails,
+  the Identities endpoints still return 502, now with a generic message in the
+  usual error response; the exception goes to the API log. The dependencies
+  endpoint builds each response once and keeps it until the API restarts; it
+  stays anonymous.
+* **Request and response content logging (ODS-6893).** With more than one ODS
+  database, logged bodies could be written to another ODS database or dropped
+  with a buffered appender. The API logs a warning while
+  `ApiSettings:LogRequestResponseContentForMinutes` is on. Operators who used
+  this setting with several ODS databases should check and purge the content
+  table in each one.
+* **EdFi_Admin database (ODS-6912).** `dbo.ApiClients` has a new column,
+  `InheritsApplicationEducationOrganizations` (BIT / BOOLEAN, NOT NULL, default
+  true), used by ODS Admin API 3 to tell whether a client inherits its
+  Application's education organizations or is narrowed to its own. The ODS /
+  API does not read it. Existing clients get the default.
+* **Build scripts (ODS-6796, ODS-6879, ODS-6931).** `initdev` accepts
+  `-AccessTokenType guid|jwt`. `initdev`, the build scripts, the test harness
+  and the database deployment scripts print `***` instead of passwords, keys,
+  secrets and tokens. SdkGen retries the openapi-generator-cli download when
+  Maven Central returns 429 or a server error, accepts `--cli-download-url` to
+  download it from another server, and `initdev` stops with SdkGen's own error
+  when it fails.
+
+### Custom Code and SDK Consumers
+
+* **Generated SDK (ODS-6868, ODS-6911).** The SDK packages
+  (`EdFi.Suite3.OdsApi.Sdk.Standard.*` and
+  `EdFi.Suite3.OdsApi.TestSdk.Standard.*`) no longer depend on RestSharp,
+  Newtonsoft.Json, JsonSubTypes or Polly, and now declare
+  Microsoft.Extensions.Http, Microsoft.Extensions.Hosting and
+  Microsoft.Net.Http.Headers. Consumers that used RestSharp, Newtonsoft.Json or
+  JsonSubTypes through the SDK package must reference them directly. The
+  generated SDK no longer includes the Polly-based `AddRetryPolicy`,
+  `AddTimeoutPolicy` and `AddCircuitBreakerPolicy` extension methods on
+  `IHttpClientBuilder`. If your client used these helpers, reference
+  Microsoft.Extensions.Http.Resilience and call `AddStandardResilienceHandler()`
+  in the builder passed to `AddApiHttpClients`, or reference the Polly packages
+  directly. The API itself has not changed: SDKs built for 7.3.2 continue to
+  work with 7.3.3.
+* **Custom ODS forks (ODS-6868).** `DeadlockPolicyHelper.RetryPolicy` is now a
+  `ResiliencePipeline` (Microsoft.Extensions.Resilience), and `EdFi.Ods.Common`
+  no longer references Polly.
+* **Composite types (ODS-6891).** Custom code that implements, calls or
+  overrides the composite types must be updated; composite definitions (XML)
+  need no changes. `ICompositeItemBuilder.ApplyRootResource` is now
+  `ApplyRootResourceAsync`; `ICompositeDefinitionProcessor.Process` is now
+  `ProcessAsync`, returns a `Task`, and its result type is no longer covariant;
+  `ICompositeResourceResponseProvider.Get` is now `GetAsync`; and
+  `CompositeResourceController.Get()` now returns `Task<IActionResult>`, so an
+  override must change its return type.
+* **Removed filter (ODS-6892).** The `MustBeMultipartContent` action filter
+  (`EdFi.Ods.Api.Filters`) was removed. Custom code that referenced it must
+  remove the reference.
+* **CORS policy name (ODS-6874).** Custom code or plugins that referenced the
+  `_development_` CORS policy must use `EdFiOdsApiCorsPolicy`.
+
 ## Ed-Fi ODS / API v7.3.2 - Release Notes
 
 ### Important Epics
@@ -70,7 +273,6 @@ the Git commit history to find the changes for that specific update.
 * ODS-6741 - .NET Security Feature Bypass Vulnerability (CVE-2025-55315).
 
 * ODS-6747 - Program Association child item references return default uuid (only 0s) links.
-  
 
 ## Ed-Fi ODS / API v7.3-patch2 - Release Notes
 
