@@ -86,10 +86,19 @@ log4net.development.config or log4net.config.
 
 :::info
 
-By default, only requests that result in an exception are logged. To log the
-request/response content of all calls to the web API, change `<threshold
-value="ERROR" />` to `<threshold value="INFO" />` in both of the places it
-appears in the log4net configuration.
+With the configuration below, only requests that result in an exception are
+logged. With `INFO`, only responses with status 400 or higher are logged. To
+log the successful calls as well, set `DEBUG` in both places: the `<level>` of
+the `RequestResponseContentLogger` logger and the `<threshold>` of the
+`RequestResponseContentAppender` appender.
+
+:::
+
+:::note
+
+Only requests whose path starts with `/data` or `/composites` are logged. When
+the route includes a school year (for example `/2025/data/v3/...`) or a tenant,
+nothing is logged, and the API does not log its warning about this setting.
 
 :::
 

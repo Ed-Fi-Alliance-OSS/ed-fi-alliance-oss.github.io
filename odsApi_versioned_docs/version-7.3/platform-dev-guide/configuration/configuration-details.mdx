@@ -584,7 +584,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: Security:AccessTokenType</td>
     <td>guid</td>
-    <td>Configures the type of access token issued by the API. By default, the APIuses legacy `guid`-based access tokens. Set this value to `jwt` enable issuance and validation of JWT-based OAuth 2.0 access tokens.</td>
+    <td>Configures the type of access token issued by the API. By default, the API uses legacy `guid`-based access tokens. Set this value to `jwt` to enable issuance and validation of JWT-based OAuth 2.0 access tokens. With `jwt`, the token lists every education organization of the client (about 16 characters each), so a client with many education organizations gets a large token that can exceed the header size limit of the web server or reverse proxy, which then answers 400 before the request reaches the API (with default limits, nginx accepted a client with 250 education organizations and rejected one with 500; IIS accepted 500 and rejected 1000). To avoid it, request the token with `scope=<EducationOrganizationId>`: the token then contains only that education organization. A OneRoster scope does not reduce the token size.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
