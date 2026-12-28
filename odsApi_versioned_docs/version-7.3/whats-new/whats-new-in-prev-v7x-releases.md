@@ -11,6 +11,32 @@ v7.x suite of releases and provides links to additional documentation.
 
 Detail about each change follows.
 
+## Improvements & Enhancements - Version v7.3.2
+
+### Data Model Changes
+
+Ed-Fi ODS / API v7.3.2 adds [Ed-Fi Data Standard
+v6.1](/reference/data-exchange/data-standard/) implementation, with no breaking
+changes from the previous Data Standard v6.0. Additionally, Ed-Fi ODS / API
+v7.3.2 continues to support implementations of Ed-Fi Data Standard v5.2 and
+v4.0.
+
+### Ed-Fi OneRoster Service Integration
+
+Ed-Fi ODS / API v7.3.2 introduces the Ed-Fi OneRoster service, a new optional
+platform feature that exposes rostering data from the ODS using the 1EdTech
+OneRoster® 1.2 specification. The service is deployed separately, reads from
+database tables and views on the Ed-Fi ODS, and uses the same OAuth 2.0 key and
+secret and the same claims-based authorization as the ODS / API. Refer to
+[OneRoster Feature](./../platform-dev-guide/features/oneroster.md) and [How To:
+Enable OneRoster with the Ed-Fi ODS /
+API](./../how-to-guides/how-to-oneroster-with-the-ed-fi-ods-api.md) for details.
+
+### MetaEd IDE v4.7
+
+Implementing extensions in Ed-Fi ODS / API v7.3.2 requires implementers to
+update to MetaEd IDE v4.7 or higher.
+
 ## Improvements & Enhancements - Version v7.3.1
 
 ### Data Model Changes
