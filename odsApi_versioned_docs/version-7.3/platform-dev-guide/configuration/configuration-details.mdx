@@ -326,7 +326,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: ApiSettings:KnownProxies</td>
     <td>`["10.0.0.5"]`</td>
-    <td>Default: empty list. IP addresses of the reverse proxies trusted to send `X-Forwarded-*` headers when `UseReverseProxyHeaders` is true; headers on requests from any other address are ignored. When neither `KnownProxies` nor `KnownNetworks` is set, headers are accepted from any address, as in earlier versions. Setting at least one is recommended so clients cannot spoof the host name, scheme or port the API uses in its URLs. In Docker, use an environment variable such as `ApiSettings__KnownProxies__0=10.0.0.5`. An invalid value prevents the API from starting (only when `UseReverseProxyHeaders` is true). In IIS, this setting works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
+    <td>Default: empty list. IP addresses of the reverse proxies trusted to send `X-Forwarded-*` headers when `UseReverseProxyHeaders` is true; headers on requests from any other address are ignored. When neither `KnownProxies` nor `KnownNetworks` is set, headers are accepted from any address, as in earlier versions. Setting at least one is recommended so that only trusted proxies can set the host name, scheme and port the API uses in its URLs. In Docker, use an environment variable such as `ApiSettings__KnownProxies__0=10.0.0.5`. An invalid value prevents the API from starting (only when `UseReverseProxyHeaders` is true). In IIS, this setting works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
@@ -344,7 +344,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>:new: ApiSettings:TokenRateLimit<br/>:Enabled</p></td>
     <td>false</td>
-    <td>Default: false. When true, the API limits requests to `/oauth/token` per client IP address and failed client authentications per `client_id`. A request over either limit gets 429 Too Many Requests with a `Retry-After` header, before the secret is checked. A limit clears when its window ends; there is no lockout. The limits are kept in memory by each API instance. When false, the three settings below have no effect. In Docker, use environment variables such as `ApiSettings__TokenRateLimit__Enabled=true`. Behind a reverse proxy, set `UseReverseProxyHeaders` to true and set `KnownProxies` or `KnownNetworks`; otherwise a client can choose its own `X-Forwarded-For` address and avoid the IP limit, and the API logs a warning at startup. In IIS, the per-IP limit works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
+    <td>Default: false. When true, the API limits requests to `/oauth/token` per client IP address and failed client authentications per `client_id`. A request over either limit gets 429 Too Many Requests with a `Retry-After` header, before the secret is checked. A limit clears when its window ends; there is no lockout. The limits are kept in memory by each API instance. When false, the three settings below have no effect. In Docker, use environment variables such as `ApiSettings__TokenRateLimit__Enabled=true`. Behind a reverse proxy, set `UseReverseProxyHeaders` to true and set `KnownProxies` or `KnownNetworks`; otherwise the per-IP limit cannot identify the client reliably, and the API logs a warning at startup. In IIS, the per-IP limit works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
@@ -482,7 +482,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>ApiSettings:Services<br/>:Redis:Configuration</p></td>
     <td>Example: [see this document](https://stackexchange.github.io/StackExchange.Redis/Configuration.html)</td>
-    <td>When `ExternalCacheProvider=="Redis"` , provide the connection string information here. Default: an empty string. Each ODS / API deployment needs its own Redis server or its own Redis database (for example `defaultDatabase=1` in the connection string). Cache entries are not separated by deployment, so two separate deployments that share one Redis database can accept each other's access tokens. Tenants of one multi-tenant deployment can safely share it.</td>
+    <td>When `ExternalCacheProvider=="Redis"` , provide the connection string information here. Default: an empty string. Each ODS / API deployment needs its own Redis server or its own Redis database (for example `defaultDatabase=1` in the connection string). Cache entries are not separated by deployment, so separate deployments must not share one Redis database. Tenants of one multi-tenant deployment can share it.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>

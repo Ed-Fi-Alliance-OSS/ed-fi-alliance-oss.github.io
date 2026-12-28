@@ -44,13 +44,13 @@ Until a MetaEd IDE release includes it, add the Data Standard v6.2 model from th
 [Ed-Fi-Model](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Model) repository to
 your MetaEd workspace, as described in the extension how-to guides.
 
-### Security Hardening
+### Authentication and Authorization Improvements
 
-Ed-Fi ODS / API v7.3.3 includes the fixes from a security review of
-authentication, OAuth, authorization and hardening. Most of them change no
-behavior for API clients. The ones that do are listed under _Behavior Changes_
-in the [Release Notes](./release-notes.md), together with the changes that
-affect custom code and SDK consumers. Highlights:
+Ed-Fi ODS / API v7.3.3 includes a set of improvements to authentication, OAuth,
+authorization and request handling. Most of them change no behavior for API
+clients. The ones that do are listed under _Behavior Changes_ in the [Release
+Notes](./release-notes.md), together with the changes that affect custom code
+and SDK consumers. Highlights:
 
 * A changed client secret takes effect on the next token request. Deleted
   tokens and changes to a client's claim set or education organizations take
