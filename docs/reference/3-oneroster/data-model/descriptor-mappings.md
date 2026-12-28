@@ -197,7 +197,7 @@ unmapped values differently:
 | `RaceDescriptor` | Left join plus `array_remove(..., null)` | Unmapped race values are dropped from the student's race array. If all of a student's race values are unmapped, every race boolean is `'false'` and `demographicRaceTwoOrMoreRaces = 'false'`. The student is still returned. |
 | `StaffClassificationDescriptor` | Left join plus `coalesce(..., 'teacher')` when the staff member has any `staffSectionAssociation` | If the staff member has any section assignment, their role defaults to `'teacher'` when unmapped. If they have no section assignment and no mapped classification, **they are filtered out of `/users`**. |
 | `ClassroomPositionDescriptor` | Not consumed | No effect. See the warning above. |
-| `StudentIdentificationSystemDescriptor`, `StaffIdentificationSystemDescriptor` | Inner join with `mappedvalue = 'TRUE'`, skipping values that also have a `FALSE` row | The code is left out of `userIds`. The person is still returned, and `userIds` still starts with their Ed-Fi unique ID. Locally-added identification systems stay hidden until they are mapped to `TRUE`. A value mapped to both `TRUE` and `FALSE` is hidden. |
+| `StudentIdentificationSystemDescriptor`, `StaffIdentificationSystemDescriptor` | Inner join with `mappedvalue = 'TRUE'`, skipping values that also have a `FALSE` row | The code is left out of `userIds`. The person is still returned, and `userIds` still starts with their Ed-Fi unique ID. Locally-added identification systems stay hidden until they are mapped to `TRUE`. For a value mapped to both, see [Allowing or hiding an identification system](#staffidentificationsystemdescriptor-15-shipped-entries). |
 
 :::warning
 
@@ -280,8 +280,8 @@ ON CONFLICT DO NOTHING;
 ```
 
 Return the codes of a locally-added student identification system
-`Badge` in `userIds`. Read the warning under
-_`StaffIdentificationSystemDescriptor`_ first:
+`Badge` in `userIds`. Read [the warning about write access](#staffidentificationsystemdescriptor-15-shipped-entries)
+first:
 
 ```sql
 INSERT INTO edfi.descriptormapping
@@ -301,8 +301,9 @@ To change what a value maps to, update its existing row. Don't insert a
 second row with a different `mappedvalue`: the table's primary key
 includes `mappedvalue`, so `ON CONFLICT DO NOTHING` adds the second row
 instead of replacing the first, and the value then maps to both. For
-identification systems, a value mapped to both is treated as `FALSE`, so
-a duplicate row hides the codes rather than exposing them.
+identification systems, a duplicate row hides the codes rather than
+exposing them (see
+[Allowing or hiding an identification system](#staffidentificationsystemdescriptor-15-shipped-entries)).
 
 For example, stop returning students' `District` codes in `userIds`:
 
@@ -336,8 +337,8 @@ HAVING count(*) > 1;
 
 ### Applying changes
 
-After inserting new `descriptormapping` rows, refresh the OneRoster
-views so the new mapping takes effect.
+After inserting or updating `descriptormapping` rows, refresh the
+OneRoster views so the change takes effect.
 
 On PostgreSQL, run the refresh via pg-boss, or manually:
 
@@ -346,11 +347,13 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY oneroster12.<view_name>;
 ```
 
 On Microsoft SQL Server, run the refresh procedure for the affected
-entity, or run `sp_refresh_all`:
+entity, or run `sp_refresh_all`. `sp_refresh_all` skips the run when a
+full refresh finished in the last 10 minutes, so pass `@ForceRefresh = 1`
+to apply a change straight away (for example, to hide a system):
 
 ```sql
 EXEC oneroster12.sp_refresh_<table_name>;
-EXEC oneroster12.sp_refresh_all;
+EXEC oneroster12.sp_refresh_all @ForceRefresh = 1;
 ```
 
 See [Configuration](../configuration/readme.mdx) for the scheduled
