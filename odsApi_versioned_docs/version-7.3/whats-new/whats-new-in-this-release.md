@@ -24,7 +24,10 @@ Individualized Graduation Plan domain. For more information, refer to [What's
 New in Data Standard v6](/reference/data-exchange/data-standard/whats-new/).
 Additionally, Ed-Fi ODS / API v7.3.3 continues to support implementations of
 Ed-Fi Data Standard v5.2 and v4.0. Data Standard v6.1 is not included in this
-release; it was shipped with v7.3.2.
+release; it was shipped with v7.3.2. Hosts that run v7.3.2 with Data Standard
+v6.1 must upgrade their ODS databases to v6.2; refer to [Upgrading an Existing
+ODS from Data Standard 6.1 to
+6.2](./../technical-articles/upgrading-an-ods-from-data-standard-61-to-62.md).
 
 The `initdev` script, the WebApi installer and the Docker images default to
 Data Standard v6.2. Extension projects must provide their artifacts under a
