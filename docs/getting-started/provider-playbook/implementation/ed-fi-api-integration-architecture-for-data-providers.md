@@ -20,6 +20,8 @@ A data provider, such as a student information system (SIS) or an assessment pla
 
 The same pattern works with ODS/API 7.x and with Ed-Fi API v8. A few client details differ; see [ODS/API 7.x and Ed-Fi API v8](#odsapi-7x-and-ed-fi-api-v8).
 
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi technology. If you're new to them, start with the [Ed-Fi Technology Suite Overview](/reference/technology-suite), [Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started) and [Tutorial: Interacting with an Ed-Fi API](/reference/data-exchange/tutorial).
+
 If you are new to the Ed-Fi API, start with [Getting Started with APIs](./getting-started-with-apis/readme.md), which covers what an Ed-Fi API is, the prerequisites, and a hands-on tutorial. For the concepts behind this pattern, and other related pages, see [Related Pages](#related-pages).
 
 ## Background
