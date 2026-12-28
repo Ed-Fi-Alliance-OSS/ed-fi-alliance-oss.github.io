@@ -1,13 +1,16 @@
+---
+sidebar_position: 12
+---
+
 # CloudWatch Configuration
 
-Enables management of individual connection settings with encryption support for
-securely storing keys and secrets in the
-[AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html).
+Sends the API Publisher logs to
+[Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html).
 
 ## Configure AWS SDK
 
 Ensure that the AWS SDK has the necessary
-[configured AWS credentials](https://docs.aws.amazon.com/sdk-for-net/latest/developer-guide/net-dg-config-creds.html).
+[configured AWS credentials](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/creds-assign.html).
 
 ## Configure API Publisher
 
@@ -15,9 +18,13 @@ Configure the AWS log storage parameters in the configuration file.
 
 ![Cloudwatch configuration](img/docker/logging-cloudwatch-configuration.png)
 
-Export AWS credentials to consume AWS parameters store inside the container
+When the API Publisher runs in a container, export the AWS credentials inside it:
 
-![Setup AWS credentials](img/docker/setup-aws-credentials.png)
+```sh
+export AWS_ACCESS_KEY_ID="<access key id>"
+export AWS_SECRET_ACCESS_KEY="<secret access key>"
+export AWS_SESSION_TOKEN="<session token>"
+```
 
 ## Looking for a different output format?
 

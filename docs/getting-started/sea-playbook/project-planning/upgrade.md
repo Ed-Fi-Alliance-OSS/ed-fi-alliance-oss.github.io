@@ -4,12 +4,10 @@
 
 This knowledge base article attempts to provide an overview of the decision-making process for upgrading, including considerations for downstream impacts and communicating with the technical providers and districts.
 
-This article assumes prerequisite knowledge from:
-
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/learn/course/external/view/elearning/50/ed-fi-101-welcome-to-ed-fi)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/learn/course/external/view/elearning/51/ed-fi-102-introduction-to-ed-fi-technology-suite)
-
-If you have not already completed these courses, we recommend doing so before attempting to digest the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
 
 ## Considerations for Planning an Upgrade
 
@@ -18,7 +16,7 @@ If you have not already completed these courses, we recommend doing so before at
 There are many different reasons for upgrading your Ed-Fi Technology Suite Installation; they can be divided into three categories:
 
 * Alignment with Ed-Fi Alliance  
-  * As of the writing of this article, each major release is supported by the Alliance for three school years after release. You can always check the following link for the most up to date information on release cadences: [Ed-Fi Release Cadence](/reference/roadmap/cadence/).  Upgrading between sequential major releases means a smaller number of changes than waiting until the release is out of support before upgrading.
+  * Each major release is supported by the Alliance for a limited number of school years. See [Ed-Fi Technology Suite Supported Versions](/reference/roadmap/supported-versions) for the current support status of each version, and [Ed-Fi Release Cadence](/reference/roadmap/cadence/) for release timing.  Upgrading between sequential major releases means a smaller number of changes than waiting until the release is out of support before upgrading.
 * Technology and Security Enhancements
   * With each major release there are improvements and enhancements made to the system which provide better performance, improved security and/or technology upgrades.  Upgrading ensures your system continues to perform at scale and maintain the highest level of data security.
 * Updated Data Standards and Technology Partner Alignment  
@@ -63,7 +61,7 @@ Once your project plan is in place, ensure effective communication with all stak
 
 Many factors go into determining an appropriate timeline; we provided general guidelines here for you to build from.  We always recommend that you look at the pre-release date of the version you are planning to upgrade to and then build your timeline around that.  For this article's purposes, we will use August as the pre-release date and build our timeline from there.  It is important to note that this is a general guideline, and you should always work with your technology providers to understand the scope of the upgrade and if it may need more or less time than this example.  Refer to the following diagram for the four phases of the project timeline:  
 
-![Example Project Timeline](https://edfi.atlassian.net/wiki/download/thumbnails/73072649/Screenshot%202024-02-06%20at%209.06.01%20PM.png?version=1&modificationDate=1714405020787&cacheVersion=1&api=v2&width=1280&height=261)
+![Example Project Timeline](https://edfidocs.blob.core.windows.net/$web/img/getting-started/sea-playbook/project-planning/Screenshot%202024-02-06%20at%209.06.01%20PM.png)
 
 ## Project Planning and Preparation
 

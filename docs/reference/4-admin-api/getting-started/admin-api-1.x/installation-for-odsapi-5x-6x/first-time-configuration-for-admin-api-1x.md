@@ -20,7 +20,7 @@ is enabled in appsettings and view the web-based documentation.
 }
 ```
 
-![Swagger](https://odsassets.blob.core.windows.net/public/docs.ed-fi.org/reference/4-admin-api/img/installation-v1/image2022-8-3_17-32-20.png)
+![Swagger](https://edfidocs.blob.core.windows.net/$web/img/reference/admin-api/image-2023-9-18_13-54-38.png)
 
 ## 2\. Create the First API Client
 
@@ -54,7 +54,7 @@ After registering the client, verify it was created by retrieving an
 authorization token.
 
 ```shell
-curl -X POST https://your-admin-api/connect/token-H "Content-Type: application/x-www-form-urlencoded" -d "client_id=YourClientId&client_secret=YourClientSecret&grant_type=client_credentials"
+curl -X POST https://your-admin-api/connect/token -u YourClientId:YourClientSecret -H "Content-Type: application/x-www-form-urlencoded" -d "grant_type=client_credentials"
 ```
 
 This should return a JSON result including a bearer token. Note that the above
@@ -83,7 +83,7 @@ of the error that will display using self-signed certificates.  The ASP.NET Cor
 client does not trust these certificates by default and this parameter will
 allow development environments to continue with self-signed certificates.
 
-![Self-Signed Certificates](https://odsassets.blob.core.windows.net/public/docs.ed-fi.org/reference/4-admin-api/img/installation-v1/image-2023-6-22_17-44-17.png)
+![Self-Signed Certificates](https://edfidocs.blob.core.windows.net/$web/img/reference/admin-api/image-2023-6-22_17-44-17.png)
 
 Example below:
 

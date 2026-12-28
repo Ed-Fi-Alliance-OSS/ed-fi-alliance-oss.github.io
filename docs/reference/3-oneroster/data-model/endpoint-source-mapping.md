@@ -16,7 +16,9 @@ model and token validation details.
 
 All endpoints accept the OneRoster v1.2 query parameters `limit`
 (default 100), `offset` (default 0), `sort`, `orderBy`, `filter`,
-and `fields`.
+and `fields`. See [Pagination](../using-the-api/pagination.md) and
+[Filtering and sorting](../using-the-api/filtering-and-sorting.md)
+for the rules and the fields each endpoint can filter on.
 
 ## Endpoints
 

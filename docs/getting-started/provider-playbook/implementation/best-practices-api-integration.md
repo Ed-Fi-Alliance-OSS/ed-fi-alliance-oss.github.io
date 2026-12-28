@@ -33,7 +33,22 @@
   * The API is usually a shared resource and if many clients overuse the API, performance can degrade. It helps all clients when each client minimizes API usage.
   * The Ed-Fi API data model is high normalized, so is usually not optimized for application data usage. This means that there are generally more calls to the API than would be required by a de-normalized, application-specific data model.
 * Clients should use the API for data transfer to their own application datastore, then use that local database as the product backend, per the diagram below.
-![Data Flow Consumer Applications](https://edfi.atlassian.net/wiki/download/attachments/23700360/API%20data%20flow%20-%20Data%20Consumer%20Applications.png?api=v2)
+![Data Flow Consumer Applications](https://edfidocs.blob.core.windows.net/$web/img/getting-started/provider-playbook/implementation/API%20data%20flow%20-%20Data%20Consumer%20Applications.png)
 _Recommended pattern for usage of the Ed-Fi API by a data consuming application_
 
 * For clients retrieving data from the ODS/API, use Change Queries when available to optimize the data retrieval process. For more information, see [Using the Changed Record Queries](/reference/ed-fi-api/client-developers-guide/using-the-changed-record-queries)
+
+## Independent Security Review
+
+* Have your integration, and the product around it, reviewed by an independent third-party security reviewer before go-live and again after significant changes. Ed-Fi certification and badges test conformance to the Data Standard and best practices; they are not an attestation of your product's security. Ed-Fi does not endorse specific reviewers or standards.
+* A review can help you:
+  * Find issues your own team may overlook, such as credential handling, over-broad access scoping, tenant isolation gaps, and sensitive data in logs.
+  * Verify that the practices in this playbook are implemented in the shipped product, not only intended in the design.
+  * Show agencies and districts, who often ask for evidence of security posture during procurement, that student data is protected.
+  * Fix problems before go-live, when they are far cheaper to address.
+* Skipping a review puts you at risk of:
+  * Exposing student data (PII), with the FERPA and state privacy law consequences that follow.
+  * Leaking one district's data to another in a multi-district product.
+  * Compromising stored credentials, which can open the APIs of many agencies at once.
+  * Assuming an Ed-Fi credential covers security when it does not.
+  * Contract termination, reputational damage, and lost sales when agencies require security evidence.

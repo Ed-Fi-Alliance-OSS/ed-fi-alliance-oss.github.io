@@ -8,6 +8,9 @@ This section covers the essential information and provides links to additional
 detail and how-to information. A few key concepts you'll find throughout this
 section are discussed below.
 
+For a plain-language overview written for non-technical readers, see [How Ed-Fi
+API Platforms Secure Student Data](/reference/ods-api-platform/security-overview).
+
 ## Authentication via OAuth2
 
 The Ed-Fi API uses OAuth 2.0 Client Credentials Grant Flow for authentication.
@@ -73,11 +76,13 @@ and easy to understand once implemented.
 
 ## Vendors and Applications
 
-As noted above, two-legged OAuth2 authentication grants access at the client
-application level. Throughout this documentation (and the solution), we use the
+As noted above, two-legged OAuth2 authentication grants access at the API
+client level. Throughout this documentation (and the solution), we use the
 term "Vendor" to describe an organization that hosts or owns client systems, and
 "Application" to describe an actual client system. Vendors are associated with
-one or more applications. Each application is issued an OAuth key and secret.
+one or more applications. OAuth keys and secrets belong to API clients, and
+each API client belongs to an application. An application can have several API
+clients, or none until one is added.
 
 Vendors, applications, and API clients are managed through the Configuration
 Service API. The [Security Configuration Data

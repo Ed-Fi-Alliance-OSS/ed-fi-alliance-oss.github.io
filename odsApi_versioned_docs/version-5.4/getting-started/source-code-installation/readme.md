@@ -86,8 +86,6 @@ The instructions below are based on the Visual Studio 2022 Community Installer.
 After installing, check the **Visual Studio Start Page** and **Windows Update** for Visual Studio updates.
 :::
 
-![Visual Studio Installer](https://api.media.atlassian.com/file/0f287731-920b-4267-b2e9-5913118f2043/image?mode=full-fit&client=2be2a89a-89cc-49e5-a06e-a8e454f2fb83&token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIyYmUyYTg5YS04OWNjLTQ5ZTUtYTA2ZS1hOGU0NTRmMmZiODMiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpmaWxlOjBmMjg3NzMxLTkyMGItNDI...)
-
 ### PostgreSQL Installation (Optional)
 
 #### PostgreSQL Visualization Tool
@@ -416,7 +414,7 @@ To set the Startup Projects:
 * The solution builds and starts each of the projects that were added to the startup projects list. Each web application starts an instance of IIS Express. By default, the websites are configured according to the following table:
 
 | Website | Project | URL |
-|---------|---------|-----|
+| --------- | --------- | ----- |
 | Ed-Fi ODS API | EdFi.Ods.WebApi | [http://localhost:54746/](http://localhost:54746/) |
 | Sandbox Administration | EdFi.Ods.SandboxAdmin | [http://localhost:38928/](http://localhost:38928/) |
 | Ed-Fi ODS API Documentation | EdFi.Ods.SwaggerUI | [http://localhost:56641/](http://localhost:56641/) |

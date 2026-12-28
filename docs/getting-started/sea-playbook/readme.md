@@ -12,21 +12,66 @@ Welcome to the Ed-Fi State Education Agencies (SEAs) - Implementation Playbook (
 
 The intended audience for the SEA Playbook is leadership of state data efforts. The Playbook explains the problems Ed-Fi is solving for states and how data modernization efforts can unlock statewide opportunity to support schools, teachers and students.
 
+## Where Should a State Education Agency Start?
+
+Most states start by deciding what they want to do with the Ed-Fi Data Standard, then
+choosing an implementation approach and planning a pilot.
+
+### Typical SEA Use Cases
+
+* **State reporting and data collection.** Collect enrollment, program, and
+  assessment data from districts through the Ed-Fi API, with validation as data
+  arrives, instead of file-based submissions.
+* **Funding and accountability.** Show districts how their enrollment data feeds
+  state funding calculations and accountability results, so they can catch
+  problems before results are final.
+* **Assessment integration.** Assessment vendors connect once, statewide,
+  instead of district by district.
+* **Returning data to districts.** Student records that follow students between
+  schools, early warning systems, and timely alerts to counselors.
+* **Special populations and programs.** Special education, English learners,
+  early childhood, and dual enrollment.
+* **Research and analytics.** Analysis-ready statewide datasets, including
+  feeding a CEDS data warehouse.
+
+For state examples, see
+[Impact](./ed-fi-overview-and-implementation-playbook.md#impact) in the
+playbook.
+
+### First Steps
+
+1. **Choose an implementation approach:** Reporting Only, Data Hub Only, or
+   Reporting + Data Hub. The playbook recommends Reporting + Data Hub where a
+   strong education service agency (ESA) model exists. See [Implementation
+   Approaches](./ed-fi-overview-and-implementation-playbook.md#implementation-approaches).
+2. **Plan the project.** Assemble internal and external expertise, issue an RFP
+   if you will use a managed service provider, design the pilot, map state data
+   to the Ed-Fi Data Standard, and start communicating with districts and
+   vendors. Consider [requiring Ed-Fi certification in state
+   RFPs](./project-planning/requiring-ed-fi-certification-in-state-rfps.md).
+3. **Pilot, run in parallel, then go to production.** Pilot with core data
+   elements and a small group of districts and vendors, run Ed-Fi-based
+   collection alongside the legacy system, then move to
+   production. See [The Four
+   Stages](./ed-fi-overview-and-implementation-playbook.md#the-four-stages).
+
 ### View Playbook Online
 
 The full playbook content is available as an online, readable page with diagrams and structured sections:
 
 * [Ed-Fi Overview and Implementation Playbook](./ed-fi-overview-and-implementation-playbook.md)
 
-## Ed-Fi Academy Content
+## Getting Started and Getting Help
 
-If you haven’t already completed:
+If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
+before reading this playbook.
 
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-* [Ed-Fi 1021 - Implementation Patterns](https://academy.ed-fi.org/courses/ed-fi-1021-implementation-patterns/)
-
-We recommend these resources for those very new to Ed-Fi - they will assist in digesting the information presented in the playbook.
+For questions, join the [Ed-Fi Community Slack](https://ed-fi-alliance.slack.com/),
+where you can ask other members of the Ed-Fi Community or ask Fiona, an AI
+assistant built on the Ed-Fi documentation. You can also visit the
+[Ed-Fi Community Hub](https://community.ed-fi.org/).
 
 ## SEA Knowledge Base
 
