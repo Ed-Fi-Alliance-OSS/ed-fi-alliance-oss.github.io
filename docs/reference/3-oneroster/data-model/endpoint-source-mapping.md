@@ -41,7 +41,7 @@ see [Descriptor mappings](./descriptor-mappings.md).
 | `/students`, `/students/{id}` | `users` (filtered to `role = 'student'`) | see `/users` | `users.sql` |
 | `/teachers`, `/teachers/{id}` | `users` (filtered to `role = 'teacher'`) | see `/users` | `users.sql` |
 | `/terms`, `/terms/{id}` | `academicsessions` (filtered) | see `/academicSessions` | `academic_sessions.sql` |
-| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.staffSectionAssociation`, `edfi.studentContactAssociation`). On Data Standard 4.0, parents come from `edfi.parent` and `edfi.studentParentAssociation` instead. | `users.sql` |
+| `/users`, `/users/{id}` | `users` | `edfi.student`, `edfi.staff`, `edfi.contact` plus their school / EdOrg associations (`edfi.studentSchoolAssociation`, `edfi.staffSchoolAssociation`, `edfi.staffEducationOrganizationAssignmentAssociation`, `edfi.staffSectionAssociation`, `edfi.studentContactAssociation`); student and staff identification codes for `userIds`, limited to the identification systems mapped to `TRUE` (see [Descriptor mappings](./descriptor-mappings.md#studentidentificationsystemdescriptor-12-shipped-entries)). On Data Standard 4.0, parents come from `edfi.parent` and `edfi.studentParentAssociation` instead. | `users.sql` |
 
 The SQL artifacts live in the OneRoster service repository under
 `standard/{dataStandardVersion}/artifacts/{pgsql,mssql}/core/`.
@@ -76,16 +76,6 @@ A user with no school association has no `schoolId` part: for example,
 
 Because the inputs are Ed-Fi natural keys, `sourcedId` values remain stable
 across refreshes so long as the source Ed-Fi identifiers do not change.
-
-:::note
-
-Staff enrollments gained the `STA-` prefix in v1.1, so a staff member and
-a student who share a unique ID can't get the same enrollment
-`sourcedId`. Every teacher enrollment's `sourcedId` changes once on the
-upgrade to v1.1. Clients that store enrollment `sourcedId` values see
-the old ones disappear and new ones appear on their next full sync.
-
-:::
 
 ## Ed-Fi natural key metadata
 
