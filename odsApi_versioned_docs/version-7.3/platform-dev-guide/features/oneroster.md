@@ -75,6 +75,11 @@ OneRoster authorization is integrated into the existing Ed‑Fi claims‑based s
   access control
 - Security configuration is managed centrally through the ODS/API security
   metadata
+- The OneRoster scopes in a JWT access token are for the OneRoster API service.
+  The ODS / API does not read them: it authorizes its own requests from the
+  client's claim set and education organizations in `EdFi_Admin`. Requesting a
+  narrower OneRoster scope does not narrow access to ODS / API resources. An
+  education organization `scope` does narrow it.
 
 This ensures OneRoster access follows the same governance and policy controls
 already established for Ed‑Fi API consumers.

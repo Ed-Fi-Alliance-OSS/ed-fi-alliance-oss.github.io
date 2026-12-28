@@ -477,6 +477,13 @@ on the API responses:
     obtain through the standard API domain aggregate resources.
 * Due to security constraints, references to base resource objects that are
     abstract can only expose the primary key properties.
+* A flattened reference is authorized for each row. If the caller can read the
+    containing row but not the referenced row, the row is still returned, but
+    the flattened reference includes only its key fields. Its other fields,
+    including `id`, are left out (or returned as null when null values are
+    included), and the collections under it are returned as empty arrays. For a
+    person reference, the UniqueId is a key field, so it is still returned. This
+    behavior applies from v7.3.3.
 
 ## Impact of API Profiles on Composites
 
