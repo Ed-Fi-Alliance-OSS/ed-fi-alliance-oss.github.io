@@ -4,12 +4,10 @@
 
 This knowledge base article attempts to provide an overview of the Ed-Fi API, along with considerations around hosting, deployment, and integration by technology partners.  
 
-If you haven’t already completed:
-
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-
-We recommend doing so before attempting to digest all the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
 
 :::note
 This article is written about the Ed-Fi ODS/API 3 v7.1, links to other supported versions can be found at [Ed-Fi Technology Suite Supported Versions](/reference/roadmap/supported-versions)

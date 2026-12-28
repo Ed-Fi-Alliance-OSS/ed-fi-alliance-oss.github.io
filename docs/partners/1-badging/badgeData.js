@@ -214,8 +214,8 @@ export default {
       productName: 'Stadium',
       provider: 'Education Analytics',
       website: 'https://www.edanalytics.org/',
-      validThrough: 'July 14, 2026',
-      verifyingAgencies: ['Boston Public Schools'],
+      validThrough: 'December 16, 2028',
+      verifyingAgencies: ['South Carolina Department of Education'],
       versionCompatibility: ['Ed-Fi ODS API for Suite 3 plus extensions'],
       availability: 'Available to any agency (all sizes) or vendor in the U.S.',
     },
@@ -348,14 +348,14 @@ export default {
       logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/badging/on-data-suite.png',
       productName: 'OnDataSuite',
       provider: 'Aloe Software Group',
-      website: 'http://www.ondatasuite.com ',
-      validThrough: 'August 2, 2026',
+      website: 'http://www.ondatasuite.com',
+      validThrough: 'December 16, 2028',
       verifyingAgencies: ['Tomball ISD'],
       documentation: {
         'Mapping Document':
+          'https://edfidocs.blob.core.windows.net/$web/assets/partners/1-badging/OnDataSuite-Ed-Fi-Data-Element-Mapping.xlsx',
+        'Data Model Reference':
           'https://edfidocs.blob.core.windows.net/$web/assets/partners/1-badging/ODS%20Ed-Fi%20Data%20Model%20Reference.pdf',
-        'Go-Live 2024-2025 Ed-Fi Overview':
-          'https://kb.ondatasuite.com/article-categories/go-live-2024-2025-ed-fi-overview/',
       },
       versionCompatibility: [
         'Ed-Fi API version 7.1',
@@ -390,8 +390,8 @@ export default {
           'https://edfidocs.blob.core.windows.net/$web/assets/partners/1-badging/EdFi__Panorama%20Student%20Success%20Mapping.xlsx',
       },
       versionCompatibility: [
-        'Ed-Fi API Suite 3 v5.3',
-        'Ed-Fi Data Standard versions 3.3.1-b',
+        'Ed-Fi API Suite 3 v7.3',
+        'Ed-Fi Data Standard version 5.2',
       ],
       availability: 'Available to any agency (all sizes) or vendor in the U.S.',
     },

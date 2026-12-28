@@ -108,6 +108,29 @@ export default {
         },
       ],
     },
+    {
+      productName: 'ASCENDER SIS',
+      logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/certification/ascender_logo.png',
+      website: 'https://ascendertx.com/',
+      validThrough: 'December 16, 2027',
+      verifyingAgencies: [
+        'Bells ISD, TX',
+        'Onalaska ISD, TX',
+        'Scurry-Rosser ISD, TX',
+        'Sanford-Fritch ISD, TX',
+      ],
+      versionCompatibility: 'Ed-Fi API v7.x, Data Standard v5.x',
+      availability: 'Available to any LEA in Texas only',
+      documentation: {
+        'Availability Statement':
+          'https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/ASCENDER/Ed-Fi%20Certification%20-%20Availability%20Statement%20V2%20(ASCENDER_EdFi%20Cert%20API%20V5)%20-%20signed.pdf',
+        'Pricing Statement':
+          'https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/ASCENDER/Ed-Fi%20Certification%20-%20Pricing%20Statement%20V1%20(ASCENDER_EdFi%20Cert%20V5)%20-%20signed.pdf',
+        Mappings:
+          'https://edfidocs.blob.core.windows.net/$web/assets/partners/certification/ASCENDER/v5%20SIS%20Data%20Mapping%202026.xlsx',
+      },
+      supportResources: [],
+    },
   ],
 
   sisApiV4: [
@@ -277,7 +300,7 @@ export default {
       ],
     },
     {
-      productName: 'Ascender SIS',
+      productName: 'ASCENDER SIS',
       logo: 'https://edfidocs.blob.core.windows.net/$web/img/partners/certification/ascender_logo.png',
       website: 'https://ascendertx.com/',
       validThrough: 'December 14, 2024',

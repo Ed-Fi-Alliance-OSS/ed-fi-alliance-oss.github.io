@@ -4,12 +4,10 @@
 
 This knowledge base article attempts to provide an overview of the decision-making process for upgrading, including considerations for downstream impacts and communicating with the technical providers and districts.
 
-This article assumes prerequisite knowledge from:
-
-* [Ed-Fi 101 – Welcome to Ed-Fi](https://academy.ed-fi.org/learn/course/external/view/elearning/50/ed-fi-101-welcome-to-ed-fi)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology Suite](https://academy.ed-fi.org/learn/course/external/view/elearning/51/ed-fi-102-introduction-to-ed-fi-technology-suite)
-
-If you have not already completed these courses, we recommend doing so before attempting to digest the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
 
 ## Considerations for Planning an Upgrade
 

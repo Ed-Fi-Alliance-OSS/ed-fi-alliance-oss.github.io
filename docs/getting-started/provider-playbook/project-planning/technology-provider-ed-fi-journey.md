@@ -40,7 +40,7 @@ The Ed-Fi journey for technology providers usually follows the steps below. Unde
 * Identifying priorities and potential entry points into this work
 * Joining the Ed-Fi community
 * Attending Community events such as the Ed-Fi Summit and Technical Congress
-* And completing the Ed-Fi Academy training modules
+* And asking questions in the [Ed-Fi Community Slack](https://ed-fi-alliance.slack.com/), where other members of the Ed-Fi Community and Fiona, an AI assistant built on the Ed-Fi documentation, can help
 
 ## Develop
 

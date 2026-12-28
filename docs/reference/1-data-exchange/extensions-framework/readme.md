@@ -76,16 +76,10 @@ entities and elements. The set of standard extensions are codified in the Ed-Fi
 Data Standard Extension Framework, documented herein. This knowledge base article attempts to provide an overview and best practices
 for the Ed-Fi Data Standard Extension Framework.
 
-This article assumes prerequisite knowledge from the [Ed-Fi
-Academy](https://academy.ed-fi.org):
-
-* [Ed-Fi 101 – Welcome to
-  Ed-Fi](https://academy.ed-fi.org/courses/ed-fi-101-welcome-to-ed-fi/)
-* [Ed-Fi 102 – Introduction to the Ed-Fi Technology
-  Suite](https://academy.ed-fi.org/courses/ed-fi-102-data-management/)
-
-If you have not already completed these courses, we recommend doing so
-before attempting to digest the information presented in this article.
+This article assumes a basic understanding of the Ed-Fi Data Standard and Ed-Fi
+technology. If you're new to them, start with the
+[Ed-Fi Technology Suite Overview](/reference/technology-suite) and
+[Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started).
 
 ## Overview of the Ed-Fi Data Standard Extension Framework
 
