@@ -17,6 +17,16 @@ the Git commit history to find the changes for that specific update.
 
 ## Ed-Fi ODS / API v7.3.3 - Release Notes
 
+:::warning Data Standard v6.1 databases
+
+Do not install v7.3.3 on an ODS that is on Data Standard v6.1 without a backup
+and without upgrading its tables to v6.2 first. The v7.3.3 deployment stops on
+a v6.1 ODS, but it upgrades the Admin and Security databases before it stops.
+Refer to [Upgrading an Existing ODS from Data Standard 6.1 to
+6.2](../technical-articles/upgrading-an-ods-from-data-standard-61-to-62.md).
+
+:::
+
 ### Important Epics
 
 * [ODS-6870](https://edfi.atlassian.net/browse/ODS-6870) - Improvements to authentication, authorization and request handling

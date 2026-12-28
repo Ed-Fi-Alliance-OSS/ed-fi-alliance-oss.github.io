@@ -10,9 +10,9 @@ afterwards.
 
 This article is based on the Data Standard v6.2 content integrated in Ed-Fi ODS
 / API v7.3.3 as of its release candidate. Verify the list of changes against the
-final v6.2.0 artifacts shipped with the release. The Ed-Fi Alliance does not
-provide an upgrade script for the ODS schema; the in-place path below relies on
-a schema comparison tool.
+final v6.2.0 artifacts shipped with the release. Upgrade scripts for this path
+are being prepared for the ODS-API-Upgrade-Scripts repository; until they are
+published, the in-place path below relies on a schema comparison tool.
 
 :::
 
@@ -54,9 +54,15 @@ systems, for example at the start of a school year:
 1. Deploy a new v6.2 ODS with the v7.3.3 `EdFi.Suite3.RestApi.Databases`
    package (minimal template), following the [Binary
    Installation](../getting-started/binary-installation/readme.md) steps.
-2. Register the new ODS instance in `EdFi_Admin` (see [How To: Configure ODS
-   Instances](../how-to-guides/how-to-configure-ods-instances.md)).
-3. Reload the data through the API from the source systems, or with the [Bulk
+2. Register the new ODS instance in `EdFi_Admin`, or point the existing
+   instance to the new database (see [How To: Configure ODS
+   Instances](../how-to-guides/how-to-configure-ods-instances.md)). Keep the
+   same encryption key, so that the existing connection strings and API client
+   secrets stay readable.
+3. If a new `EdFi_Security` database is deployed as well, create the custom
+   claim sets again (their API clients receive 403 on every request until
+   then) and apply again any change made to the shipped claim sets.
+4. Reload the data through the API from the source systems, or with the [Bulk
    Load Client Utility](../platform-dev-guide/utilities/bulk-load-client-utility.md).
 
 A new ODS has no serialized copies made under v6.1, so the note on Serialized
@@ -89,7 +95,8 @@ Compare or RedGate SQL Compare.
    Individualized Graduation Plan descriptors) through the API or the Bulk Load
    Client, using the descriptor XML of Ed-Fi Data Standard v6.2.
 7. **Deploy Admin and Security** with the v7.3.3 package against the existing
-   `EdFi_Admin` and `EdFi_Security` databases. Afterwards, verify that
+   `EdFi_Admin` and `EdFi_Security` databases, only after steps 4 and 5 are
+   complete on every ODS instance (see _Security Database_ below). Afterwards, verify that
    `EdFi_Security.dbo.ResourceClaims` contains `studentIEPResponsibleContactAssociation`,
    `studentGraduationPlan` and the seven new descriptor claims; if any is
    missing, run the `3010` and `3020` security metadata scripts listed above.
@@ -98,19 +105,34 @@ Compare or RedGate SQL Compare.
    Plugin](../how-to-guides/how-to-deploy-an-extension-plugin.md).
 9. **Install the v7.3.3 API** and start it.
 
+#### Security Database
+
+:::warning
+
+On a `EdFi_Security` database created under Data Standard v6.1, the v7.3.3
+deployment runs the security metadata scripts again. Changes that restrict the
+shipped claim sets, such as a removed permission or a changed authorization
+strategy, go back to the shipped values with no warning. Custom claim sets and
+permissions added to the shipped claim sets are kept. Record those changes
+before step 7 and apply them again afterwards.
+
+The v7.3.3 deployment stops with _Upgrades are not supported at this time for
+database type ODS_ when it reaches an ODS that is still on v6.1. The ODS data
+does not change, but `EdFi_Admin` and `EdFi_Security` are upgraded before it
+stops.
+
+:::
+
 #### Serialized Data
 
 With the [Serialized Data](../platform-dev-guide/features/serialized-data.md)
 feature on (the default), each record keeps a serialized copy in the
 `AggregateData` column. Copies written under v6.1 do not contain the collections
 that v6.2 adds to `studentContactAssociations` and
-`studentSpecialEducationProgramAssociations`. Ed-Fi ODS / API v7.3.3 includes
-a fix so that such records can still be changed after the upgrade (to confirm
-with the final release). Without the fix, POST, PUT and DELETE on records that
-existed before the upgrade return 500 for those two resources; the workaround
-is to clear `AggregateData` for the two tables, with the API stopped and the
-`ChangeVersion` update triggers disabled so that `ChangeVersion` does not
-change.
+`studentSpecialEducationProgramAssociations`. Ed-Fi ODS / API v7.3.3 handles
+those copies: records of the two resources that existed before the upgrade can
+be changed and deleted without clearing `AggregateData`. Earlier builds return
+500 on POST, PUT and DELETE for those records.
 
 ## Verification
 
