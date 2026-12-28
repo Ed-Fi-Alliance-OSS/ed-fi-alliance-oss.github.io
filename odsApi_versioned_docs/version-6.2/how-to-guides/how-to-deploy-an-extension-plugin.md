@@ -101,7 +101,6 @@ You can also verify the Sample API endpoints in the Swagger UI documentation:
 
   ![Image](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-26_17-0-27.png)
 
-
 ### Deploy Sample Extension Binaries to Web Server
 
 #### Step 4. Download EdFi.Suite3.Ods.Extensions.Sample
@@ -114,7 +113,6 @@ You can also verify the Sample API endpoints in the Swagger UI documentation:
   your WebAPI directory.
 
   ![Image](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-26_17-10-52.png)
-
 
 * Update appsettings.json, for plugin settings as shown below:
 
@@ -133,7 +131,6 @@ You can also verify the Sample API endpoints in the Swagger UI documentation:
   listed, as described above.
 
 ![Image](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-26_16-52-9.png)
-
 
 * You can also verify the Sample extension API endpoints in the Swagger UI
   documentation.

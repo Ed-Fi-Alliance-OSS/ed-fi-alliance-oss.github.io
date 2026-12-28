@@ -22,7 +22,6 @@ Many Windows users choose [nvm for Windows](https://github.com/coreybutler/nvm-w
     from a PowerShell prompt run `Initialize-PowershellForDevelopment.ps1` script followed by `Invoke-PostmanIntegrationTests`
     ![PowerShell command](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-5_16-41-25.png)
 
-
 3. Test results are presented as the tests run
 
 ![PowerShell results](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-5_16-43-41.png)

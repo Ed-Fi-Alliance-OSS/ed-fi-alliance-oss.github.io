@@ -191,7 +191,7 @@ volumes:
 
 Create an environment file (name: `.env`) to be consumed by Docker Compose. By default the environment file needs to be in the same folder as the Docker Compose file.
 
-```
+```text
 PG_PASSWORD=P@ssw0rd
 ```
 
@@ -223,7 +223,7 @@ C:\PGDockerSetup>docker-compose down -v
 
 Create a pgpass.conf file. Note that the password should be your postgres superuser password and it should match the password in your environment file.
 
-```
+```text
 localhost:5432:*:postgres:P@ssw0rd
 ```
 
@@ -318,7 +318,7 @@ Set-ExecutionPolicy Unrestricted
 
 There are several databases that must be successfully deployed. PowerShell scripts that initialize all necessary development databases are included in the Visual Studio solution. These scripts are enabled for use within Visual Studio when the Ed-Fi-ODS solution is opened. They may also be loaded for use within a PowerShell console window by running the initialize PowerShell for development script located at:
 
-```
+```text
 C:\Ed-Fi-ODS-Implementation\Initialize-PowershellForDevelopment.ps1
 ```
 

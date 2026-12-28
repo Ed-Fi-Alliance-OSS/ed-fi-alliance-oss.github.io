@@ -132,4 +132,5 @@ API client creation script samples:
 
 * **SQL Server Script:** [SetupApiClient_SQLServer.sql](https://edfidocs.blob.core.windows.net/$web/assets/reference/ods-api/SetupApiClient_SQLServer.sql)
 * **PostgreSQL Script:** [SetupApiClient_PostgreSQL.sql](https://edfidocs.blob.core.windows.net/$web/assets/reference/ods-api/SetupApiClient_PostgreSQL.sql)
+
 :::

@@ -24,7 +24,7 @@ Ensure that the following components are installed:
 * **.NET 8.0 SDK.** Required by the [Database Deploy
   Tool](../../platform-dev-guide/utilities/database-deploy-tool)
   used in the database deployment scripts.
-  
+
   <details>
       <summary>View detail...</summary>
 
@@ -83,7 +83,7 @@ Ensure that the following components are installed:
     3. Click **OK**.
 
     ![windows feature](https://edfidocs.blob.core.windows.net/$web/img/reference/ods-api/image2021-10-13_16-25-43.png)
-    
+
     **.NET 8.0 Hosting Bundle**
 
     Download and install [.NET Hosting Bundle 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0).
