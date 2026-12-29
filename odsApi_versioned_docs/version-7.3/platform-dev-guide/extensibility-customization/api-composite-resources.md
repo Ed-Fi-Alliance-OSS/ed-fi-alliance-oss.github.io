@@ -482,8 +482,7 @@ on the API responses:
     the flattened reference includes only its key fields. Its other fields,
     including `id`, are left out (or returned as null when null values are
     included), and the collections under it are returned as empty arrays. For a
-    person reference, the UniqueId is a key field, so it is still returned. This
-    behavior applies from v7.3.3.
+    person reference, the UniqueId is a key field, so it is still returned.
 
 ## Impact of API Profiles on Composites
 
