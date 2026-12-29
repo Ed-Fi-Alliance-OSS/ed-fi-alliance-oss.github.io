@@ -221,10 +221,10 @@ for the claims the authorization server must populate.
 ### Q: Is the service production-ready?
 
 Yes. The service is released independently of the Ed-Fi ODS / API
-and supports Data Standard 4.0 and 5.0 through 5.2 from a single
-code base. Pair it with Ed-Fi ODS / API 7.3.2 or later, which ships
-the `FeatureManagement:OneRoster` setting and the claim-set entries
-that authorize OneRoster clients. See [OAuth and
+and supports Data Standard 4.0, 5.0 through 5.2, and 6.1 from a
+single code base. Pair it with Ed-Fi ODS / API 7.3.2 or later, which
+ships the `FeatureManagement:OneRoster` setting and the claim-set
+entries that authorize OneRoster clients. See [OAuth and
 JWT](./configuration/oauth-and-jwt.md) for the wiring details.
 
 ### Q: What should I do next?
