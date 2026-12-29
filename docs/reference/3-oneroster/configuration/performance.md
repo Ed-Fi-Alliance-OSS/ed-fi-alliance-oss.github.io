@@ -23,11 +23,25 @@ remaining endpoints are comparatively cheap.
 
 ## Operational guidance
 
-- **Refresh cadence.** The 15-minute default
-  ([`PGBOSS_CRON`](./environment-variables.md) on PostgreSQL, SQL
-  Server Agent on SQL Server) balances ODS load against consumer
-  freshness expectations. Dropping below 5 minutes is possible on
-  dedicated database hardware but increases ODS-side CPU.
+- **Refresh cadence.** On PostgreSQL,
+  [`PGBOSS_CRON`](./environment-variables.md#postgresql) sets the
+  schedule; the sample configuration refreshes every 15 minutes, which
+  balances ODS load against consumer freshness expectations. Dropping
+  below 5 minutes is possible on dedicated database hardware but
+  increases ODS-side CPU. On SQL Server, the SQL Server Agent job
+  refreshes once a day at 02:00; see [Deploy on Microsoft SQL
+  Server](../getting-started/deploy-mssql.md#refresh-behavior) to
+  refresh on demand or change the schedule.
+- **Query timeout.** Each database query is limited to
+  [`DB_REQUEST_TIMEOUT`](./environment-variables.md#application)
+  (30 seconds by default) on both engines. A query that runs longer
+  returns HTTP 500 to the client. If full-collection reads on a large
+  ODS hit the limit, raise the timeout rather than disabling it: an
+  unbounded query holds a database connection for as long as it runs.
+- **Page size.** [`MAX_PAGE_SIZE`](./environment-variables.md#application)
+  (500 by default) caps the records per request. Larger pages mean
+  fewer requests but more memory, larger responses, and a higher
+  chance of reaching the query timeout.
 - **Client access pattern.** Full-collection reads of `/enrollments`
   and `/users` are the most expensive. Where possible, consumers
   should read `/orgs` once, then request only the slices they need
