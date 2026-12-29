@@ -145,8 +145,7 @@ API client creation script samples:
 
 :::note Changing a secret
 
-Starting with v7.3.3, a changed secret takes effect on the next token request,
-and the previous secret can no longer be used to obtain tokens. Tokens already
+A changed secret takes effect on the next token request. Tokens already
 issued remain valid until they expire; see the steps below to revoke them.
 
 :::
