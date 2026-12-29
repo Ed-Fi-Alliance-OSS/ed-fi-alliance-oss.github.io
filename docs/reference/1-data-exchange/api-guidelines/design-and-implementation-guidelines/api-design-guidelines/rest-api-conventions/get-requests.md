@@ -51,6 +51,10 @@ assumption that `schoolId` by itself is uniquely searchable without
 dereferencing the parent entity, `schoolReference`. Thus, the correct HTTP query
 term is therefore simply `?schoolId=xyz`.
 
+For example, `GET /ed-fi/studentSchoolAssociations?schoolId=xyz` lists a
+school's student enrollments. See [How to Retrieve Student Enrollment Through
+the Ed-Fi API](../../../../retrieve-student-enrollment.md).
+
 ### Paging
 
 Paging is a mechanism that restricts the number of results returned by an

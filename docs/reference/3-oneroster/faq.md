@@ -127,6 +127,10 @@ Use the ODS / API when you need:
   rostering covers.
 - State-specific workflows or custom business logic on incoming data.
 - To write data into the system. The OneRoster service is read-only.
+- School enrollment detail, such as entry and exit dates and types, from the
+  StudentSchoolAssociation resource. OneRoster `/enrollments` are class
+  enrollments. See [How to Retrieve Student Enrollment Through the Ed-Fi
+  API](../1-data-exchange/retrieve-student-enrollment.md).
 
 For longitudinal reporting and analytics, neither the OneRoster
 service nor the Ed-Fi ODS / API is the right source. That work
