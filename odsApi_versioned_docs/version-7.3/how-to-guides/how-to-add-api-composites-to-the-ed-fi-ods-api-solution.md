@@ -129,15 +129,6 @@ enrollment composite). To successfully retrieve a composite, the
 `organizationCode` defined in the XML definition must be present as the
 segment after `/composites/v1/`.
 
-:::warning
-
-The sample composite above uses the route `/sections/{Section.Id}/{compositeName}`,
-which the built-in enrollment composite already uses. With the sample project
-added to the solution, `enrollment/sections/{id}/students` returns 500 for both
-composites. Remove the sample project before using the enrollment composite.
-
-:::
-
 :::note
 
 The following GitHub link contains source files for the Composite described in
