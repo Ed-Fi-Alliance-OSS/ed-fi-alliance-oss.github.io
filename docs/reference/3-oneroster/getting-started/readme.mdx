@@ -42,7 +42,7 @@ The PostgreSQL implementation uses materialized views in the `oneroster12`
 schema, refreshed on a schedule by [pg-boss](https://timgit.github.io/pg-boss/).
 
 - Any PostgreSQL version supported by the corresponding Ed-Fi ODS / API line
-- Refresh cadence is configured via `PGBOSS_CRON` (default `*/15 * * * *`)
+- Refresh cadence is configured via `PGBOSS_CRON` (the sample configuration uses `*/15 * * * *`)
 - See [Deploy on PostgreSQL](./deploy-postgres.md)
 
 </TabItem>
@@ -55,7 +55,7 @@ are repopulated by stored procedures on a schedule driven by SQL Server Agent.
   procedures)
 - SQL Server Agent must be running. For SQL Server in Docker, add
   `MSSQL_AGENT_ENABLED=True` to the container environment.
-- Default refresh cadence is every 15 minutes
+- Default refresh cadence is once a day at 02:00 (SQL Server local time)
 - See [Deploy on Microsoft SQL Server](./deploy-mssql.md)
 
 </TabItem>

@@ -18,7 +18,7 @@ Ed-Fi ODS that runs on PostgreSQL. Two distinct steps are involved:
 - The ODS API's `ApiSettings:OdsConnectionStringEncryptionKey` value.
   The OneRoster service uses the same key to decrypt the ODS
   connection strings it reads from `EdFi_Admin.OdsInstances`.
-- Node.js 22 LTS or later
+- Node.js 24 LTS (24.11.0) or later
 
 ## Step 1. Deploy the SQL artifacts
 
@@ -27,8 +27,8 @@ descriptor mappings) into your ODS database. The commands and the
 `standard/.env.deploy` template live with the schema source:
 
 - [standard/README_pgsql.md](https://github.com/Ed-Fi-Alliance-OSS/edfi-oneroster/blob/main/standard/README_pgsql.md)
-  — automated (`node standard/deploy-pgsql.js`) and manual (`psql`)
-  paths for Data Standard 4.0 and 5.x.
+  — automated (`node standard/deploy-pgsql.js ds4|ds5|ds6`) and manual
+  (`psql`) paths for Data Standard 4.0, 5.x and 6.1.
 
 Run the deployment once per ODS instance you intend to serve.
 
@@ -53,8 +53,8 @@ Copy `.env.example` to `.env` at the repository root and set at least:
   `CONNECTION_CONFIG`. Points at the PostgreSQL database pg-boss uses
   to store its job metadata. Reusing `EdFi_Admin` is the simplest
   default; a dedicated database is also supported.
-- `PGBOSS_CRON`, the cron expression for the refresh job (default
-  `*/15 * * * *`)
+- `PGBOSS_CRON`, the cron expression for the refresh job. It has no
+  default; `.env.example` sets `*/15 * * * *` (every 15 minutes).
 - `OAUTH2_AUDIENCE` and `OAUTH2_ISSUERBASEURL`. The server fails fast
   on startup if either is missing.
 - `OAUTH2_TOKENSIGNINGALG` (typically `RS256`)
@@ -86,7 +86,7 @@ docker run --env-file .env -p 3000:3000 edfialliance/one-roster-api
 ```
 
 Pin a specific version by appending a tag (for example,
-`edfialliance/one-roster-api:1.0.0`). See
+`edfialliance/one-roster-api:1.1.0`). See
 [Docker Hub](https://hub.docker.com/r/edfialliance/one-roster-api/tags)
 for available tags.
 
