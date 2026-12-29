@@ -55,8 +55,9 @@ collection, for example `{"academicSessions": [ ... ]}`. The
 `users`, and `/schools` under `orgs`, as the specification defines.
 
 Single-record responses use the singular form, for example
-`{"academicSession": { ... }}`, `{"user": { ... }}`, or
-`{"demographic": { ... }}`.
+`{"academicSession": { ... }}` or `{"user": { ... }}`. The exception
+is `/demographics/{sourcedId}`, which uses `{"demographics": { ... }}`,
+as the specification defines.
 
 Fields with no value are left out of a record rather than returned as
 `null`.
@@ -76,17 +77,28 @@ Errors from the API endpoints use the OneRoster status format:
 
 | Status | When it happens |
 | --- | --- |
-| 400 | A `filter`, `fields`, `limit`, or `offset` value is not valid, or `limit` or `offset` appears more than once. The description names the problem. |
+| 400 | A `filter`, `fields`, `limit`, or `offset` value is not valid, or `limit` or `offset` appears more than once. This includes an enrollment `beginDate` or `endDate` filter value that isn't a `YYYY-MM-DD` date. The description names the problem. |
 | 401 | The bearer token is missing, invalid, expired, or issued for a different audience, or it does not grant access to the tenant or context named in the URL. |
 | 403 | The token does not carry a scope that allows the endpoint. See [Access and scopes](./access-and-scopes.md). |
 | 404 | The record does not exist or is not visible to your token, the path is not a supported endpoint, or the URL is missing a required tenant or context segment. |
 | 429 | The client has exceeded the host's rate limit. See [Pagination](./pagination.md#rate-limits). |
-| 500 | An unexpected error. Retry later, and contact the host if it persists. A `filter`, `sort`, `orderBy`, or `fields` parameter that appears more than once in a request also returns 500. Check for a repeated parameter before treating the error as an outage. |
+| 500 | An unexpected error. Retry later, and contact the host if it persists. A request whose database query takes longer than the host's time limit also returns 500; see [Reading large collections](./pagination.md#reading-large-collections). A `filter`, `sort`, `orderBy`, or `fields` parameter that appears more than once in a request also returns 500. Check for a repeated parameter before treating the error as an outage. |
 
 Some responses don't use the OneRoster format. A 404 for a URL outside
 the API paths, including one missing a required tenant or context
 segment, returns an HTML page, and a 429 returns plain text. Check the
 status code before parsing the body.
+
+## Correlation IDs
+
+Every response carries a `correlation-id` header with an ID for the
+request, unless the host has turned this off or renamed the header. To
+choose the ID yourself, send it in the same header, or in a
+`correlationId` query parameter if you can't set headers. A supplied ID
+must be printable ASCII, up to 64 characters; otherwise, the service
+generates one. The host's logs record the ID for every request, so
+include it when you report a problem with a specific request. Browser
+clients can read the header through CORS.
 
 ## Continue reading
 
