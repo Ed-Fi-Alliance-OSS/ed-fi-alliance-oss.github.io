@@ -368,19 +368,25 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: ApiSettings:EnableSecurityHeaders</td>
     <td>true</td>
-    <td>Default: true. Adds `X-Content-Type-Options: nosniff` and `X-Frame-Options: SAMEORIGIN` to every API response, whether the API is hosted in IIS, Docker or directly on Kestrel. When false, the API adds neither header. Set it to false only if a reverse proxy or web server already adds these headers, to avoid sending them twice.</td>
+    <td>Default: true. Adds `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` to every API response, whether the API is hosted in IIS, Docker or directly on Kestrel. When false, the API adds neither header. Set it to false only if a reverse proxy or web server already adds these headers, to avoid sending them twice.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: ApiSettings:EnableHttpsRedirection</td>
     <td>false</td>
-    <td>Default: false. When true, HTTP requests are redirected to HTTPS (307 Temporary Redirect). The API must know its HTTPS port, either from an HTTPS endpoint it listens on or from the `ASPNETCORE_HTTPS_PORT` environment variable; otherwise a warning is logged and requests are not redirected. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, so requests the proxy received over HTTPS are not redirected. Leave it off when IIS (web.config) or the reverse proxy already redirects to HTTPS. When false, no redirection is performed by the API.</td>
+    <td>Default: false. When true, HTTP GET and HEAD requests are redirected to HTTPS (307 Temporary Redirect), and other HTTP requests get 400 Bad Request. The `/health` endpoint is not affected. The redirect uses the port in `ApiSettings:HttpsRedirectionPort`; when it is empty, it uses `OverrideForForwardingHostPort` if `UseReverseProxyHeaders` is true, and otherwise 443. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, so requests the proxy received over HTTPS are not redirected. Leave it off when IIS (web.config) or the reverse proxy already redirects to HTTPS. When false, no redirection is performed by the API.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:HttpsRedirectionPort</td>
+    <td>8443</td>
+    <td>Default: empty. HTTPS port used in the redirect URL when `EnableHttpsRedirection` is true. When empty, `OverrideForForwardingHostPort` is used if `UseReverseProxyHeaders` is true, and otherwise 443. Set it when the API is reached over HTTPS on a port other than 443. In Docker, use an environment variable such as `ApiSettings__HttpsRedirectionPort=8443`.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: ApiSettings:EnableHsts</td>
     <td>false</td>
-    <td>Default: false. When true, adds the `Strict-Transport-Security` header (max-age of 30 days, the ASP.NET Core default) to HTTPS responses. The header is not sent for localhost. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, or the API sees the requests as HTTP and never sends the header. Leave it off when IIS (web.config) or the reverse proxy already sends `Strict-Transport-Security`. In Docker, use an environment variable such as `ApiSettings__EnableHsts=true`.</td>
+    <td>Default: false. When true, adds the `Strict-Transport-Security` header (max-age of one year) to HTTPS responses. The header is not sent for localhost. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, or the API sees the requests as HTTP and never sends the header. Leave it off when IIS (web.config) or the reverse proxy already sends `Strict-Transport-Security`. In Docker, use an environment variable such as `ApiSettings__EnableHsts=true`.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
