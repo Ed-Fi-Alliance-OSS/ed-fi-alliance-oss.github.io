@@ -56,8 +56,7 @@ and SDK consumers. Highlights:
   tokens and changes to a client's claim set or education organizations take
   effect within 15 minutes by default.
 * The API adds the `X-Content-Type-Options: nosniff` and `X-Frame-Options:
-  SAMEORIGIN` headers itself, so Docker and other non-IIS deployments also get
-  them.
+  DENY` headers itself, so Docker and other non-IIS deployments also get them.
 * Reverse proxy headers are handled by the ASP.NET Core forwarded headers
   middleware, and the proxies trusted to send them can be restricted.
 * Composites apply the authorization filters of flattened references and of the
@@ -65,8 +64,9 @@ and SDK consumers. Highlights:
 
 ### Configuration Updates
 
-The following settings are new in this release. Each one is optional and keeps
-the previous behavior when it is left at its default. New entries are marked
+The following settings are new in this release. Each one is optional. Except for
+`EnableSecurityHeaders` and `ClockSkewSeconds`, they keep the previous behavior
+when they are left at their defaults. New entries are marked
 with the 🆕 icon in the [Configuration
 Details](/reference/ed-fi-api/platform-dev-guide/configuration/configuration-details)
 page, which lists the default and the behavior when each setting is off.
@@ -78,7 +78,8 @@ page, which lists the default and the behavior when each setting is off.
 | `ApiSettings:CorsAllowedOrigins` | Origins allowed to make cross-origin requests. Empty (default) allows any origin and logs a warning at startup. |
 | `ApiSettings:TokenRateLimit` | Opt-in rate limit on `/oauth/token` per client IP address and per `client_id`. Off by default. |
 | `ApiSettings:EnableSecurityHeaders` | Adds `X-Content-Type-Options` and `X-Frame-Options` to every response. On by default. |
-| `ApiSettings:EnableHttpsRedirection` | Redirects HTTP requests to HTTPS. Off by default. |
+| `ApiSettings:EnableHttpsRedirection` | Redirects HTTP GET and HEAD requests to HTTPS and rejects other HTTP requests with 400. Off by default. |
+| `ApiSettings:HttpsRedirectionPort` | HTTPS port used by `EnableHttpsRedirection`. When empty (default), 443 is used, or `OverrideForForwardingHostPort` behind a reverse proxy. |
 | `ApiSettings:EnableHsts` | Adds the `Strict-Transport-Security` header to HTTPS responses. Off by default. |
 | `Security:Jwt:ClockSkewSeconds` | Seconds a JWT is still accepted after it expires. Default 30 (previously the 5-minute library default). |
 
@@ -115,9 +116,10 @@ v7.3.3.
   publish, or an IIS application pool with 32-bit applications enabled, is not
   supported: data requests fail with 401. The installer creates 64-bit
   application pools.
-* **IIS upgrades that keep a customized web.config.** Responses will carry two
-  `X-Frame-Options` headers (`SAMEORIGIN` from the API, `DENY` from web.config).
-  Browsers block all framing as before, but security scanners may report it.
+* **IIS upgrades that keep a customized web.config.** Responses will carry the
+  `X-Frame-Options: DENY` header twice (from the API and from web.config).
+  Browsers block all framing as before, but header checks may report the
+  duplicate.
   Remove the `X-Frame-Options` and `X-XSS-Protection` lines from web.config, or
   set `ApiSettings:EnableSecurityHeaders` to false.
 * **Shared Redis.** Each ODS / API deployment needs its own Redis server or its
