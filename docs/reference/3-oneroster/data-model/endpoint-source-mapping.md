@@ -125,6 +125,6 @@ Ed-Fi source has a value and are omitted on records where it does not.
 The `enrollment.role` field is fixed to `'teacher'` for staff enrollments
 and `'student'` for student enrollments. For staff enrollments,
 `enrollment.primary` comes from the section assignment's
-`ClassroomPositionDescriptor` (`'true'` for Teacher of Record); it is
+`ClassroomPositionDescriptor` (`'true'` for `Teacher of Record`); it is
 always `'false'` for student enrollments. See [Descriptor
 mappings](./descriptor-mappings.md#classroompositiondescriptor-4-shipped-entries).
