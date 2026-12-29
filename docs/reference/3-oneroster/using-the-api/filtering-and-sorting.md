@@ -127,8 +127,8 @@ the direction (`asc`, the default, or `desc`):
 - Without `sort`, records are ordered by `sourcedId`.
 - With `sort`, records that share the same sort values are ordered by
   `sourcedId`, so pages are stable. See [Ordering](./pagination.md#ordering).
-- `orderBy` applies to the `sort` fields, not to the `sourcedId`
-  tiebreaker, which is always ascending.
+- `orderBy` applies to the `sort` fields. The `sourcedId` tiebreaker is
+  always ascending unless you name `sourcedId` in `sort`.
 - A `sort` field that the endpoint doesn't return, such as a misspelled
   one, is ignored rather than rejected. If none of the `sort` fields is
   valid, records are ordered by `sourcedId`. Check field names

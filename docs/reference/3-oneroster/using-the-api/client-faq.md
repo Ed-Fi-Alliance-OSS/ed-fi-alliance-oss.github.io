@@ -46,9 +46,10 @@ collections](./pagination.md#reading-large-collections).
 
 ### Q: Do I need to pass `sort` to get stable pages?
 
-No. Pages are stable with or without `sort`. Without it, records are
-ordered by `sourcedId`; with it, records that share the same sort values
-are ordered by `sourcedId`. See [Ordering](./pagination.md#ordering).
+No. Pages are stable with or without `sort`, as long as the data isn't
+refreshed while you page. Without it, records are ordered by
+`sourcedId`; with it, records that share the same sort values are
+ordered by `sourcedId`. See [Ordering](./pagination.md#ordering).
 
 ### Q: Can I pass more than one `filter` parameter, or group conditions with parentheses?
 
@@ -62,7 +63,9 @@ conditions](./filtering-and-sorting.md#combining-conditions).
 
 Request `/enrollments?filter=beginDate<='<today>' AND endDate>='<today>'`.
 On `/enrollments`, `endDate>=` also matches enrollments with no
-`endDate`, so enrollments still in progress are included. See [Current
+`endDate`, so enrollments still in progress are included. On hosts
+running Data Standard 4.0, some teacher enrollments have no `beginDate`
+and need a different approach. See [Current
 enrollments](./common-tasks.md#current-enrollments).
 
 ### Q: Can I filter users by role, or classes by term?

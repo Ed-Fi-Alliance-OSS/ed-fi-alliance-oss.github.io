@@ -89,8 +89,9 @@ appear in `/users`.
 
 A staff member with no classification that maps to a OneRoster role
 gets role `teacher` at each school where they teach a section. At other
-schools, they get the role from their other schools, or no role when
-there is none. This works the same on every host.
+schools, they get the role from their other schools. A staff member
+with no role at any school isn't returned. This works the same on every
+host.
 
 ### `enabledUser`
 

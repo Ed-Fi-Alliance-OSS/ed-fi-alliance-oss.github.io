@@ -25,7 +25,7 @@ numbers, such as `1.5`, `-1`, or `1e3`, return HTTP 400.
 Each host sets a maximum page size. It is 500 unless the host has
 changed it with
 [`MAX_PAGE_SIZE`](../configuration/environment-variables.md#application),
-which has no upper limit. A request with a larger
+which the host can set to any positive number. A request with a larger
 `limit` is not rejected: the service returns at most the maximum number
 of records, and nothing in the response says the limit was reduced. If
 pages that aren't the last one come back smaller than your `limit`, the
@@ -72,8 +72,8 @@ because the database steps through every skipped record. Paging by
    reached the end](#knowing-when-you-have-reached-the-end).
 
 This works because records are ordered by `sourcedId` when there is no
-`sort` parameter. Do not combine it with a `sort` parameter. It can be combined with other filters using
-`AND`, for example:
+`sort` parameter. Do not combine it with a `sort` parameter. It can be
+combined with other filters using `AND`, for example:
 
 ```text
 /enrollments?limit=500&filter=role='student' AND sourcedId>'<last sourcedId>'
