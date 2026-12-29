@@ -6,21 +6,41 @@ sidebar_position: 2
 
 ![Tech provider playbook cover image](/img/tech-playbook.jpg)
 
-## Welcome to the Playbook
+## What This Playbook Is For
 
-Welcome to the Ed-Fi playbook for technology providers in the K–12 ecosystem! This information is intended to help you understand the major aspects of building data system integrations using the Ed-Fi Data Standard.
+This playbook is for technology providers in the K–12 ecosystem. It explains
+how to build an integration that exchanges data with education agencies using
+the Ed-Fi Data Standard and an Ed-Fi API, and how to get that integration
+certified or badged by the Ed-Fi Alliance.
 
-There are two intended audiences for the this playbook:
+Where to start depends on your role:
 
-* The first three sections are for anyone who works at a K–12 technology company interested in Ed-Fi.
-* The remaining sections are for software developers (though business analysts may find them helpful too).
+* **Product and business teams:** start with the
+  [Technology Provider Ed-Fi Journey](./project-planning/technology-provider-ed-fi-journey.md),
+  which describes the four stages of an integration: Engage, Develop,
+  Credential, and Productize.
+* **Software developers:** start with
+  [Getting Started with APIs](./implementation/getting-started-with-apis/readme.md),
+  which covers what an Ed-Fi API is, the prerequisites, which platform and
+  version to use, and the first tutorial.
+
+For new implementations, the Ed-Fi Alliance recommends Ed-Fi API v8. Most
+client applications built for the Ed-Fi ODS/API continue to work with Ed-Fi
+API v8, so build your integration to the Ed-Fi API specifications and test it
+against the platforms your customers run. See
+[Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API
+v8?](/reference/roadmap/api-faq#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8).
+
+Sections 1 and 2 are for anyone who works at a K–12 technology company
+interested in the Ed-Fi Data Standard. Sections 3 to 5 are for software
+developers, though business analysts may find them helpful too.
 
 ## Getting Started and Getting Help
 
-If you're new to the Ed-Fi Data Standard and Ed-Fi technology, start with the
+If you're new to the Ed-Fi Data Standard and Ed-Fi technology, first read the
 [Ed-Fi Technology Suite Overview](/reference/technology-suite) and
 [Unifying Data Model – Getting Started](/reference/data-exchange/udm/getting-started)
-before reading this playbook.
+before going further in this playbook.
 
 For questions, join the [Ed-Fi Community Slack](https://ed-fi-alliance.slack.com/),
 where you can ask other members of the Ed-Fi Community or ask Fiona, an AI
@@ -66,5 +86,7 @@ Section 5: [Specifics by Provider Type](./specifics-by-provider-type/readme.md)
 ## Useful Links
 
 * [Ed-Fi Certification](/partners/certification)
-* [Ed-Fi ODS / API Sandbox](https://api.ed-fi.org/)
-* [Ed-Fi ODS / API Platform (Latest)](/reference/ed-fi-api)
+* [Ed-Fi API sandbox](https://api.ed-fi.org/): hosts the Ed-Fi ODS/API 7.3 and
+  Ed-Fi API v8.1
+* [Ed-Fi API Platforms](/reference/ods-api-platform)
+* [Supported Versions](/reference/roadmap/supported-versions)
