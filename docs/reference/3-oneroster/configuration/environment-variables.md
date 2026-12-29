@@ -125,7 +125,7 @@ ODS_INSTANCES={"3":{"ConnectionString":"host=localhost;port=5432;database=EdFi_O
 | --- | --- | --- |
 | `MULTITENANCY_ENABLED` | `false` | Set to `true` to enable multi-tenant routing. Must match the ODS API's multi-tenancy setting. |
 | `TENANTS_CONNECTION_CONFIG` | _(none)_ | Required when `MULTITENANCY_ENABLED=true`, unless `TENANTS_CONFIG_MODULE` is set. JSON object mapping tenant identifier to an `{adminConnection: "..."}` entry. A tenant entry can also have an `OdsInstances` object, with the same shape as `ODS_INSTANCES`, to supply that tenant's ODS connection strings directly. Tenant identifiers are matched case-insensitively against the `:tenantId` route segment and the JWT's `tenantId` claim. |
-| `TENANTS_CONFIG_MODULE` | _(empty)_ | Optional. Path to a JavaScript module that returns the tenant list instead of `TENANTS_CONNECTION_CONFIG`. On Linux, `kill -USR2 <pid>` reloads the list without a restart. See [tenants-config-plugin.md](https://github.com/Ed-Fi-Alliance-OSS/edfi-oneroster/blob/main/docs/tenants-config-plugin.md) in the service repository. |
+| `TENANTS_CONFIG_MODULE` | _(empty)_ | Optional. Path to a JavaScript module that returns the tenant list instead of `TENANTS_CONNECTION_CONFIG`. On Linux and macOS (not Windows), `kill -USR2 <pid>` reloads the list without a restart. See [tenants-config-plugin.md](https://github.com/Ed-Fi-Alliance-OSS/edfi-oneroster/blob/main/docs/tenants-config-plugin.md) in the service repository. |
 
 PostgreSQL example:
 
@@ -223,17 +223,6 @@ The server certificate is validated against Node.js's bundled root
 certificates. When SQL Server uses a certificate from an internal or
 enterprise CA, set `NODE_EXTRA_CA_CERTS` to the path of that CA's
 certificate (PEM) in the service's environment.
-
-:::warning
-
-Before v1.1, SQL Server connections were unencrypted unless the
-connection string set `encrypt=true`. When upgrading, check the
-connection strings in `CONNECTION_CONFIG`, `TENANTS_CONNECTION_CONFIG`,
-and `EdFi_Admin.OdsInstances`: a SQL Server without a trusted
-certificate now needs `NODE_EXTRA_CA_CERTS` or, for local development,
-`TrustServerCertificate=true`.
-
-:::
 
 Local development example against a self-signed certificate:
 
