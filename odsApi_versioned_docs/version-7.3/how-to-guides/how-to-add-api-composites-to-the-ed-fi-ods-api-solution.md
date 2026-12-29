@@ -121,11 +121,13 @@ the new resource.
 
 ![Composites](/img/reference/ods-api/composites3.png)
 
-The `organizationCode` mentioned in Step 1.3 ("ed-fi" in this example) can be
-seen in the Composite URLs above (e.g.,
-`/ed-fi/composites/MyComposite/Students`). To successfully retrieve a composite,
-this value (defined in the XML definition) must be present as the first segment
-of a composite URL.
+Composite URLs start with `/composites/v1/`, followed by the
+`organizationCode` mentioned in Step 1.3 ("ed-fi" in this example), the
+category name and the route (e.g.,
+`/composites/v1/ed-fi/enrollment/sections/{id}/students` for the built-in
+enrollment composite). To successfully retrieve a composite, the
+`organizationCode` defined in the XML definition must be present as the
+segment after `/composites/v1/`.
 
 :::note
 

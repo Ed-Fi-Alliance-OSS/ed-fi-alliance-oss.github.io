@@ -1,6 +1,6 @@
 # Ed-Fi Technology Suite Supported Versions
 
-_Last updated:_ 2026-11-06
+_Last updated:_ 2027-01-15
 
 This page is the authoritative source for the support status of Ed-Fi Alliance
 products and versions. Other pages link here rather than restating support
@@ -10,7 +10,7 @@ windows.
 
 As of the last updated date, these products and versions are fully supported:
 
-- [Ed-Fi Data Standard](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard/releases) 5.2 and 6.1
+- [Ed-Fi Data Standard](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard/releases) 5.2 and 6.2
 - [Ed-Fi ODS/API](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS/releases) 7.3
 - [Ed-Fi API](https://github.com/Ed-Fi-Alliance-OSS/Data-Management-Service/releases) 8.1
 - [Ed-Fi ODS Admin API](https://github.com/Ed-Fi-Alliance-OSS/ODS-Admin-API/releases) 2.4
@@ -63,9 +63,10 @@ See [Ed-Fi Data Exchange Standards](../1-data-exchange/readme.md) for more infor
 | 4.0.0                                            | Out of support  | Support ended after the 2025-2026 school year | Ed-Fi ODS/API 6.2 and 7.x                                                      |
 | [5.2](/reference/data-exchange/data-standard/5/) | Fully supported | Active through 2027-2028 school year          | Ed-Fi ODS/API 7.3 and Ed-Fi API 8.1                                            |
 | [6.1](/reference/data-exchange/data-standard)    | Fully supported | Active through 2029-2030 school year          | Ed-Fi ODS/API 7.3.2 and Ed-Fi API 8.1                                          |
+| [6.2](/reference/data-exchange/data-standard)    | Fully supported | Active through 2029-2030 school year          | Ed-Fi ODS/API 7.3.3                                                            |
 
 Earlier 5.x and 6.x releases are out of support: 5.0 (Ed-Fi ODS/API 7.1), 5.1
-(Ed-Fi ODS/API 7.2), and 6.0 (Ed-Fi ODS/API 7.3.1). Upgrade to 5.2 or 6.1.
+(Ed-Fi ODS/API 7.2), and 6.0 (Ed-Fi ODS/API 7.3.1). Upgrade to 5.2 or 6.2.
 
 Development of extensions for the Ed-Fi Data Standard relies on
 [MetaEd](../8-metaed/readme.md) version 4.x. As Visual Studio Code extension,
@@ -103,7 +104,7 @@ The Ed-Fi ODS/API application is being phased out with 2028-2029 as the final pl
 | 7.0.0                                           | Out of support  | Replaced by 7.1                               | 4.0.0, 5.0.0               |
 | [7.1.x](/reference/ed-fi-api/7.1)               | Out of support  | Support ended after the 2025-2026 school year | 4.0.0, 5.0.0               |
 | [7.2.x](/reference/ed-fi-api/7.2)               | Out of support  | Replaced by 7.3; upgrade to 7.3               | 4.0.0, 5.1.0               |
-| [7.3.x](/reference/ed-fi-api/) (current: 7.3.2) | Fully supported | Active through 2028-2029 school year          | 4.0.0, 5.2.0, 6.0.0, 6.1.0 |
+| [7.3.x](/reference/ed-fi-api/) (current: 7.3.3) | Fully supported | Active through 2028-2029 school year          | 4.0.0, 5.2.0, 6.2.0        |
 
 Out of support: all releases prior to ODS/API 7.3.
 

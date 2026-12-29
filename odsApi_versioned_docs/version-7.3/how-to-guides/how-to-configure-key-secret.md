@@ -143,6 +143,13 @@ API client creation script samples:
 
 :::
 
+:::note Changing a secret
+
+A changed secret takes effect on the next token request. Tokens already
+issued remain valid until they expire; see the steps below to revoke them.
+
+:::
+
 ## Disabling an API Client
 
 An API client may be disabled by setting the `IsApproved` column to

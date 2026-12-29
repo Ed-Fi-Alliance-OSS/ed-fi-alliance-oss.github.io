@@ -294,6 +294,114 @@ optional configuration values include:
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:DefaultPageSizeLimit</td>
+    <td>500</td>
+    <td>The maximum number of items a client can request with the `limit` or `pageSize` query parameter. Requests above the limit return 400.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:DefaultPageSize</td>
+    <td>0</td>
+    <td>Optional. The page size used for requests that send neither `limit` nor `pageSize`. When it is 0 (the shipped value), the API falls back to `DefaultPageSizeLimit`, as in earlier versions. The value must be 0 or between 1 and `DefaultPageSizeLimit`, or the API does not start. In Docker, set it with the `ApiSettings__DefaultPageSize` environment variable.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:UseReverseProxyHeaders</td>
+    <td>false</td>
+    <td>Default: false (true in the Docker images). Set to true when the ODS / API runs behind a reverse proxy or load balancer. The API then uses the `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` headers to build the absolute URLs it returns (root endpoint, OpenAPI metadata), and `X-Forwarded-For` to identify the client IP. When a header has multiple values, the first (client-most) value is used. When false, all `X-Forwarded-*` headers are ignored and the four settings below have no effect.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:OverrideForForwardingHostServer</td>
+    <td>api.example.org</td>
+    <td>Default: empty. When `UseReverseProxyHeaders` is true, this host name is used in absolute URLs instead of `X-Forwarded-Host`.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:OverrideForForwardingHostPort</td>
+    <td>443</td>
+    <td>Default: empty. When `UseReverseProxyHeaders` is true, this port is used in absolute URLs instead of `X-Forwarded-Port`.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:KnownProxies</td>
+    <td>`["10.0.0.5"]`</td>
+    <td>Default: empty list. IP addresses of the reverse proxies trusted to send `X-Forwarded-*` headers when `UseReverseProxyHeaders` is true; headers on requests from any other address are ignored. When neither `KnownProxies` nor `KnownNetworks` is set, headers are accepted from any address, as in earlier versions. Setting at least one is recommended so that only trusted proxies can set the host name, scheme and port the API uses in its URLs. In Docker, use an environment variable such as `ApiSettings__KnownProxies__0=10.0.0.5`. An invalid value prevents the API from starting (only when `UseReverseProxyHeaders` is true). In IIS, this setting works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:KnownNetworks</td>
+    <td>`["172.16.0.0/12"]`</td>
+    <td>Default: empty list. Networks in CIDR notation trusted to send `X-Forwarded-*` headers when `UseReverseProxyHeaders` is true. Works together with `KnownProxies`. Useful when the proxy address is not fixed, such as on a Docker network. In IIS, this setting works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:CorsAllowedOrigins</td>
+    <td>`["https://swagger.example.org", "http://localhost:5002"]`</td>
+    <td>Default: empty list. Origins allowed to make cross-origin (CORS) requests to the API, for example a Swagger UI or a browser application hosted on a different site. When the list is empty, requests from any origin are allowed, as in earlier versions, and the API logs a warning at startup. Setting it is recommended in production so only known sites can call the API from a browser. Each value must be `scheme://host[:port]` with http or https and no path, query string or user info (for example `https://swagger.example.org`, not `https://swagger.example.org/swagger`). Trailing slashes, duplicates and default ports are removed automatically. An invalid value prevents the API from starting. In Docker, use environment variables such as `ApiSettings__CorsAllowedOrigins__0=https://swagger.example.org`. Allowed methods and headers are not affected; only the origin is restricted.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>:new: ApiSettings:TokenRateLimit<br/>:Enabled</p></td>
+    <td>false</td>
+    <td>Default: false. When true, the API limits requests to `/oauth/token` per client IP address and failed client authentications per `client_id`. A request over either limit gets 429 Too Many Requests with a `Retry-After` header, before the secret is checked. A limit clears when its window ends; there is no lockout. The limits are kept in memory by each API instance. When false, the three settings below have no effect. In Docker, use environment variables such as `ApiSettings__TokenRateLimit__Enabled=true`. Behind a reverse proxy, set `UseReverseProxyHeaders` to true and set `KnownProxies` or `KnownNetworks`; otherwise the per-IP limit cannot identify the client reliably, and the API logs a warning at startup. In IIS, the per-IP limit works only with `hostingModel="InProcess"` in web.config; see the note below this table.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>:new: ApiSettings:TokenRateLimit<br/>:PermitsPerIpAddress</p></td>
+    <td>30</td>
+    <td>Default: 30. Token requests allowed from one client IP address in each window, successful or not. Must be greater than 0 when `Enabled` is true, or the API does not start.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>:new: ApiSettings:TokenRateLimit<br/>:FailedAttemptsPerClientId</p></td>
+    <td>10</td>
+    <td>Default: 10. Failed authentications allowed for one `client_id` in each window. Successful authentications do not count. The `client_id` is compared without regard to case or trailing spaces, and counted per tenant. Must be greater than 0 when `Enabled` is true, or the API does not start.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>:new: ApiSettings:TokenRateLimit<br/>:WindowSeconds</p></td>
+    <td>60</td>
+    <td>Default: 60. Length of each window in seconds. Must be greater than 0 when `Enabled` is true, or the API does not start.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:EnableSecurityHeaders</td>
+    <td>true</td>
+    <td>Default: true. Adds `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` to every API response, whether the API is hosted in IIS, Docker or directly on Kestrel. When false, the API adds neither header. Set it to false only if a reverse proxy or web server already adds these headers, to avoid sending them twice.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:EnableHttpsRedirection</td>
+    <td>false</td>
+    <td>Default: false. When true, HTTP GET and HEAD requests are redirected to HTTPS (307 Temporary Redirect), and other HTTP requests get 400 Bad Request. The `/health` endpoint is not affected. The redirect uses the port in `ApiSettings:HttpsRedirectionPort`; when it is empty, it uses `OverrideForForwardingHostPort` if `UseReverseProxyHeaders` is true, and otherwise 443. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, so requests the proxy received over HTTPS are not redirected. Leave it off when IIS (web.config) or the reverse proxy already redirects to HTTPS. When false, no redirection is performed by the API.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:HttpsRedirectionPort</td>
+    <td>8443</td>
+    <td>Default: empty. HTTPS port used in the redirect URL when `EnableHttpsRedirection` is true. When empty, `OverrideForForwardingHostPort` is used if `UseReverseProxyHeaders` is true, and otherwise 443. Set it when the API is reached over HTTPS on a port other than 443. In Docker, use an environment variable such as `ApiSettings__HttpsRedirectionPort=8443`.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: ApiSettings:EnableHsts</td>
+    <td>false</td>
+    <td>Default: false. When true, adds the `Strict-Transport-Security` header (max-age of one year) to HTTPS responses. The header is not sent for localhost. Behind a reverse proxy that terminates TLS, also set `UseReverseProxyHeaders` to true, or the API sees the requests as HTTP and never sends the header. Leave it off when IIS (web.config) or the reverse proxy already sends `Strict-Transport-Security`. In Docker, use an environment variable such as `ApiSettings__EnableHsts=true`.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:PlainTextSecrets</td>
+    <td>false</td>
+    <td>When true, the API compares client secrets in plain text and does not hash them in the `EdFi_Admin` database. This is expected for development and sandbox environments, and the API logs a message at startup saying so (as a warning outside the Development environment, as information in Development). In production, set it to false: each client's secret is hashed on its next successful login, and a hashed secret cannot be turned back into plain text, so turning the setting back on later prevents clients with a hashed secret from getting a token.</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
+    <td>ApiSettings:LogRequestResponseContentForMinutes</td>
+    <td>0</td>
+    <td>Default: 0 (off). Number of minutes, counted from the first API request after startup, during which the content of API requests and responses is logged to a table in the ODS database that handled the request. For debugging only: the logged bodies can include student data and are not purged. With more than one ODS database, the table must exist in every ODS database. The API logs a warning while this logging is on. See [How To: Enable logging API request and response content](../../how-to-guides/how-to-enable-logging-api-request-and-response-content.mdx).</td>
+  </tr>
+
+  <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>ApiSettings:Caching<br/>:Security:AbsoluteExpirationMinutes</p></td>
     <td>10</td>
     <td>The amount of time the security metadata from `EdFi_Security` database is cached. E.g., if it is set to 10 mins, the claim set changes will reflect in the API at least after 10 mins without needing to recycle API process.</td>
@@ -361,14 +469,14 @@ optional configuration values include:
 
   <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>ApiSettings:Caching<br/>:ApiClientDetails:UseExternalCache</p></td>
-    <td>true</td>
-    <td>When true, the API Client cache will use the configured external cache provider.</td>
+    <td>false</td>
+    <td>Default: false. When true, the API Client cache will use the configured external cache provider.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>ApiSettings:Caching<br/>:ApiClientDetails:AbsoluteExpirationSeconds</p></td>
-    <td>14400</td>
-    <td>Number of seconds after which API Client information is refreshed if not accessed.</td>
+    <td>900</td>
+    <td>Default: 900. Number of seconds between full clears of the in-memory API client details cache. Changes in the `EdFi_Admin` database that affect tokens already issued (deleting a token, changing a client's claim set or education organizations) take effect within this time. A value of 0 keeps entries until the API restarts; a negative value turns the cache off.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
@@ -380,7 +488,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td><p style={{paddingLeft: '22px', textIndent: '-22px'}}>ApiSettings:Services<br/>:Redis:Configuration</p></td>
     <td>Example: [see this document](https://stackexchange.github.io/StackExchange.Redis/Configuration.html)</td>
-    <td>When `ExternalCacheProvider=="Redis"` , provide the connection string information here. Default: an empty string</td>
+    <td>When `ExternalCacheProvider=="Redis"` , provide the connection string information here. Default: an empty string. Each ODS / API deployment needs its own Redis server or its own Redis database (for example `defaultDatabase=1` in the connection string). Cache entries are not separated by deployment, so separate deployments must not share one Redis database. Tenants of one multi-tenant deployment can share it.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
@@ -482,7 +590,7 @@ optional configuration values include:
   <tr style={{verticalAlign: 'top'}}>
     <td>:new: Security:AccessTokenType</td>
     <td>guid</td>
-    <td>Configures the type of access token issued by the API. By default, the APIuses legacy `guid`-based access tokens. Set this value to `jwt` enable issuance and validation of JWT-based OAuth 2.0 access tokens.</td>
+    <td>Configures the type of access token issued by the API. By default, the API uses legacy `guid`-based access tokens. Set this value to `jwt` to enable issuance and validation of JWT-based OAuth 2.0 access tokens. With `jwt`, the token lists every education organization of the client (about 16 characters each), so a client with many education organizations gets a large token that can exceed the header size limit of the web server or reverse proxy, which then answers 400 before the request reaches the API (with default limits, nginx accepted a client with 250 education organizations and rejected one with 500; IIS accepted 500 and rejected 1000). To avoid it, request the token with `scope=<EducationOrganizationId>`: the token then contains only that education organization. A OneRoster scope does not reduce the token size.</td>
   </tr>
 
   <tr style={{verticalAlign: 'top'}}>
@@ -491,7 +599,24 @@ optional configuration values include:
     <td>Required when `Security:AccessTokenType` is set to `jwt` for the API issue and validate JWT tokens. Configures JWT token issuance and validation, including issuer, audience, and public/private key material used for token signing.</td>
   </tr>
 
+  <tr style={{verticalAlign: 'top'}}>
+    <td>:new: Security:Jwt:ClockSkewSeconds</td>
+    <td>30</td>
+    <td>Default: 30, from 0 to 300. Used when `Security:AccessTokenType` is `jwt`. Number of seconds a JWT is still accepted after it expires, and before its not-before time. Before v7.3.3 the 5-minute library default applied. The default is not 0 because API instances behind a load balancer may not have exactly the same clock. A value outside the range prevents the API from starting. In Docker, use an environment variable such as `Security__Jwt__ClockSkewSeconds=30`.</td>
+  </tr>
+
 </table>
+
+:::info IIS behind a reverse proxy
+
+The web.config shipped with EdFi.Ods.WebApi runs the API out of process, so the
+API receives every request from IIS over loopback. In that setup,
+`ApiSettings:KnownProxies`, `ApiSettings:KnownNetworks` and the per-IP limit of
+`ApiSettings:TokenRateLimit` work only with `hostingModel="InProcess"` in
+web.config (one application per application pool). Do not add `127.0.0.1` or
+`::1` to `KnownProxies` instead.
+
+:::
 
 ## Environment Configuration
 

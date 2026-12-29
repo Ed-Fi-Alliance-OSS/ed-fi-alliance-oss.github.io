@@ -459,11 +459,31 @@ For a PostgreSQL backing datastore, use the following:
 initdev -Engine PostgreSQL
 ```
 
-For building Data Standard 5.2, use the following:
+For building Data Standard 5.2 (the default is 6.2.0), use the following:
 
 ```powershell
 initdev -StandardVersion 5.2.0
 ```
+
+To run the API with JWT access tokens locally, use the following. It sets
+`Security:AccessTokenType` to `jwt` in the generated appsettings.Development.json
+files and requires PowerShell 7 or later. A later `initdev` run without the
+parameter switches back to `guid`.
+
+```powershell
+initdev -AccessTokenType jwt
+```
+
+:::note
+
+`initdev`, the build scripts, the test harness and the database deployment
+scripts print `***` instead of passwords, keys, secrets and tokens when they
+show settings, connection strings and command lines. SdkGen retries the
+openapi-generator-cli download when Maven Central returns 429 or a server error,
+and the `--cli-download-url` option downloads it from another server, such as a
+mirror.
+
+:::
 
 To get full details on initdev parameter options, use the following:
 

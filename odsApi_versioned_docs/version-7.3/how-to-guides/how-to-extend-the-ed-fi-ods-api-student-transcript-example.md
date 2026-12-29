@@ -99,7 +99,23 @@ instructions in the [Version
 Targeting](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension#step-4-add-the-correct-data-model-project)
 documentation for the MetaEd IDE.
 
-The desired model for the latest ODS / API is "ed-fi-model-5.2".
+The desired model for the latest ODS / API is "ed-fi-model-6.2". The Data
+Standard version of the model must match the version that `initdev` builds:
+`initdev` uses Data Standard 6.2.0 by default, and the extension artifacts are
+placed under a `Standard/6.2.0` folder in the steps below. To target Data
+Standard 5.2 instead, use "ed-fi-model-5.2", keep the `Standard/5.2.0` folder
+and run `initdev -StandardVersion 5.2.0`.
+
+:::note
+
+MetaEd IDE v4.9.1 does not include the "ed-fi-model-6.2" project. Until a
+MetaEd IDE release includes it, get the Data Standard v6.2 model from the
+[Ed-Fi-Model](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Model) repository and
+add that folder to the workspace with "Add Folder to Workspace..." as described
+in [Add the Correct Data Model
+Project](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension#step-4-add-the-correct-data-model-project).
+
+:::
 
 ### Step 2b. Create a New Extension Project
 
@@ -532,9 +548,17 @@ handle this entity.
 To enable NoFurtherAuthorizationRequired, first create a security SQL script
 called `0001-PostSecondaryOrganization_No_Further_Auth_Required.sql` and place
 it in
-the `Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\MsSql\Data\Security` folder
+the `Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\MsSql\Data\Security` folder
 (Create 'Security' folder if it does not exist). Copy the contents of the
 following SQL DML script into the newly created file and save.
+
+:::note
+
+The `Standard/6.2.0` folder name must match the Data Standard version passed to
+`initdev` (6.2.0 by default). For Data Standard 5.2, use `Standard/5.2.0` and
+run `initdev -StandardVersion 5.2.0`.
+
+:::
 
 <details>
 <summary>0001-PostSecondaryOrganization\_No\_Further\_Auth\_Required.sql</summary>
@@ -771,25 +795,34 @@ folder of Extension project you created in the previous step. For the purpose of
 this example we can use MetaEd Generated Extension Artifacts from the Download
 section.
 
+:::note
+
+The sample files in `Ed-Fi-ODS/Samples/Extensions` are generated for Data
+Standard 6.2.0, so they are copied to the `Standard/6.2.0` folder. The folder
+name must match the Data Standard version passed to `initdev` (6.2.0 by
+default).
+
+:::
+
 Open command prompt and navigate to root of the ODS / API repository on your
 local drive. This is the folder that contains both Ed-Fi-ODS
 and Ed-Fi-ODS-Implementation repositories. Run the following copy commands:
 
 ```powershell
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\StudentTranscript\StudentTranscriptMetaEd\MetaEdOutput\SampleStudentTranscript\Database\SQLServer\ODS\Structure" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\MsSql\Structure\Ods\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\MsSql\Structure\Ods\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\StudentTranscript\StudentTranscriptMetaEd\MetaEdOutput\SampleStudentTranscript\Database\PostgreSQL\ODS\Structure" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\PgSql\Structure\Ods\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\PgSql\Structure\Ods\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\StudentTranscript\StudentTranscriptMetaEd\MetaEdOutput\SampleStudentTranscript\ApiMetadata" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\Metadata\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\Metadata\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\StudentTranscript\StudentTranscriptMetaEd\MetaEdOutput\SampleStudentTranscript\XSD" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\Schemas\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\Schemas\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\StudentTranscript\StudentTranscriptMetaEd\MetaEdOutput\SampleStudentTranscript\Interchange" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\5.2.0\Artifacts\Schemas\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleStudentTranscript\Versions\1.0.0\Standard\6.2.0\Artifacts\Schemas\*"
 ```
 
 ### Step A6. Configure Security
@@ -810,9 +843,17 @@ handle this entity.
 To enable NoFurtherAuthorizationRequired, first create a security SQL script
 called `0001-PostSecondaryOrganization_No_Further_Auth_Required.sql` and
 place it in the `Ed-Fi-ODS-Implementation/Application/
-EdFi.Ods.Extensions.SampleStudentTranscript/Versions/1.0.0/Standard/5.2.0/Artifacts/MsSql/Data/Security` folder
+EdFi.Ods.Extensions.SampleStudentTranscript/Versions/1.0.0/Standard/6.2.0/Artifacts/MsSql/Data/Security` folder
 (Create 'Security' folder if it does not exist). Copy the contents of the
 following SQL DML script into the newly created file and save.
+
+:::note
+
+The `Standard/6.2.0` folder name must match the Data Standard version passed to
+`initdev` (6.2.0 by default). For Data Standard 5.2, use `Standard/5.2.0` and
+run `initdev -StandardVersion 5.2.0`.
+
+:::
 
 <details>
 <summary>0001-PostSecondaryOrganization\_No\_Further\_Auth\_Required.sql</summary>
@@ -826,7 +867,54 @@ WHERE  resourcename = 'systemDescriptors'
 
 INSERT INTO [dbo].[resourceclaims]
             ([resourcename],
- = 'NoFurtherAuthorizationRequired'
+             [claimname],
+             [parentresourceclaimid])
+VALUES      ('institutionControlDescriptor',
+'http://ed-fi.org/ods/identity/claims/sample-student-transcript/institutionControlDescriptor',
+@SystemDescriptorsId)
+
+INSERT INTO [dbo].[resourceclaims]
+            ([resourcename],
+             [claimname],
+             [parentresourceclaimid])
+VALUES      ('institutionLevelDescriptor',
+              'http://ed-fi.org/ods/identity/claims/sample-student-transcript/institutionLevelDescriptor',
+              @SystemDescriptorsId)
+
+INSERT INTO [dbo].[resourceclaims]
+            ([resourcename],
+             [claimname],
+             [parentresourceclaimid])
+VALUES      ('specialEducationGraduationStatusDescriptor',
+'http://ed-fi.org/ods/identity/claims/sample-student-transcript/specialEducationGraduationStatusDescriptor',
+@SystemDescriptorsId)
+
+INSERT INTO [dbo].[resourceclaims]
+            ([resourcename],
+             [claimname],
+             [parentresourceclaimid])
+VALUES      ( 'submissionCertificationDescriptor',
+'http://ed-fi.org/ods/identity/claims/sample-student-transcript/submissionCertificationDescriptor',
+@SystemDescriptorsId )
+
+INSERT INTO [dbo].[ResourceClaims] (
+     [ResourceName]
+    ,[ClaimName]
+    ,[ParentResourceClaimId])
+VALUES (
+    'postSecondaryOrganization'
+    ,'http://ed-fi.org/ods/identity/claims/sample-student-transcript/postSecondaryOrganization'
+    ,NULL
+    )
+
+--Setup Authorization Strategy
+
+DECLARE @AuthorizationStrategyId INT
+DECLARE @ResourceClaimId INT
+
+SELECT @AuthorizationStrategyId = AuthorizationStrategyId
+FROM AuthorizationStrategies
+WHERE AuthorizationStrategyName = 'NoFurtherAuthorizationRequired'
 
 SELECT @ResourceClaimId = resourceclaimid
 FROM ResourceClaims

@@ -11,6 +11,27 @@ using Bulk Load Client
 Utility](./how-to-load-the-ods-with-sample-xml-data-using-bulk-load-client-utility.mdx).
 Walk through those steps first to get familiar with the process.
 
+:::info Data Standard 6.2
+
+The steps below use Data Standard 5.2, where TPDM is an extension. With Data
+Standard 6.2 (the default in Ed-Fi ODS / API v7.3.3) the educator preparation
+data is part of the core model, and the following changes apply:
+
+* There are no separate TPDM downloads. The sample files and the descriptors
+  are in the `Samples/Sample XML` and `Descriptors` folders of the Ed-Fi Data
+  Standard repository for that version.
+* The folder layout of `Ed-Fi-TPDMDataLoad.zip`, with its `TPDM` subfolders,
+  no longer applies: there is one `Sample XML` folder and one `Bootstrap`
+  folder.
+* The education organizations are in two files, `EducationOrganization.xml`
+  and `EducationOrganization-EdPrep.xml`.
+* The tables are in the `edfi` schema; there is no `tpdm` schema.
+
+The Data Standard 6.2 sample data and descriptor links will be added when that
+version is released.
+
+:::
+
 ## Step 1. Install the Ed-Fi Bulk Load Client
 
 * Ensure that you have an instance of the **Ed-Fi ODS / API running locally**

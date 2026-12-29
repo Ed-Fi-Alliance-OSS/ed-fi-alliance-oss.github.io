@@ -88,7 +88,23 @@ instructions in the [Version
 Targeting](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension#step-4-add-the-correct-data-model-project)
 documentation for the MetaEd IDE.
 
-The desired model for the latest ODS / API is "ed-fi-model-5.2".
+The desired model for the latest ODS / API is "ed-fi-model-6.2". The Data
+Standard version of the model must match the version that `initdev` builds:
+`initdev` uses Data Standard 6.2.0 by default, and the extension artifacts are
+placed under a `Standard/6.2.0` folder in the steps below. To target Data
+Standard 5.2 instead, use "ed-fi-model-5.2", keep the `Standard/5.2.0` folder
+and run `initdev -StandardVersion 5.2.0`.
+
+:::note
+
+MetaEd IDE v4.9.1 does not include the "ed-fi-model-6.2" project. Until a
+MetaEd IDE release includes it, get the Data Standard v6.2 model from the
+[Ed-Fi-Model](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Model) repository and
+add that folder to the workspace with "Add Folder to Workspace..." as described
+in [Add the Correct Data Model
+Project](/reference/metaed/ide-user-guide/creating-and-maintaining-your-extension#step-4-add-the-correct-data-model-project).
+
+:::
 
 ### Step 2b. Create a New Extension Project
 
@@ -104,7 +120,7 @@ For this example, place your extension in a folder called
 Note that this represents two folders open at the same time in VS Code.
 
 ```none
-ed-fi-model-5.2/
+ed-fi-model-6.2/
 ├─ Association/
 ├─ Choice/
 ├─ Common/
@@ -164,7 +180,7 @@ file in the tree view to open it.
 <summary>Listing of files</summary>
 
 ```none
-ed-fi-model-5.2/
+ed-fi-model-6.2/
 
 AlternativeEducationProgram
 ├─ Association/
@@ -244,7 +260,7 @@ the ODS / API documentation.
 <summary>Listing of files</summary>
 
 ```none
-ed-fi-model-5.2/
+ed-fi-model-6.2/
 
 AlternativeEducationProgram/
 ├─ Association/
@@ -386,9 +402,17 @@ developers to enable access to Extensions.
 Create a security SQL script called
 `0001-AlternativeEducationProgram_ResourceClaims.sql` and place it in
 the`Ed-Fi-ODS-Implementation/Application/
-EdFi.Ods.Extensions.SampleAlternativeEducationProgram/Versions/1.0.0/Standard/5.2.0/Artifacts/MsSql/Data/Security` folder
+EdFi.Ods.Extensions.SampleAlternativeEducationProgram/Versions/1.0.0/Standard/6.2.0/Artifacts/MsSql/Data/Security` folder
 (Create 'Security' folder if it does not exist). Copy the contents of the
 following SQL DML script into the newly created file and save.
+
+:::note
+
+The `Standard/6.2.0` folder name must match the Data Standard version passed to
+`initdev` (6.2.0 by default). For Data Standard 5.2, use `Standard/5.2.0` and
+run `initdev -StandardVersion 5.2.0`.
+
+:::
 
 <details>
 <summary>0001-AlternativeEducationProgram_ResourceClaims.sql</summary>
@@ -547,25 +571,34 @@ Profile.
 The code listings in this section use the sample extension material from
 Ed-Fi-ODS/Samples/Extensions/AlternativeEducationProgram.
 
+:::note
+
+The sample files in `Ed-Fi-ODS/Samples/Extensions` are generated for Data
+Standard 6.2.0, so they are copied to the `Standard/6.2.0` folder. The folder
+name must match the Data Standard version passed to `initdev` (6.2.0 by
+default).
+
+:::
+
 **5.1.** Map Artifacts
 
 * Copy the metadata files to the implementation project.
 
 ```powershell
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\AlternativeEducationProgram\AlternativeEducationProgramMetaEd\MetaEdOutput\SampleAlternativeEducationProgram\Database\SQLServer\ODS\Structure" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\5.2.0\Artifacts\MsSql\Structure\Ods\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\6.2.0\Artifacts\MsSql\Structure\Ods\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\AlternativeEducationProgram\AlternativeEducationProgramMetaEd\MetaEdOutput\SampleAlternativeEducationProgram\Database\PostgreSQL\ODS\Structure" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\5.2.0\Artifacts\PgSql\Structure\Ods\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\6.2.0\Artifacts\PgSql\Structure\Ods\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\AlternativeEducationProgram\AlternativeEducationProgramMetaEd\MetaEdOutput\SampleAlternativeEducationProgram\ApiMetadata" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\5.2.0\Artifacts\Metadata\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\6.2.0\Artifacts\Metadata\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\AlternativeEducationProgram\AlternativeEducationProgramMetaEd\MetaEdOutput\SampleAlternativeEducationProgram\XSD" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\5.2.0\Artifacts\Schemas\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\6.2.0\Artifacts\Schemas\*"
 
 xcopy /y "Ed-Fi-ODS\Samples\Extensions\AlternativeEducationProgram\AlternativeEducationProgramMetaEd\MetaEdOutput\SampleAlternativeEducationProgram\Interchange" `
-  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\5.2.0\Artifacts\Schemas\*"
+  "Ed-Fi-ODS-Implementation\Application\EdFi.Ods.Extensions.SampleAlternativeEducationProgram\Versions\1.0.0\Standard\6.2.0\Artifacts\Schemas\*"
 
 ```
 
@@ -580,9 +613,17 @@ developers to enable access to Extensions.
 Create a security SQL script called
 `0001-AlternativeEducationProgram_ResourceClaims.sql` and place it in
 the `Ed-Fi-ODS-Implementation/Application/
-EdFi.Ods.Extensions.SampleAlternativeEducationProgram/Versions/1.0.0/Standard/5.2.0/Artifacts/MsSql/Data/Security` folder
+EdFi.Ods.Extensions.SampleAlternativeEducationProgram/Versions/1.0.0/Standard/6.2.0/Artifacts/MsSql/Data/Security` folder
 (Create 'Security' folder if it does not exist). Copy the contents of the
 following SQL DML script into the newly created file and save.
+
+:::note
+
+The `Standard/6.2.0` folder name must match the Data Standard version passed to
+`initdev` (6.2.0 by default). For Data Standard 5.2, use `Standard/5.2.0` and
+run `initdev -StandardVersion 5.2.0`.
+
+:::
 
 <details>
 <summary>0001-AlternativeEducationProgram_ResourceClaims.sql</summary>
@@ -600,6 +641,21 @@ INSERT INTO [dbo].[resourceclaims]
 VALUES      ('alternativeEducationEligibilityReasonDescriptor',
 'http://ed-fi.org/ods/identity/claims/sample-alternative-education-program/alternativeEducationEligibilityReasonDescriptor',
 @SystemDescriptorsId)
+
+
+DECLARE @ParentResourceClaimId INT
+SELECT @ParentResourceClaimId = ResourceClaimId
+FROM [dbo].[ResourceClaims]
+WHERE ResourceName = 'relationshipBasedData'
+
+INSERT INTO [dbo].[ResourceClaims] ( [ResourceName]
+                                     ,[ClaimName]
+                                     ,[ParentResourceClaimId]
+                                     )
+VALUES ('studentAlternativeEducationProgramAssociation'
+        ,'http://ed-fi.org/ods/identity/claims/sample-alternative-education-program/studentAlternativeEducationProgramAssociation'
+        ,@ParentResourceClaimId
+        )
 ```
 
 </details>
