@@ -69,21 +69,14 @@ Copy `.env.example` to `.env` at the repository root and set at least:
   default. If SQL Server uses a certificate signed by an internal CA,
   keep validation on and give Node the CA with `NODE_EXTRA_CA_CERTS`. For
   a self-signed certificate in development, add
-  `TrustServerCertificate=true`; `encrypt=false` turns encryption off and
+  `TrustServerCertificate=true`; `Encrypt=false` turns encryption off and
   is for local development only. The service logs a warning when either
   setting weakens the connection. See [Microsoft SQL Server
   SSL](../configuration/environment-variables.md#microsoft-sql-server-ssl).
 
-  :::note
-
-  **Upgrading from v1.0.x.** Earlier releases did not encrypt SQL Server
-  connections unless asked to. The same defaults now apply to every
-  connection the service opens, including the ODS connection strings
-  stored in `EdFi_Admin.OdsInstances`. A connection string without
-  `encrypt` or `TrustServerCertificate` now needs a server certificate
-  the service trusts.
-
-  :::
+  These defaults apply to every SQL Server connection the service opens,
+  including the ODS connection strings stored in
+  `EdFi_Admin.OdsInstances`.
 
 - `ODS_CONNECTION_STRING_ENCRYPTION_KEY` — the base64 AES key that
   matches the ODS API's `ApiSettings:OdsConnectionStringEncryptionKey`

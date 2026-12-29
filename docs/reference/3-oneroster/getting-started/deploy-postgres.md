@@ -53,8 +53,8 @@ Copy `.env.example` to `.env` at the repository root and set at least:
   `CONNECTION_CONFIG`. Points at the PostgreSQL database pg-boss uses
   to store its job metadata. Reusing `EdFi_Admin` is the simplest
   default; a dedicated database is also supported.
-- `PGBOSS_CRON`, the cron expression for the refresh job (default
-  `*/15 * * * *`)
+- `PGBOSS_CRON`, the cron expression for the refresh job. It has no
+  default; `.env.example` sets `*/15 * * * *` (every 15 minutes).
 - `OAUTH2_AUDIENCE` and `OAUTH2_ISSUERBASEURL`. The server fails fast
   on startup if either is missing.
 - `OAUTH2_TOKENSIGNINGALG` (typically `RS256`)

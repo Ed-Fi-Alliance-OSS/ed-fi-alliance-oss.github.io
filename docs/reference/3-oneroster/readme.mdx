@@ -71,8 +71,8 @@ into the smaller OneRoster v1.2 model.
   Ed-Fi-specific claims above). See
   [OAuth and JWT](./configuration/oauth-and-jwt.md) for the specifics.
 - Refresh of the derived OneRoster views runs on a schedule, independent of ODS
-  / API traffic. By default it runs every 15 minutes on PostgreSQL and once a
-  day on SQL Server.
+  / API traffic. The sample configuration refreshes every 15 minutes on
+  PostgreSQL, and SQL Server refreshes once a day by default.
 
 OneRoster v1.2 defines a smaller, rostering-focused set of entities than the
 Ed-Fi Data Standard. The service bridges the two in three ways:
