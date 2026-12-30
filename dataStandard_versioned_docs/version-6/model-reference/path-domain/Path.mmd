@@ -1,19 +1,19 @@
 ﻿erDiagram
     Student {
         string StudentUniqueId "I"
-        common BirthData "R"
-        common Name "R"
-        common OtherName "OC"
+        object BirthData "R"
+        object Name "R"
+        object OtherName "OC"
         reference Person "O"
     }
     EducationOrganization {
         integer EducationOrganizationId "I"
         descriptor EducationOrganizationCategory "RC"
         string NameOfInstitution "R"
-        common Address "OC"
-        common EducationOrganizationIndicator "OC"
-        common InstitutionTelephone "OC"
-        common InternationalAddress "OC"
+        object Address "OC"
+        object EducationOrganizationIndicator "OC"
+        object InstitutionTelephone "OC"
+        object InternationalAddress "OC"
         descriptor OperationalStatus "O"
         string ShortNameOfInstitution "O"
         string WebSite "O"
@@ -22,13 +22,13 @@
         reference EducationOrganization "I"
         descriptor GraduationPlanType "I"
         enumeration GraduationSchoolYear "I"
-        common TotalRequiredCredits "R"
-        common CreditsByCourse "OC"
-        common CreditsByCreditCategory "OC"
-        common CreditsBySubject "OC"
+        object TotalRequiredCredits "R"
+        object CreditsByCourse "OC"
+        object CreditsByCreditCategory "OC"
+        object CreditsBySubject "OC"
         bool IndividualPlan "O"
-        common RequiredAssessment "OC"
-        common RequiredCertification "OC"
+        object RequiredAssessment "OC"
+        object RequiredCertification "OC"
     }
     Path {
         reference EducationOrganization "I"
@@ -51,20 +51,20 @@
     StudentPath {
         reference Path "I"
         reference Student "I"
-        common Period "OC"
+        object Period "OC"
     }
     StudentPathPhaseStatus {
         reference PathPhase "I"
         reference StudentPath "I"
         bool CompletionIndicator "O"
-        common PathPhaseStatusEvent "OC"
-        common Period "OC"
+        object PathPhaseStatusEvent "OC"
+        object Period "OC"
     }
     StudentPathMilestoneStatus {
         reference PathMilestone "I"
         reference StudentPath "I"
         bool CompletionIndicator "O"
-        common PathMilestoneStatusEvent "O"
+        object PathMilestoneStatusEvent "O"
         reference PathPhase "O"
     }
     Path }o--|| EducationOrganization : "HasAssociated"

@@ -1,16 +1,16 @@
 ﻿erDiagram
     Student {
         string StudentUniqueId "I"
-        common BirthData "R"
-        common Name "R"
-        common OtherName "OC"
+        object BirthData "R"
+        object Name "R"
+        object OtherName "OC"
         reference Person "O"
     }
     StudentSchoolAttendanceEvent {
         reference School "I"
         reference Session "I"
         reference Student "I"
-        common AttendanceEvent "R"
+        object AttendanceEvent "R"
         time ArrivalTime "O"
         time DepartureTime "O"
         integer SchoolAttendanceDuration "O"
@@ -18,7 +18,7 @@
     StudentSectionAttendanceEvent {
         reference Section "I"
         reference Student "I"
-        common AttendanceEvent "R"
+        object AttendanceEvent "R"
         time ArrivalTime "O"
         reference ClassPeriod "OC"
         time DepartureTime "O"
@@ -28,7 +28,7 @@
         reference EducationOrganization "I"
         reference Program "I"
         reference Student "I"
-        common AttendanceEvent "R"
+        object AttendanceEvent "R"
         integer ProgramAttendanceDuration "O"
     }
     StudentSectionAssociation {
@@ -36,7 +36,7 @@
         reference Section "I"
         reference Student "I"
         descriptor AttemptStatus "O"
-        common DualCredit "O"
+        object DualCredit "O"
         date EndDate "O"
         bool HomeroomIndicator "O"
         reference Program "OC"
@@ -49,7 +49,7 @@
         reference Program "I"
         reference Student "I"
         date EndDate "O"
-        common ProgramParticipationStatus "OC"
+        object ProgramParticipationStatus "OC"
         descriptor ReasonExited "O"
         bool ServedOutsideOfRegularSession "O"
     }
@@ -73,7 +73,7 @@
     Section {
         reference CourseOffering "I"
         string SectionIdentifier "I"
-        common AvailableCredits "O"
+        object AvailableCredits "O"
         reference ClassPeriod "OC"
         descriptor CourseLevelCharacteristic "OC"
         descriptor EducationalEnvironment "O"
@@ -119,19 +119,19 @@
     }
     Staff {
         string StaffUniqueId "I"
-        common Name "R"
+        object Name "R"
         date BirthDate "O"
         reference Credential "OC"
         reference EducatorPreparationProgram "OC"
-        common EducatorResearch "O"
+        object EducatorResearch "O"
         descriptor HighestCompletedLevelOfEducation "O"
         descriptor HighlyQualifiedAcademicSubject "OC"
         bool HighlyQualifiedTeacher "O"
         string LoginId "O"
         reference OpenStaffPosition "O"
-        common OtherName "OC"
+        object OtherName "OC"
         reference Person "O"
-        common Recognition "OC"
+        object Recognition "OC"
         decimal YearsOfPriorProfessionalExperience "O"
         decimal YearsOfPriorTeachingExperience "O"
     }

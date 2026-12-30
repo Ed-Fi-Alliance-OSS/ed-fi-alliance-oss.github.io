@@ -3,10 +3,10 @@
         integer EducationOrganizationId "I"
         descriptor EducationOrganizationCategory "RC"
         string NameOfInstitution "R"
-        common Address "OC"
-        common EducationOrganizationIndicator "OC"
-        common InstitutionTelephone "OC"
-        common InternationalAddress "OC"
+        object Address "OC"
+        object EducationOrganizationIndicator "OC"
+        object InstitutionTelephone "OC"
+        object InternationalAddress "OC"
         descriptor OperationalStatus "O"
         string ShortNameOfInstitution "O"
         string WebSite "O"
@@ -20,8 +20,8 @@
     StateEducationAgency {
         integer StateEducationAgencyId "I"
         descriptor FederalLocaleCode "O"
-        common StateEducationAgencyAccountability "OC"
-        common StateEducationAgencyFederalFunds "OC"
+        object StateEducationAgencyAccountability "OC"
+        object StateEducationAgencyFederalFunds "OC"
     }
     LocalEducationAgency {
         integer LocalEducationAgencyId "I"
@@ -29,8 +29,8 @@
         descriptor CharterStatus "O"
         reference EducationServiceCenter "O"
         descriptor FederalLocaleCode "O"
-        common LocalEducationAgencyAccountability "OC"
-        common LocalEducationAgencyFederalFunds "OC"
+        object LocalEducationAgencyAccountability "OC"
+        object LocalEducationAgencyFederalFunds "OC"
         reference ParentLocalEducationAgency "O"
         reference StateEducationAgency "O"
     }
@@ -99,7 +99,7 @@
     }
     CommunityProviderLicense {
         reference CommunityProvider "I"
-        common License "R"
+        object License "R"
     }
     OrganizationDepartment {
         integer OrganizationDepartmentId "I"
