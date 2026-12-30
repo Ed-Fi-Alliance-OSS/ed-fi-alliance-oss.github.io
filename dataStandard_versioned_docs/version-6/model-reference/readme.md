@@ -20,6 +20,11 @@ Attributes in the Model Diagram and the Entity, References, and Descriptor secti
 
 View information about each domain:
 
+### Version 6.2
+
+* [Ed-Fi Unifying Data Model (UDM) Handbook](https://edfidocs.blob.core.windows.net/$web/handbook/v6.2/index.html)
+* [Ed-Fi UML Diagrams](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard/tree/v6.2.0/Models) (Mermaid files, Github)
+
 ### Version 6.1
 
 * [Ed-Fi Unifying Data Model (UDM) Handbook](https://edfidocs.blob.core.windows.net/$web/handbook/v6.1/index.html)
