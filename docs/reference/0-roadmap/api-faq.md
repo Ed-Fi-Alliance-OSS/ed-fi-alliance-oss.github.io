@@ -246,8 +246,12 @@ graph LR
 
 Ed-Fi API v8 is a fully compatible implementation of the Ed-Fi API
 specification, so most client applications that interact with the REST API
-continue to work. Some changes, such as case-sensitive property names and new
-URL paths, can affect existing clients. Review the [breaking changes and
+continue to work. Some changes, such as new URL paths and, in Ed-Fi API v8.0 and
+v8.1.0, case-sensitive property names, can affect existing clients. Starting in
+v8.1.1, resource and descriptor `POST` and `PUT` requests accept property names
+in any letter case; see [Case-Sensitive Property
+Names](/reference/ed-fi-api/8/whats-new/release-notes#case-sensitive-property-names).
+Review the [breaking changes and
 migration
 checklist](/reference/ed-fi-api/8/whats-new/release-notes#ed-fi-api-v80---breaking-changes-from-previous-releases)
 before moving a client to Ed-Fi API v8.
