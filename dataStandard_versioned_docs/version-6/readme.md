@@ -47,6 +47,7 @@ The data model is referred to as the Ed-Fi Unifying Data Model, or UDM. The UDM
 is documented via 2 primary artifacts: the **Ed-Fi Data Handbook** and a set of
 **Unified Modeling Language (UML)** diagrams.
 
+* <a href="https://edfidocs.blob.core.windows.net/$web/handbook/v6.2/index.html" target="_blank">Ed-Fi Data Handbook for DS v6.2</a>
 * <a href="https://edfidocs.blob.core.windows.net/$web/handbook/v6.1/index.html" target="_blank">Ed-Fi Data Handbook for DS v6.1</a>
 * <a href="https://edfidocs.blob.core.windows.net/$web/handbook/v6.0/index.html" target="_blank">Ed-Fi Data Handbook for DS v6.0</a>
 * [Ed-Fi UDM UML Diagrams](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-Data-Standard/tree/v6.1.0/Models) ([Mermaid](https://mermaid.js.org/) files)
