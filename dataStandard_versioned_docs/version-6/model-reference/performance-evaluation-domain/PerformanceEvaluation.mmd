@@ -9,7 +9,7 @@
         descriptor AcademicSubject "O"
         descriptor GradeLevel "OC"
         string PerformanceEvaluationDescription "O"
-        common PerformanceEvaluationRatingLevel "OC"
+        object PerformanceEvaluationRatingLevel "OC"
     }
     PerformanceEvaluationRating {
         reference PerformanceEvaluation "I"
@@ -21,15 +21,15 @@
         string Comments "O"
         descriptor CoteachingStyleObserved "O"
         descriptor PerformanceEvaluationRatingLevel "O"
-        common PerformanceEvaluationRatingResult "OC"
-        common Reviewer "OC"
+        object PerformanceEvaluationRatingResult "OC"
+        object Reviewer "OC"
         date ScheduleDate "O"
     }
     Evaluation {
         string EvaluationTitle "I"
         reference PerformanceEvaluation "I"
         string EvaluationDescription "O"
-        common EvaluationRatingLevel "OC"
+        object EvaluationRatingLevel "OC"
         descriptor EvaluationType "O"
         integer InterRaterReliabilityScore "O"
         decimal MaxNumericRating "O"
@@ -42,9 +42,9 @@
         integer ActualDuration "O"
         string Comments "O"
         descriptor EvaluationRatingLevel "O"
-        common EvaluationRatingResult "OC"
+        object EvaluationRatingResult "OC"
         descriptor EvaluationRatingStatus "O"
-        common Reviewer "OC"
+        object Reviewer "OC"
         reference Section "O"
     }
     EvaluationObjective {
@@ -54,7 +54,7 @@
         descriptor EvaluationType "O"
         decimal MaxNumericRating "O"
         decimal MinNumericRating "O"
-        common ObjectiveRatingLevel "OC"
+        object ObjectiveRatingLevel "OC"
         integer SortOrder "O"
     }
     EvaluationObjectiveRating {
@@ -62,12 +62,12 @@
         reference EvaluationRating "I"
         string Comments "O"
         descriptor ObjectiveRatingLevel "O"
-        common ObjectiveRatingResult "OC"
+        object ObjectiveRatingResult "OC"
     }
     EvaluationElement {
         string EvaluationElementTitle "I"
         reference EvaluationObjective "I"
-        common ElementRatingLevel "OC"
+        object ElementRatingLevel "OC"
         descriptor EvaluationType "O"
         decimal MaxNumericRating "O"
         decimal MinNumericRating "O"
@@ -79,7 +79,7 @@
         string AreaOfRefinement "O"
         string AreaOfReinforcement "O"
         string Comments "O"
-        common ElementRatingResult "OC"
+        object ElementRatingResult "OC"
         descriptor EvaluationElementRatingLevel "O"
         string Feedback "O"
     }
@@ -116,7 +116,7 @@
     Section {
         reference CourseOffering "I"
         string SectionIdentifier "I"
-        common AvailableCredits "O"
+        object AvailableCredits "O"
         reference ClassPeriod "OC"
         descriptor CourseLevelCharacteristic "OC"
         descriptor EducationalEnvironment "O"
@@ -142,10 +142,10 @@
         integer EducationOrganizationId "I"
         descriptor EducationOrganizationCategory "RC"
         string NameOfInstitution "R"
-        common Address "OC"
-        common EducationOrganizationIndicator "OC"
-        common InstitutionTelephone "OC"
-        common InternationalAddress "OC"
+        object Address "OC"
+        object EducationOrganizationIndicator "OC"
+        object InstitutionTelephone "OC"
+        object InternationalAddress "OC"
         descriptor OperationalStatus "O"
         string ShortNameOfInstitution "O"
         string WebSite "O"

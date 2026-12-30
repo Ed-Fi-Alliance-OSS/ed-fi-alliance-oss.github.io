@@ -10,19 +10,19 @@
     }
     Student {
         string StudentUniqueId "I"
-        common BirthData "R"
-        common Name "R"
-        common OtherName "OC"
+        object BirthData "R"
+        object Name "R"
+        object OtherName "OC"
         reference Person "O"
     }
     EducationOrganization {
         integer EducationOrganizationId "I"
         descriptor EducationOrganizationCategory "RC"
         string NameOfInstitution "R"
-        common Address "OC"
-        common EducationOrganizationIndicator "OC"
-        common InstitutionTelephone "OC"
-        common InternationalAddress "OC"
+        object Address "OC"
+        object EducationOrganizationIndicator "OC"
+        object InstitutionTelephone "OC"
+        object InternationalAddress "OC"
         descriptor OperationalStatus "O"
         string ShortNameOfInstitution "O"
         string WebSite "O"
@@ -33,12 +33,12 @@
 		reference EducationOrganization "I"
 		date BeginDate "I"
         date EndDate "O"
-        common ProgramParticipationStatus "OC"
+        object ProgramParticipationStatus "OC"
         descriptor ReasonExited "O"
         bool ServedOutsideOfRegularSession "O"
     }
     StudentCTEProgramAssociation {
-        common CTEProgramService "OC"
+        object CTEProgramService "OC"
         bool NonTraditionalGenderStatus "O"
         bool PrivateCTEProgram "O"
         descriptor TechnicalSkillsAssessment "O"
@@ -46,21 +46,21 @@
     StudentHomelessProgramAssociation {
         bool AwaitingFosterCare "O"
         descriptor HomelessPrimaryNighttimeResidence "O"
-        common HomelessProgramService "OC"
+        object HomelessProgramService "OC"
         bool HomelessUnaccompaniedYouth "O"
     }
     StudentLanguageInstructionProgramAssociation {
         integer Dosage "O"
-        common EnglishLanguageProficiencyAssessment "OC"
+        object EnglishLanguageProficiencyAssessment "OC"
         bool EnglishLearnerParticipation "O"
-        common LanguageInstructionProgramService "OC"
+        object LanguageInstructionProgramService "OC"
     }
     StudentMigrantEducationProgramAssociation {
         date LastQualifyingMove "R"
         bool PriorityForServices "R"
         descriptor ContinuationOfServicesReason "O"
         date EligibilityExpirationDate "O"
-        common MigrantEducationProgramService "OC"
+        object MigrantEducationProgramService "OC"
         date QualifyingArrivalDate "O"
         date StateResidencyDate "O"
         date USInitialEntry "O"
@@ -71,17 +71,17 @@
         descriptor ELAProgressLevel "O"
         descriptor MathematicsProgressLevel "O"
         descriptor NeglectedOrDelinquentProgram "O"
-        common NeglectedOrDelinquentProgramService "OC"
+        object NeglectedOrDelinquentProgramService "OC"
     }
     StudentProgramAssociation {
-        common Service "OC"
+        object Service "OC"
     }
     StudentSchoolFoodServiceProgramAssociation {
         bool DirectCertification "O"
-        common SchoolFoodServiceProgramService "OC"
+        object SchoolFoodServiceProgramService "OC"
     }
     StudentSpecialEducationProgramAssociation {
-        common Disability "OC"
+        object Disability "OC"
         bool IdeaEligibility "O"
         date IEPBeginDate "O"
         date IEPEndDate "O"
@@ -93,18 +93,18 @@
         bool MultiplyDisabled "O"
         decimal ReductionInHoursPerWeekComparedToPeers "O"
         decimal SchoolHoursPerWeek "O"
-        common ServiceProvider "OC"
+        object ServiceProvider "OC"
         bool ShortenedSchoolDayIndicator "O"
         date SpecialEducationExitDate "O"
         string SpecialEducationExitExplained "O"
         descriptor SpecialEducationExitReason "O"
         decimal SpecialEducationHoursPerWeek "O"
-        common SpecialEducationProgramService "OC"
+        object SpecialEducationProgramService "OC"
         descriptor SpecialEducationSetting "O"
     }
     StudentTitleIPartAProgramAssociation {
         descriptor TitleIPartAParticipant "R"
-        common TitleIPartAProgramService "OC"
+        object TitleIPartAProgramService "OC"
     }
     StudentSpecialEducationProgramEligibilityAssociation {
 	    reference EducationOrganization "I"
