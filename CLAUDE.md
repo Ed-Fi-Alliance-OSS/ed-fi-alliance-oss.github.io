@@ -80,6 +80,16 @@ import Link from '@docusaurus/Link';
 
 **Custom components** — `OdsApiDropDown`, `CertificationTable`, `BadgingTable` are one-off components in `src/components/` and `docs/partners/`. Only use them on the specific pages that already use them.
 
+## Architecture Decision Records
+
+ADRs in [eng/docs/adr/index.md](eng/docs/adr/index.md) record decisions about how the site is built that the code
+and content alone won't explain. Read the relevant ADR before changing those areas, and add a new ADR (and a row in
+the index) when making a comparable decision. `eng/docs/` is not published.
+
+- **Community Tools notice** (ADR-001): every page under `docs/getting-started/community-tools/` gets a "community
+  contributed, not supported" notice from the theme; pages about the section opt out with
+  `community_tools_notice: false`.
+
 ## Branch and PR Conventions
 
 - Branch names: `TRACKER-ID` (e.g., `DOC-269`)
