@@ -129,17 +129,17 @@ may add additional features.
 
 As shown in the table above:
 
-* ODS/API 5.4, released in summer 2024, will be supported for the school year
-  2024-2025. The 5.x series was first released in 2020, for the 2021-2022 school
-  year. It implements Data Standard 3 (current: 3.3).
-* ODS/API 6.2, released in February 2024, implements Data Standard 4.0. No
-  further feature enhancements are planned. It will be supported in production
-  at least through the 2025-2026 school year.
+* ODS/API 5.4, released in summer 2024, was supported through the 2024-2025
+  school year; its support ended June 30, 2025. The 5.x series was first
+  released in 2020, for the 2021-2022 school year. It implements Data Standard 3
+  (current: 3.3).
+* ODS/API 6.2, released in February 2024, implements Data Standard 4.0. Its
+  support ended June 30, 2026, at the end of the 2025-2026 school year.
 * ODS/API 7.3.x will continue to receive annual feature enhancements (and bug
   fixes) for the next several years, including an update to .NET 10 in 2026.
   This version supports Data Standard versions 4 and 5, and will support Data
   Standard version 6. It will be fully supported at least through school year
-  2028-2029.
+  2028-2029 (June 30, 2029).
 
 ### Q: When will Ed-Fi API v8 be available?
 
