@@ -30,7 +30,7 @@ From time to time, these long-lived workgroups are complemented by temporary Spe
 
 :::tip
 
-Visit the linked workgroup, GAT, and TAG pages to review current membership and meeting notes in Confluence.
+Looking for meeting notes? See [Meeting Notes](#meeting-notes) for where each group publishes them.
 
 :::
 
@@ -52,6 +52,18 @@ Members:
 - Maureen Wentworth
 - Sean Casey
 - Stephen Fuqua
+
+## Meeting Notes
+
+Ed-Fi governance groups publish their meeting notes in Confluence. Anyone can read them; no login is needed.
+
+| Group | What it covers | Meeting notes |
+| --- | --- | --- |
+| Technical Advisory Group (TAG) | Prioritizes technology proposals across the community | [TAG meeting notes](https://edfi.atlassian.net/wiki/spaces/GOV/folder/911540241) |
+| Data Standard Work Group | Proposes and debates changes to the Ed-Fi Data Standard | [Data Standard Work Group meeting notes](https://edfi.atlassian.net/wiki/spaces/GOV/pages/283705412/Data+Standard+Work+Group+Meetings) |
+| Data Management Service Workgroup | The Ed-Fi Data Management Service | [Data Management Service Workgroup meeting notes](https://edfi.atlassian.net/wiki/spaces/GOV/pages/217350145/Ed-Fi+Data+Management+Service+Workgroup) |
+| Assessment Workgroup | Assessment data and integrations | [Assessment Workgroup meeting notes](https://edfi.atlassian.net/wiki/spaces/GOV/folder/1162182665) |
+| Special Interest Groups (SIGs) | Short-term groups with a narrow focus | [SIG meeting notes](https://edfi.atlassian.net/wiki/spaces/ESIG/overview) |
 
 ## From Idea to Final Approval
 
