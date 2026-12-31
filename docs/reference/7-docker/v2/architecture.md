@@ -119,7 +119,7 @@ See [Docker Deployment for Data Import](https://edfi.atlassian.net/wiki/spaces/E
 
 Application:  Ed-Fi Analytics Middle Tier
 
-Distribution of the Analytics Middle Tier command line installation tool.
+Distribution of the Analytics Middle Tier command line installation tool. No longer supported; see the [Analytics Middle Tier status page](/getting-started/community-tools/technology/analytics-middle-tier/).
 
 ## Configuration Modes
 
