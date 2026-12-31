@@ -4,6 +4,91 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+// The Analytics Middle Tier detail pages were retired from this site (DOC-418);
+// the AMT documentation now lives in its source repository. Every retired URL,
+// including the older /reference/analytics-middle-tier and
+// /getting-started/edfi-exchange locations, redirects to the AMT status page.
+const amtStatusPage =
+  '/getting-started/community-tools/technology/analytics-middle-tier/';
+const retiredAmtPages = [
+  'amt-overview',
+  'deployment-guide',
+  'deployment-guide/administrative-security',
+  'deployment-guide/descriptor-mapping',
+  'deployment-guide/improving-ods-query-performance-with-indexes',
+  'deployment-guide/limiting-impact-on-the-production-ods',
+  'deployment-guide/replacing-the-edfi-schema-in-source-code',
+  'user-guide',
+  'user-guide/collections',
+  'user-guide/collections/assessment-collection',
+  'user-guide/collections/assessment-collection/asmt_assessmentfact',
+  'user-guide/collections/assessment-collection/asmt_studentassessmentfact',
+  'user-guide/collections/chronic-absenteeism-collection',
+  'user-guide/collections/chronic-absenteeism-collection/chrab_chronicabsenteeismattendancefact',
+  'user-guide/collections/core-view-collection',
+  'user-guide/collections/core-view-collection/academictimeperioddim-view-experimental',
+  'user-guide/collections/core-view-collection/contactpersondim-view',
+  'user-guide/collections/core-view-collection/datedim-view',
+  'user-guide/collections/core-view-collection/demographicdim-view',
+  'user-guide/collections/core-view-collection/gradingperioddim-view',
+  'user-guide/collections/core-view-collection/gradingperioddim-view/mostrecentgradingperiod-view',
+  'user-guide/collections/core-view-collection/localeducationagencydim-view',
+  'user-guide/collections/core-view-collection/schooldim-view',
+  'user-guide/collections/core-view-collection/sectiondim-view',
+  'user-guide/collections/core-view-collection/staffsectiondim-view',
+  'user-guide/collections/core-view-collection/studentinternetaccessdim-view-experimental',
+  'user-guide/collections/core-view-collection/studentlocaleducationagencydemographicsbridge-view',
+  'user-guide/collections/core-view-collection/studentlocaleducationagencydim-view',
+  'user-guide/collections/core-view-collection/studentprogramdim-view',
+  'user-guide/collections/core-view-collection/studentschooldemographicsbridge-view',
+  'user-guide/collections/core-view-collection/studentschooldim-view',
+  'user-guide/collections/core-view-collection/studentsectiondim-view',
+  'user-guide/collections/early-warning-system-collection',
+  'user-guide/collections/early-warning-system-collection/ews_studentearlywarningfact-view',
+  'user-guide/collections/early-warning-system-collection/ews_studentsectiongradefact-view',
+  'user-guide/collections/educator-preparation-collection',
+  'user-guide/collections/educator-preparation-collection/epp_candidatedim',
+  'user-guide/collections/educator-preparation-collection/epp_candidatesurveydim',
+  'user-guide/collections/educator-preparation-collection/epp_eppdim',
+  'user-guide/collections/educator-preparation-collection/epp_evaluationelementratingdim',
+  'user-guide/collections/educator-preparation-collection/epp_financialaidfact',
+  'user-guide/collections/educator-preparation-collection/epp_racedescriptordim',
+  'user-guide/collections/educator-preparation-collection/epp_sexdescriptordim',
+  'user-guide/collections/educator-preparation-collection/epp_termdescriptordim',
+  'user-guide/collections/engage-online-learners-collection',
+  'user-guide/collections/engage-online-learners-collection/engage_assignmentdim-view',
+  'user-guide/collections/engage-online-learners-collection/engage_assignmentsubmissionfact-view',
+  'user-guide/collections/installation-journal-tables',
+  'user-guide/collections/row-level-security-collection',
+  'user-guide/collections/row-level-security-collection/rls_insertstaffclassificationdescriptorscope-stored-procedure',
+  'user-guide/collections/row-level-security-collection/rls_removestaffclassificationdescriptorscope-stored-procedure',
+  'user-guide/collections/row-level-security-collection/rls_studentdataauthorization-view',
+  'user-guide/collections/row-level-security-collection/rls_userauthorization-view',
+  'user-guide/collections/row-level-security-collection/rls_userdim-view',
+  'user-guide/collections/row-level-security-collection/rls_userstudentdataauthorization-view',
+  'user-guide/collections/row-level-security-collection/rls_viewstaffclassificationdescriptorscope-view',
+  'user-guide/collections/student-equity-collection',
+  'user-guide/collections/student-equity-collection/equity_feederschooldim',
+  'user-guide/collections/student-equity-collection/equity_studentdisciplineactiondim',
+  'user-guide/collections/student-equity-collection/equity_studenthistorydim',
+  'user-guide/collections/student-equity-collection/equity_studentprogramcohortdim',
+  'user-guide/collections/student-equity-collection/equity_studentschoolfoodserviceprogramdim',
+  'user-guide/how-to-use-the-student-dimensions',
+  'user-guide/patterns-for-calculating-metrics',
+  'user-guide/patterns-for-row-level-user-security',
+  'whats-new',
+];
+const amtRedirects = [
+  ...retiredAmtPages.flatMap((page) => [
+    `/getting-started/community-tools/technology/analytics-middle-tier/${page}`,
+    `/getting-started/edfi-exchange/technology/analytics-middle-tier/${page}`,
+    `/reference/analytics-middle-tier/${page}`,
+  ]),
+  '/reference/analytics-middle-tier',
+  '/getting-started/community-tools/technology/analytics-middle-tier-community-contributions',
+  '/getting-started/edfi-exchange/technology/analytics-middle-tier-community-contributions',
+].map((from) => ({ from, to: amtStatusPage }));
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Ed-Fi Alliance',
@@ -177,6 +262,7 @@ const config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          ...amtRedirects,
           {
             from: '/reference/ed-fi-api/8/platform-dev-guide/utilities/cms-hierarchy-tool',
             to: '/reference/ed-fi-api/8/platform-dev-guide/utilities/security-metadata-tools',
@@ -369,51 +455,6 @@ const config = {
             from: '/reference/ods-admin-app/getting-started/multi-instance-connections',
             to: '/getting-started/community-tools/technology/ods-admin-app/getting-started/multi-instance-connections',
           },
-          // Analytics Middle Tier docs moved to Community Tools.
-          {
-            from: '/reference/analytics-middle-tier/deployment-guide/replacing-the-edfi-schema-in-source-code',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/replacing-the-edfi-schema-in-source-code',
-          },
-          {
-            from: '/reference/analytics-middle-tier/deployment-guide/limiting-impact-on-the-production-ods',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/limiting-impact-on-the-production-ods',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/how-to-use-the-student-dimensions',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/how-to-use-the-student-dimensions',
-          },
-          {
-            from: '/reference/analytics-middle-tier/deployment-guide/administrative-security',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/administrative-security',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/engage-online-learners-collection/engage_assignmentsubmissionfact-view',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/engage-online-learners-collection/engage_assignmentsubmissionfact-view',
-          },
-          {
-            from: '/reference/analytics-middle-tier/deployment-guide',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/installation-journal-tables',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/installation-journal-tables',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/core-view-collection/studentschooldim-view',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/core-view-collection/studentschooldim-view',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/assessment-collection',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/assessment-collection/',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/core-view-collection/studentlocaleducationagencydemographicsbridge-view',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/core-view-collection/studentlocaleducationagencydemographicsbridge-view',
-          },
-          {
-            from: '/reference/analytics-middle-tier/deployment-guide/descriptor-mapping',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/descriptor-mapping',
-          },
           // "API Key Structures" renamed to "Resource IDs and Natural Keys" (#713).
           {
             from: '/getting-started/provider-playbook/implementation/ed-fi-api-fundamentals/api-key-structures',
@@ -594,10 +635,6 @@ const config = {
           // "What's new" pages that moved into versioned Data Standard docs or to
           // Community Tools.
           {
-            from: '/reference/analytics-middle-tier/whats-new',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/whats-new',
-          },
-          {
             from: '/reference/data-exchange/data-standard/next/model-reference/student-attendance-domain/best-practices-and-use-cases',
             to: '/reference/data-exchange/data-standard/model-reference/student-attendance-domain/',
           },
@@ -617,8 +654,7 @@ const config = {
             from: '/reference/data-exchange/data-standard/whats-new/whats-new-v52',
             to: '/reference/data-exchange/data-standard/5/whats-new/whats-new-v52',
           },
-          // Admin App, ODS Admin App, Admin API, and Analytics Middle Tier pages
-          // that moved.
+          // Admin App, ODS Admin App, and Admin API pages that moved.
           {
             from: '/reference/admin-api/admin-api-1.x/technical-articles/endpoints-in-admin-api-1x',
             to: '/reference/admin-api/getting-started/admin-api-1.x/technical-articles/endpoints-in-admin-api-1x',
@@ -646,14 +682,6 @@ const config = {
           {
             from: '/reference/admin-app/technical-articles/year-specific-mode-v1x',
             to: '/getting-started/community-tools/technology/ods-admin-app/technical-articles/year-specific-mode-v1x',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/chronic-absenteeism-collection',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/chronic-absenteeism-collection/',
-          },
-          {
-            from: '/reference/analytics-middle-tier/user-guide/collections/early-warning-system-collection',
-            to: '/getting-started/community-tools/technology/analytics-middle-tier/user-guide/collections/early-warning-system-collection/',
           },
           {
             from: '/reference/ods-admin-app',

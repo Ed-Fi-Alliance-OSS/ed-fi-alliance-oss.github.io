@@ -480,45 +480,10 @@ The ODS/API, Admin App and Sandbox Admin write their internal log entries to a m
 
 ### (Optional) Step 9. Install Analytics Middle Tier
 
-The Analytics Middle Tier (AMT) installer application is available as a Docker image. Run the following to see the full set of command line options:
-
-```bash
-docker run -t edfialliance/analytics-middle-tier --help
-```
-
-Do not use "localhost" in the connection string, as that will refer only to the docker instance itself - which does not have a running database. If you wish to install AMT views in a database engine running on your local workstation, or running in another Docker container with a port mapped on the workstation, then use host name `host.docker.internal` (credit: [How to connect to the Docker host from inside a Docker container?](https://medium.com/@TimvanBaarsen/how-to-connect-to-the-docker-host-from-inside-a-docker-container-112b4c71bc66)). The following example will install on a PostgreSQL-hosted shared instance database that is hosted using this page's instructions, with two options (extra indexes, and the chronic absenteeism collection).
-
-:::warning
-
-Note the case sensitivity on the database name - do not use \"EdFi_ODS\" instead of \"EdFi_Ods\", for example.
-
-:::
-
-<Tabs>
-  <TabItem value="powershell" label="PowerShell" default>
-  ```powershell
-  $ConnString="host=host.docker.internal; port=5402; user id=postgres; password=P@ssw0rd; database=EdFi_Ods"
-  $Options="indexes,chrab"
-  $Engine="postgresql"
-
-  docker run -t edfialliance/analytics-middle-tier `
-    --connectionString $ConnString `
-    --options $Options `
-    --engine $Engine
-  ```
-  </TabItem>
-  <TabItem value="bash" label="Bash">
-  ```bash
-  ConnString="host=host.docker.internal; port=5402; user id=postgres; password=P@ssw0rd; database=EdFi_Ods"
-  Options="indexes,chrab"
-  Engine="postgresql"
-  docker run -t edfialliance/analytics-middle-tier \
-    --connectionString "$ConnString" \
-    --options $Options \
-    --engine $Engine
-  ```
-  </TabItem>
-</Tabs>
+The Ed-Fi Alliance no longer supports the Analytics Middle Tier (AMT). See the
+[Analytics Middle Tier status page](/getting-started/community-tools/technology/analytics-middle-tier/).
+Instructions for its Docker image are in the [AMT
+repository](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-Analytics-Middle-Tier/blob/main/docs/docker.md).
 
 ## Tear Down
 

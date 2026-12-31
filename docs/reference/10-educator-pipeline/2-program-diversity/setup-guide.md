@@ -84,7 +84,16 @@ Install the ODS / API for Suite 3 by following instructions in the [Getting Star
 
 ### Install Analytics Middle Tier
 
-Install Analytics Middle Tier by following the instructions in the [AMT Deployment Guide](/getting-started/community-tools/technology/analytics-middle-tier/deployment-guide/) to install the 'EPP' and 'RLS' collections
+:::note
+
+The Analytics Middle Tier is a community tool that the Ed-Fi Alliance no longer
+supports. See the [Analytics Middle Tier
+status page](/getting-started/community-tools/technology/analytics-middle-tier/).
+
+:::
+
+Install Analytics Middle Tier by following the installation instructions in the
+[Analytics Middle Tier repository](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-Analytics-Middle-Tier) to install the 'EPP' and 'RLS' collections
 
 ### Install Admin App
 

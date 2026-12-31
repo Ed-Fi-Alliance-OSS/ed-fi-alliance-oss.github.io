@@ -1,51 +1,43 @@
 # Analytics Middle Tier
 
-:::caution
+:::warning
 
-The Ed-Fi Alliance no longer recommends new production dependencies
-on Analytics Middle Tier; see the Ed-Fi Community Tools announcement above for more
-information.
+The Ed-Fi Alliance no longer supports the Analytics Middle Tier (AMT). Version
+4.1 was the last supported release, and support ended in June 2025. Do not
+build new solutions on it. See the [AMT
+notice](/reference/roadmap/notifications/amt) for details.
 
 :::
 
-## Overview
+## What was the Analytics Middle Tier?
 
-The Analytics Middle Tier is a set of denormalized analytics views over the
-database tables backing an
-[Ed-Fi ODS/API deployment](/reference/ods-api-platform),
-satisfying the user story:
+The Analytics Middle Tier was a set of denormalized SQL views that ran directly
+against the database behind an Ed-Fi ODS/API deployment. It gave report and
+application builders a simpler shape of Ed-Fi data than the ODS tables.
 
-As a district data analyst, I want to build intelligent reporting on the Ed-Fi
-ODS with **minimal learning curve and low risk of breaking changes**, so that I
-can deliver timely data to educators and administrators.
+## Why is it no longer supported?
 
-These views are suitable for use in a wide range of downstream applications. For
-more information, see the [AMT
-Overview](./amt-overview.md).
+The Ed-Fi Alliance no longer encourages reporting directly against an ODS
+database:
 
-## Installing the Views
+- The views were a _de facto_ alternate data model and a database API. The
+  Ed-Fi Alliance promotes a single Data Standard, exchanged through the
+  web-based Ed-Fi API.
+- Reporting directly against the database competes for resources with the
+  transactional system.
+- Where another organization hosts the Ed-Fi API for a local education agency,
+  few organizations have the network access or permissions that direct database
+  reporting needs.
 
-System administrators install the Analytics Middle Tier into an Ed-Fi ODS
-database using a command-line utility. Every version of the utility builds on
-prior releases by migrating the analytics views to the current release, without
-having to uninstall (though v2.0.0 requires an uninstall of v1.x, if present).
-The product contains a number of use-case specific collections that are
-installed as optional components. After install, the system administrator must
-perform some manual steps to customize the system to the distinct implementation
-details.
+To move Ed-Fi data into a warehouse or analytics platform, read it through the
+Ed-Fi API instead. [The Ed-Fi Data Standard in the Age of
+AI](/getting-started/provider-playbook/implementation/ed-fi-data-standard-in-the-age-of-ai)
+describes current approaches.
 
-For more information, see the [AMT Deployment
-Guide](./deployment-guide/readme.mdx).
+## Where is the documentation?
 
-## Using the Views
-
-The Analytics Middle Tier contains a core collection of views and a number of
-use case-specific collections. The Analytics Middle Tier views are a simple
-representation the Ed-Fi Data Standard, which support a seamless bridge from one
-version of the Data Standard to the next. The work to simplify and bridge
-standards comes at cost, however: data analysts and programmers using these
-views need to understand both their utility and their limitations, or else risk
-confusion and/or misleading analyses.
-
-For more information, see the [AMT User
-Guide](./user-guide/readme.md).
+The AMT source code and its documentation are in the community repository
+[Ed-Fi-Exchange-OSS/Ed-Fi-Analytics-Middle-Tier](https://github.com/Ed-Fi-Exchange-OSS/Ed-Fi-Analytics-Middle-Tier).
+Anyone who still runs AMT, or wants to maintain it, can use or fork that
+repository. Community-contributed views are in
+[Ed-Fi-Exchange-OSS/Analytics-Middle-Tier-Contrib](https://github.com/Ed-Fi-Exchange-OSS/Analytics-Middle-Tier-Contrib).

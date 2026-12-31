@@ -83,8 +83,8 @@ v8?](./0-roadmap/api-faq.md#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or
 
 Some products the Ed-Fi Alliance once maintained no longer carry an Alliance
 support commitment and belong to [Ed-Fi Community
-Tools](/getting-started/community-tools). Data Import and the legacy Ed-Fi ODS
-Admin App 3.x have already moved there. The Ed-Fi ODS/API Docker deployments
-and the Analytics Middle Tier are still moving. See [Out of
+Tools](/getting-started/community-tools). Data Import, the legacy Ed-Fi ODS
+Admin App 3.x and the Analytics Middle Tier have already moved there. The Ed-Fi
+ODS/API Docker deployments are still moving. See [Out of
 Support](./0-roadmap/supported-versions.md#out-of-support) for the full list and
 the notice for each.
