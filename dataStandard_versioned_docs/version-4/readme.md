@@ -2,9 +2,33 @@
 sidebar_position: 0
 ---
 
-# Ed-Fi Data Standard
+# Ed-Fi Data Standard v4
 
-## Documentation Home
+:::warning Out of support
+
+Support for Data Standard v4 ended June 30, 2026, at the end of the 2025-2026
+school year. The Ed-Fi Alliance makes no further changes to it. Agencies on
+Data Standard v4 should move to Data Standard 5.2 or 6.1. For supported
+versions and end-of-support dates, see [Ed-Fi Technology Suite Supported
+Versions](/reference/roadmap/supported-versions). For what the Ed-Fi Data
+Standard is, independent of version, see [About the Ed-Fi Data
+Standard](/reference/data-exchange/data-standards).
+
+:::
+
+## About Data Standard v4
+
+Data Standard v4 is a major version of the Ed-Fi Data Standard, released in
+2022, and the predecessor of [Data Standard
+v5](/reference/data-exchange/data-standard/5/). Version 4.0 (full version
+number v4.0.0) introduced breaking changes from Data Standard v3. ODS/API 7.3.x
+still includes Data Standard 4.0.0 so that existing deployments keep working,
+but Data Standard v4 itself is out of support.
+
+This page is kept as technical reference for agencies still running Data
+Standard v4.
+
+## Data Model
 
 The Ed-Fi Unifying Data Model (UDM) is the widely adopted, CEDS-aligned,
 open-source data standard developed by the Ed-Fi community for the improvement
@@ -32,20 +56,12 @@ key entities, as well as normative best practice guidance.
 
 ### Version
 
-The most recent version and name for the Ed-Fi Data Standard is Ed-Fi Data Standard for Suite 3 v4.0.0.
-
-This is the stable final version of Data Standard v4 following an early access release of the same version.
+The full name of this release is Ed-Fi Data Standard for Suite 3 v4.0.0.
 
 * For more information on the community development and governance process,
     please visit [Standards Development
     Process](https://edfi.atlassian.net/wiki/spaces/GOV/pages/20325368/Standards+Development+Process) (in Confluence).
 * For more information on data standard versioning, please consult: [Ed-Fi Data Standard Versioning and Releases](/reference/data-exchange/versioning-and-releases)
-
-#### REST API Bindings
-
-This release contains introduces some changes classified as "breaking", so API
-clients using previous versions should be aware of and prepare for that change.
-API bindings will be published with the v4.0 final release.
 
 #### Bulk / XML Bindings
 

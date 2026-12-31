@@ -2,9 +2,31 @@
 sidebar_position: 0
 ---
 
-# Ed-Fi Data Standard
+# Ed-Fi Data Standard v3
 
-## Documentation Home
+:::warning Out of support
+
+Support for all Data Standard v3 releases ended June 30, 2025, at the end of
+the 2024-2025 school year. No supported Ed-Fi ODS/API release includes Data
+Standard v3. Agencies on Data Standard v3 should move to Data Standard 5.2 or
+6.1. For supported versions and end-of-support dates, see [Ed-Fi Technology
+Suite Supported Versions](/reference/roadmap/supported-versions). For what the
+Ed-Fi Data Standard is, independent of version, see [About the Ed-Fi Data
+Standard](/reference/data-exchange/data-standards).
+
+:::
+
+## About Data Standard v3
+
+Data Standard v3 is a historical major version of the Ed-Fi Data Standard. It
+was released as several minor versions, ending with 3.3, and was succeeded by
+Data Standard v4. The last v3 release was v3.3.1-b, which added early access
+content on top of v3.2; see the [What's
+New](/reference/data-exchange/data-standard/3/whats-new) page for that content.
+
+This page is kept as historical technical reference.
+
+## Data Model
 
 The Ed-Fi Unifying Data Model (UDM) is the widely adopted, CEDS-aligned,
 open-source data standard developed by the Ed-Fi community for the improvement
@@ -16,14 +38,6 @@ important information in the K–12 education enterprise.
 The Ed-Fi UDM, along with the normative and non-normative guidance in the Ed-Fi
 Standards, serve as the foundation for enabling interoperability among secure
 data systems.
-
-:::warning
-Please note that the current version of Data Standard v3.3 is
-v3.3.1-b, which contains early access content. Data Standard v3.3. is built on
-top on v3.2, so its elements are mostly consistent with v3.2. See the [What's
-New](/reference/data-exchange/data-standard/3/whats-new) page for information on the early
-access content.
-:::
 
 ### Data Model Documentation
 
@@ -44,15 +58,10 @@ as normative best practice guidance.
 
 ### Version
 
-The most recent version and name for the Ed-Fi Data Standard is Ed-Fi Data
-Standard for Suite 3 v3.3.1-b.
-
-This is an "early access" release, meaning it contains newer data model changes
-that have yet to be proven in field work. Organizations wishing to avoid such
-early material – which is naturally subject to change – are advised to stick to
-elements defined in the current release – see [Ed-Fi Data Standard
-v3.2](https://edfi.atlassian.net/wiki/spaces/EFDS32/overview) for information on
-those elements.
+The full name of the last v3 release is Ed-Fi Data Standard for Suite 3
+v3.3.1-b. Data Standard v3.3 is built on v3.2, so its elements are mostly
+consistent with v3.2; see [Ed-Fi Data Standard
+v3.2](https://edfi.atlassian.net/wiki/spaces/EFDS32/overview).
 
 * For more information on the community development and governance process,
     please visit [Standards Development
@@ -64,10 +73,9 @@ those elements.
 
 #### REST API Bindings
 
-Current REST API bindings are based on previous Data Standard releases. However,
-since this release is non-breaking, the current 3.3.0-a release is
-backwards-compatible with those bindings. The relevant RFC bindings can be found
-here:
+REST API bindings for Data Standard v3 were based on earlier v3 releases.
+Because v3.3 was non-breaking, it was backwards-compatible with those bindings.
+The relevant RFC bindings are:
 
 * [Ed-Fi Assessment Outcomes API for Suite
   3](https://edfi.atlassian.net/wiki/spaces/EFDS/pages/17727736/Ed-Fi+Assessment+Outcomes+API+for+Suite+3)
