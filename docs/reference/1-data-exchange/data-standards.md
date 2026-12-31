@@ -26,7 +26,7 @@ in the most important information in the K–12 education enterprise.
   Data Standard cover?](#what-does-the-ed-fi-data-standard-cover) for what is
   in scope and what is deliberately left out.
 * **It is versioned.** Each major version supports specific school years. See
-  [Active Versions](#active-versions).
+  [Versions](#active-versions).
 
 ### Who uses it
 
@@ -63,9 +63,14 @@ mapping for each vendor.
   Standard vs. UDM vs. API Specifications vs. Ed-Fi
   API](./data-standard-vs-udm-vs-api.md).
 
-## Active Versions
+## Versions {#active-versions}
 
-### Version 6.x
+For the date support ends for each version, see [End-of-Support
+Dates](/reference/roadmap/supported-versions#end-of-support-dates).
+
+### Supported Versions
+
+#### Version 6.x
 
 Version 6.0 was released in 2025. For the school years this version supports,
 see [Ed-Fi Technology Suite Supported
@@ -73,7 +78,7 @@ Versions](/reference/roadmap/supported-versions).
 
 ➡️ [Documentation for 6.x](/reference/data-exchange/data-standard/)
 
-### Version 5.x
+#### Version 5.x
 
 Version 5.0 was released in 2023 and again modified in 2024 with minor releases
 5.1 and 5.2. For the school years this version supports, see [Ed-Fi Technology
@@ -81,21 +86,24 @@ Suite Supported Versions](/reference/roadmap/supported-versions).
 
 ➡️ [Documentation for 5.2](/reference/data-exchange/data-standard/5/)
 
-### Version 4.0
+### Versions No Longer Supported
+
+#### Version 4.0
 
 Version 4.0 was released in 2022, following a prior convention of breaking
 changes in consecutive years followed by a year with no breaking changes. There
-is no plan for a 4.1 or other minor release. Version 4.0 is now out of support;
-see [Ed-Fi Technology Suite Supported
-Versions](/reference/roadmap/supported-versions).
+is no plan for a 4.1 or other minor release. Support for version 4.0 ended
+June 30, 2026, at the end of the 2025-2026 school year; see [Ed-Fi Technology
+Suite Supported Versions](/reference/roadmap/supported-versions).
 
 ➡️ [Documentation for 4.0](/reference/data-exchange/data-standard/4/)
 
-### Version 3.x
+#### Version 3.x
 
 Version 3.0 was released in 2018 and received several updates until 2022,
-through version 3.3.1. All 3.x releases are out of support; see [Ed-Fi
-Technology Suite Supported Versions](/reference/roadmap/supported-versions).
+through version 3.3.1. Support for all 3.x releases ended June 30, 2025, at the
+end of the 2024-2025 school year; see [Ed-Fi Technology Suite Supported
+Versions](/reference/roadmap/supported-versions).
 
 ➡️ [Documentation for 3.3](/reference/data-exchange/data-standard/3/)
 

@@ -1,6 +1,6 @@
 # Ed-Fi Technology Suite Supported Versions
 
-_Last updated:_ 2026-11-06
+_Last updated:_ 2026-12-31
 
 This page is the authoritative source for the support status of Ed-Fi Alliance
 products and versions. Other pages link here rather than restating support
@@ -53,16 +53,35 @@ Each table below has a _Status_ column. It uses the support levels defined in
   out-of-support?](./notifications/readme.mdx#what-changes-when-a-product-or-version-of-a-product-is-out-of-support)
 - _Upcoming_: announced, but not yet released.
 
+## End-of-Support Dates
+
+The tables below give support timelines by school year. For support purposes,
+a school year ends on June 30: a version supported through the 2027-2028
+school year is supported through June 30, 2028. This table lists the calendar
+date for each version whose support is tied to a school year.
+
+| Product             | Version  | Status          | End of support      |
+| ------------------- | -------- | --------------- | ------------------- |
+| Ed-Fi Data Standard | 3.3.1    | Out of support  | Ended June 30, 2025 |
+| Ed-Fi Data Standard | 4.0.0    | Out of support  | Ended June 30, 2026 |
+| Ed-Fi Data Standard | 5.2      | Fully supported | June 30, 2028       |
+| Ed-Fi Data Standard | 6.1      | Fully supported | June 30, 2030       |
+| Ed-Fi ODS/API       | 6.2.x    | Out of support  | Ended June 30, 2026 |
+| Ed-Fi ODS/API       | 7.1.x    | Out of support  | Ended June 30, 2026 |
+| Ed-Fi ODS/API       | 7.3.x    | Fully supported | June 30, 2029       |
+| Ed-Fi ODS Admin API | 1.x.y    | Out of support  | Ended June 30, 2026 |
+| Ed-Fi ODS Admin API | 2.x line | Fully supported | June 30, 2029       |
+
 ## Ed-Fi Data Standard
 
 See [Ed-Fi Data Exchange Standards](../1-data-exchange/readme.md) for more information.
 
-| Version                                          | Status          | Timeline                                      | Ed-Fi API Software                                                             |
-| ------------------------------------------------ | --------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
-| 3.3.1                                            | Out of support  | Support ended after the 2024-2025 school year | Ed-Fi ODS/API 5.3 and 5.4                                                      |
-| 4.0.0                                            | Out of support  | Support ended after the 2025-2026 school year | Ed-Fi ODS/API 6.2 and 7.x                                                      |
-| [5.2](/reference/data-exchange/data-standard/5/) | Fully supported | Active through 2027-2028 school year          | Ed-Fi ODS/API 7.3 and Ed-Fi API 8.1                                            |
-| [6.1](/reference/data-exchange/data-standard)    | Fully supported | Active through 2029-2030 school year          | Ed-Fi ODS/API 7.3.2 and Ed-Fi API 8.1                                          |
+| Version                                          | Status          | Timeline                                                           | Ed-Fi API Software                    |
+| ------------------------------------------------ | --------------- | ------------------------------------------------------------------ | ------------------------------------- |
+| 3.3.1                                            | Out of support  | Support ended June 30, 2025 (end of the 2024-2025 school year)     | Ed-Fi ODS/API 5.3 and 5.4             |
+| 4.0.0                                            | Out of support  | Support ended June 30, 2026 (end of the 2025-2026 school year)     | Ed-Fi ODS/API 6.2 and 7.x             |
+| [5.2](/reference/data-exchange/data-standard/5/) | Fully supported | Supported through June 30, 2028 (end of the 2027-2028 school year) | Ed-Fi ODS/API 7.3 and Ed-Fi API 8.1   |
+| [6.1](/reference/data-exchange/data-standard)    | Fully supported | Supported through June 30, 2030 (end of the 2029-2030 school year) | Ed-Fi ODS/API 7.3.2 and Ed-Fi API 8.1 |
 
 Earlier 5.x and 6.x releases are out of support: 5.0 (Ed-Fi ODS/API 7.1), 5.1
 (Ed-Fi ODS/API 7.2), and 6.0 (Ed-Fi ODS/API 7.3.1). Upgrade to 5.2 or 6.1.
@@ -93,19 +112,23 @@ a production deployment of the Ed-Fi Resources API. The Platform includes:
 
 :::tip
 
-The Ed-Fi ODS/API application is being phased out with 2028-2029 as the final planned year of support. It will be replaced by the [Ed-Fi API](#ed-fi-api). New implementations should plan on Ed-Fi API v8; see [Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API v8?](./api-faq.md#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8).
+The Ed-Fi ODS/API application is being phased out with 2028-2029 as the final planned year of support (through June 30, 2029). It will be replaced by the [Ed-Fi API](#ed-fi-api). New implementations should plan on Ed-Fi API v8; see [Should a new Ed-Fi implementation use ODS/API 7.x or Ed-Fi API v8?](./api-faq.md#q-should-a-new-ed-fi-implementation-use-odsapi-7x-or-ed-fi-api-v8).
 
 :::
 
-| Version                                         | Status          | Timeline                                      | Data Standard(s)           |
-| ----------------------------------------------- | --------------- | --------------------------------------------- | -------------------------- |
-| [6.2.x](/reference/ed-fi-api/6.2)               | Out of support  | Support ended after the 2025-2026 school year | 4.0.0                      |
-| 7.0.0                                           | Out of support  | Replaced by 7.1                               | 4.0.0, 5.0.0               |
-| [7.1.x](/reference/ed-fi-api/7.1)               | Out of support  | Support ended after the 2025-2026 school year | 4.0.0, 5.0.0               |
-| [7.2.x](/reference/ed-fi-api/7.2)               | Out of support  | Replaced by 7.3; upgrade to 7.3               | 4.0.0, 5.1.0               |
-| [7.3.x](/reference/ed-fi-api/) (current: 7.3.2) | Fully supported | Active through 2028-2029 school year          | 4.0.0, 5.2.0, 6.0.0, 6.1.0 |
+| Version                                         | Status          | Timeline                                                           | Data Standard(s)                            |
+| ----------------------------------------------- | --------------- | ------------------------------------------------------------------ | ------------------------------------------- |
+| [6.2.x](/reference/ed-fi-api/6.2)               | Out of support  | Support ended June 30, 2026 (end of the 2025-2026 school year)     | 4.0.0                                       |
+| 7.0.0                                           | Out of support  | Replaced by 7.1                                                    | 4.0.0, 5.0.0                                |
+| [7.1.x](/reference/ed-fi-api/7.1)               | Out of support  | Support ended June 30, 2026 (end of the 2025-2026 school year)     | 4.0.0, 5.0.0                                |
+| [7.2.x](/reference/ed-fi-api/7.2)               | Out of support  | Replaced by 7.3; upgrade to 7.3                                    | 4.0.0, 5.1.0                                |
+| [7.3.x](/reference/ed-fi-api/) (current: 7.3.2) | Fully supported | Supported through June 30, 2029 (end of the 2028-2029 school year) | 4.0.0 (out of support), 5.2.0, 6.0.0, 6.1.0 |
 
 Out of support: all releases prior to ODS/API 7.3.
+
+ODS/API 7.3.x still includes Data Standard 4.0.0 so that existing deployments
+keep working, but Data Standard 4.0 itself is out of support. Agencies on Data
+Standard 4.0 should move to 5.2 or 6.1.
 
 ### Ed-Fi ODS Admin API
 
@@ -121,16 +144,16 @@ fixed in 2.2.1 rather than creating a 2.1.1 release.
 
 ODS Admin API version 2.3 consolidates functionality from version 1, allowing
 the single application to support both ODS/API 6.x and ODS/API 7.x. The Admin API
-2.x line is supported through the 2028-2029 school year; within it, only the
-latest minor release is supported.
+2.x line is supported through June 30, 2029 (end of the 2028-2029 school
+year); within it, only the latest minor release is supported.
 
-| Version       | Status          | Timeline                                      | Supports API |
-| ------------- | --------------- | --------------------------------------------- | ------------ |
-| 1.x.y         | Out of support  | Support ended after the 2025-2026 school year | 5.x.y, 6.x.y |
-| 2.0.0 - 2.2.x | Out of support  | Replaced by 2.3; upgrade to the latest 2.x    | 7.x.y        |
-| 2.3.x         | Out of support  | Replaced by 2.4; upgrade to the latest 2.x    | 6.x.y, 7.x.y |
-| 2.4           | Fully supported | Released early November 2026                  | 6.x.y, 7.x.y |
-| 2.5           | Upcoming        | Releasing in December 2026                    | 6.x.y, 7.x.y |
+| Version       | Status          | Timeline                                                       | Supports API |
+| ------------- | --------------- | -------------------------------------------------------------- | ------------ |
+| 1.x.y         | Out of support  | Support ended June 30, 2026 (end of the 2025-2026 school year) | 5.x.y, 6.x.y |
+| 2.0.0 - 2.2.x | Out of support  | Replaced by 2.3; upgrade to the latest 2.x                     | 7.x.y        |
+| 2.3.x         | Out of support  | Replaced by 2.4; upgrade to the latest 2.x                     | 6.x.y, 7.x.y |
+| 2.4           | Fully supported | Released early November 2026                                   | 6.x.y, 7.x.y |
+| 2.5           | Upcoming        | Releasing in December 2026                                     | 6.x.y, 7.x.y |
 
 ### Ed-Fi Admin App
 
