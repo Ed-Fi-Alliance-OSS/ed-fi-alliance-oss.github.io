@@ -16,8 +16,9 @@ meaning and inherent structure in the most important information in the K–12
 education enterprise.
 
 ➡️ [Documentation for version 6 (current)](/reference/data-exchange/data-standard/) \
-➡️ [Documentation for version 5 (active)](/reference/data-exchange/data-standard/5/) \
-➡️ [Documentation for version 4 (active)](/reference/data-exchange/data-standard/4/)
+➡️ [Documentation for version 5 (fully supported)](/reference/data-exchange/data-standard/5/) \
+➡️ [Documentation for version 4 (out of support)](/reference/data-exchange/data-standard/4/) \
+➡️ [Documentation for version 3 (out of support)](/reference/data-exchange/data-standard/3/)
 
 These version pages list the domains, entities, and descriptors in each
 version; the other pages in this section apply across versions.
