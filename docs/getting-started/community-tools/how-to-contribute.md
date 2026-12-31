@@ -1,4 +1,5 @@
 ---
+community_tools_notice: false
 sidebar_position: 0
 ---
 
